@@ -1,20 +1,23 @@
 // POST /api/player-save — saves a player's progress and consumables.
 // Body: { phone, dob, progress, boosters, coins, diamonds, records,
-// helpers }. The phone + date of birth must match the saved player (so
-// nobody can overwrite a stranger's progress). PROGRESS and RECORDS
-// (per-game bests) are merged with what the server already has, keeping
-// the higher of everything — an older save can never overwrite better
-// progress. CONSUMABLES are different: boosters, coins, Black Diamonds
-// and per-game helpers are stored exactly as the client last reported
-// them (replace, not merge) — a used booster stays used, spent coins
-// stay spent, and only earning more on the device raises a count again.
+// helpers, snakeColor }. The phone + date of birth must match the
+// saved player (so nobody can overwrite a stranger's progress).
+// PROGRESS and RECORDS (per-game bests) are merged with what the
+// server already has, keeping the higher of everything — an older
+// save can never overwrite better progress. CONSUMABLES are different:
+// boosters, coins, Black Diamonds and per-game helpers are stored
+// exactly as the client last reported them (replace, not merge) — a
+// used booster stays used, spent coins stay spent, and only earning
+// more on the device raises a count again. The snakeColor PREFERENCE
+// is also stored latest-wins (validated against the palette), so the
+// player's chosen snake colour follows their login to any phone.
 // Returns the stored profile.
 import {
   gameHandler, readJsonBody, httpError,
   cleanPhone, cleanDob,
   getPlayer, savePlayer, publicProfile,
   sanitizeProgress, sanitizeBoosters, mergeProgress,
-  sanitizeAmount, mergeRecords, sanitizeHelpers
+  sanitizeAmount, mergeRecords, sanitizeHelpers, sanitizeSnakeColor
 } from './_lib.js';
 
 export default async function handler(req, res) {
@@ -38,6 +41,7 @@ export default async function handler(req, res) {
     player.coins = sanitizeAmount(body.coins);          // replace — spent coins stay spent
     player.diamonds = sanitizeAmount(body.diamonds);    // replace — spent diamonds stay spent
     player.helpers = sanitizeHelpers(body.helpers);    // replace — used helpers stay used
+    player.snakeColor = sanitizeSnakeColor(body.snakeColor);   // preference: latest choice wins, palette values only
     await savePlayer(player);
     return { ok: true, profile: publicProfile(player) };
   });
