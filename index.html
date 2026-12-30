@@ -12,7 +12,13 @@
     background: linear-gradient(160deg, #ff9a9e 0%, #f86fb0 35%, #a855f7 75%, #6366f1 100%);
     color:#fff; overflow-x:hidden; user-select:none; -webkit-user-select:none;
   }
-  #app { max-width:460px; margin:0 auto; min-height:100dvh; display:flex; flex-direction:column; position:relative; }
+  #app { max-width:460px; margin:0 auto; min-height:100dvh; display:flex; flex-direction:column; position:relative; z-index:1; }
+
+  /* ---------- level background themes (pattern + gradient layers, cross-faded) ---------- */
+  #bgfx { position:fixed; inset:0; z-index:0; pointer-events:none; }
+  .bglayer { position:absolute; inset:0; opacity:0; transition:opacity .7s ease; background-repeat:repeat, no-repeat; background-position:0 0, center; }
+  .bglayer.on { opacity:1; }
+  .top-actions { display:flex; gap:8px; }
   .screen { flex:1; display:flex; flex-direction:column; padding:14px; }
   .hidden { display:none !important; }
 
@@ -94,7 +100,8 @@
     position:relative; width:min(94vw, 430px); aspect-ratio:1/1; border-radius:20px;
     background:
       repeating-conic-gradient(rgba(255,255,255,.14) 0% 25%, rgba(255,255,255,.05) 0% 50%) 0 0/25% 25%;
-    background-color:rgba(70,20,110,.45);
+    background-color:var(--boardTint, rgba(70,20,110,.45));
+    transition:background-color .7s ease;
     box-shadow:0 16px 34px rgba(0,0,0,.35), inset 0 0 0 3px rgba(255,255,255,.18);
     touch-action:none;
   }
@@ -236,6 +243,19 @@
   #privacyText { overflow-y:auto; font-size:14px; line-height:1.55; color:#4a3566; padding-right:4px; }
   #privacyText h3 { font-size:15px; margin:12px 0 4px; color:#3b2350; }
   #privacyText h3:first-child { margin-top:0; }
+  /* ---------- rankings panel ---------- */
+  #rankList { overflow-y:auto; margin:0 -4px; padding:0 4px; }
+  .rank-row { display:flex; align-items:center; gap:10px; padding:9px 8px; border-top:1px solid #eee5f8; font-size:14.5px; }
+  .rank-row:first-child { border-top:none; }
+  .rank-num { width:32px; flex:none; text-align:center; font-weight:900; font-size:16px; color:#a855f7; }
+  .rank-name { flex:1; font-weight:700; color:#3b2350; overflow:hidden; text-overflow:ellipsis; white-space:nowrap; }
+  .you-tag { display:inline-block; background:#ff7b1c; color:#fff; font-size:10.5px; font-weight:900; padding:2px 7px; border-radius:99px; vertical-align:2px; margin-left:4px; }
+  .rank-meta { flex:none; text-align:right; font-size:12.5px; line-height:1.35; color:#7a6a8a; }
+  .rank-meta b { color:#3b2350; font-size:13.5px; }
+  .rank-row.you { background:linear-gradient(90deg, rgba(255,179,64,.28), rgba(255,110,199,.16)); border-radius:12px; }
+  .rank-note { font-size:12px; color:#7a6a8a; line-height:1.45; margin-top:10px; }
+  .rank-empty { text-align:center; color:#7a6a8a; font-size:14px; padding:16px 0 8px; }
+
   .stars-big { font-size:44px; text-align:center; color:#ffb340; letter-spacing:6px; text-shadow:0 3px 0 rgba(0,0,0,.12); margin:6px 0; }
   .stars-big .off { color:#ddd3ea; }
   .end-stats { text-align:center; font-size:16px; margin-bottom:6px; }
@@ -243,6 +263,7 @@
 </style>
 </head>
 <body>
+<div id="bgfx"><div class="bglayer" id="bgA"></div><div class="bglayer" id="bgB"></div></div>
 <div id="app">
 
   <!-- ================= LOGIN (first open only) ================= -->
@@ -280,7 +301,10 @@
           <div class="pscore" id="playerScore">Score 0 · ★ 0</div>
         </div>
       </div>
-      <button class="icon-btn" id="gearMap" aria-label="Settings">⚙</button>
+      <div class="top-actions">
+        <button class="icon-btn" id="rankMap" aria-label="Rankings">🏆</button>
+        <button class="icon-btn" id="gearMap" aria-label="Settings">⚙</button>
+      </div>
     </div>
     <div class="map-title">Choose a Level</div>
     <div id="levelGrid"></div>
@@ -291,7 +315,10 @@
     <div class="topbar">
       <button class="icon-btn" id="backBtn" aria-label="Back to map">←</button>
       <div class="player-chip"><div class="pname" id="hudLevel">Level 1</div></div>
-      <button class="icon-btn" id="gearGame" aria-label="Settings">⚙</button>
+      <div class="top-actions">
+        <button class="icon-btn" id="rankGame" aria-label="Rankings">🏆</button>
+        <button class="icon-btn" id="gearGame" aria-label="Settings">⚙</button>
+      </div>
     </div>
     <div class="hud">
       <div class="hud-box"><div class="hlabel">Score</div><div class="hvalue" id="scoreValue">0</div></div>
@@ -339,6 +366,17 @@
   </div>
 </div>
 
+<!-- ================= RANKINGS (Top 100 on this device) ================= -->
+<div id="rankOverlay" class="overlay hidden">
+  <div class="panel">
+    <h2>🏆 Top 100 Players</h2>
+    <div class="sub" id="rankSub">Rankings on this phone</div>
+    <div id="rankList"></div>
+    <p class="rank-note" id="rankNote">Worldwide ranking comes with the online version — this list shows players on this phone.</p>
+    <button class="btn blue" id="rankClose">✕ Close</button>
+  </div>
+</div>
+
 <!-- ================= PRIVACY ================= -->
 <div id="privacyOverlay" class="overlay hidden">
   <div class="panel">
@@ -346,17 +384,17 @@
     <div class="sub">Sweet Match — last updated December 2026</div>
     <div id="privacyText">
       <h3>What this game saves</h3>
-      <p>When you start playing, the game asks for your full name, your phone number and your date of birth. It also saves your game progress — your levels, stars and scores.</p>
+      <p>When you start playing, the game asks for your full name, your phone number and your date of birth. It also saves your game progress — your levels, stars, scores and boosters.</p>
       <h3>Where it is kept</h3>
-      <p>Everything is stored only on your own device, inside your browser's local storage. This game has no server and no accounts system. Nothing you type into this game is sent anywhere, and we cannot see it.</p>
-      <h3>What we do not collect</h3>
-      <p>The game collects nothing else. There is no tracking, no advertising, no analytics, and no sharing of your details with anyone.</p>
+      <p>Your details and your progress are stored on the game's own server, so your progress is kept safe and the worldwide rankings can work. A copy is also kept on your own device, inside your browser's local storage, so the game still works when you are offline. Whenever you are back online the two copies are merged, always keeping your best progress.</p>
+      <h3>What it is used for</h3>
+      <p>Your name, phone number, date of birth and game progress are used for one thing only: saving your progress and showing the rankings. They are never sold and never shared with anyone else. The game collects nothing else — there is no tracking, no advertising and no analytics.</p>
+      <h3>What other players see</h3>
+      <p>The rankings show only your name, your highest level and your total score. Your phone number and your date of birth are never shown to other players.</p>
       <h3>Your different profiles</h3>
-      <p>Your progress is kept under your phone number. If you log out and log in again with the same phone number, your progress comes back. A different phone number makes a separate profile with its own progress.</p>
+      <p>Your progress is kept under your phone number. If you log out and log in again with the same phone number — and the same name and date of birth — your progress comes back. A different phone number makes a separate profile with its own progress.</p>
       <h3>How to remove your details</h3>
-      <p>You can remove your details at any time. Use <b>Log Out</b> in Settings to sign out on this device. To delete everything completely, clear this site's data in your browser settings — that erases your details and all saved progress from the device.</p>
-      <h3>Children</h3>
-      <p>Because everything stays on the device, no personal information ever leaves the phone or computer you play on.</p>
+      <p>Use <b>Log Out</b> in Settings to sign out on this device. To remove the copy stored on this device, clear this site's data in your browser settings.</p>
     </div>
     <button class="btn blue" id="privacyClose">Back</button>
   </div>
@@ -455,6 +493,7 @@ function saveProgress(mut) {
   const all = loadProfiles(); if (!all[ph]) return;
   mut(all[ph].progress);
   saveProfiles(all);
+  serverSave();
 }
 /* Boosters live on the profile (keyed by phone). Every profile starts
    with 3 of each; older profiles without the field are treated as 3/3/3. */
@@ -474,7 +513,93 @@ function changeBooster(kind, delta) {
   const cur = typeof all[ph].boosters[kind] === 'number' ? all[ph].boosters[kind] : 3;
   all[ph].boosters[kind] = Math.max(0, cur + delta);
   saveProfiles(all);
+  serverSave();
 }
+
+/* ================= server sync =================
+   Progress also lives on the game's server under the same phone-number
+   identity, so it follows the player and feeds the worldwide Top 100.
+   Everything here is best-effort: any failure (offline, server not
+   answering) leaves the game running fully on this device, and the
+   next successful sync merges both sides keeping the higher of
+   everything — nobody loses progress. No secrets live in this code;
+   the endpoints are same-origin /api/ paths. */
+const API_BASE = '/api/';
+let syncTimer = null, serverAuthBlocked = false;
+function mergeProgressLocal(a, b) {
+  a = a || { unlocked: 1, stars: {}, best: {}, totalScore: 0 };
+  b = b || { unlocked: 1, stars: {}, best: {}, totalScore: 0 };
+  const stars = { ...(a.stars || {}) };
+  for (const k of Object.keys(b.stars || {})) stars[k] = Math.max(stars[k] || 0, b.stars[k] || 0);
+  const best = { ...(a.best || {}) };
+  for (const k of Object.keys(b.best || {})) best[k] = Math.max(best[k] || 0, b.best[k] || 0);
+  return {
+    unlocked: Math.max(a.unlocked || 1, b.unlocked || 1),
+    stars, best,
+    totalScore: Object.values(best).reduce((x, y) => x + y, 0)
+  };
+}
+function mergeBoostersLocal(a, b) {
+  const out = {};
+  for (const k of ['bomb', 'hammer', 'lightning']) {
+    const av = a && typeof a[k] === 'number' ? a[k] : 3;
+    const bv = b && typeof b[k] === 'number' ? b[k] : 3;
+    out[k] = Math.max(av, bv);
+  }
+  return out;
+}
+function adoptServerProfile(sp) {
+  const ph = getCurrentPhone(); if (!ph || !sp) return;
+  const all = loadProfiles(); const prof = all[ph]; if (!prof) return;
+  prof.progress = mergeProgressLocal(prof.progress, sp.progress);
+  if (sp.boosters) prof.boosters = mergeBoostersLocal(prof.boosters, sp.boosters);
+  if (sp.name) prof.name = sp.name;
+  saveProfiles(all);
+}
+async function apiPost(path, payload) {
+  const r = await fetch(API_BASE + path, {
+    method: 'POST',
+    headers: { 'Content-Type': 'application/json' },
+    body: JSON.stringify(payload)
+  });
+  let data = null;
+  try { data = await r.json(); } catch (e) {}
+  return { ok: r.ok, status: r.status, data };
+}
+function serverSave() {
+  if (serverAuthBlocked) return;
+  if (syncTimer) clearTimeout(syncTimer);
+  syncTimer = setTimeout(syncNow, 900);   // debounce: not a call per tap
+}
+async function syncNow() {
+  const prof = currentProfile(); if (!prof || serverAuthBlocked) return;
+  try {
+    const { ok, status, data } = await apiPost('player-save', {
+      phone: prof.phone, dob: prof.dob, progress: prof.progress, boosters: prof.boosters
+    });
+    if (status === 403) { serverAuthBlocked = true; return; }
+    if (ok && data && data.profile) {
+      adoptServerProfile(data.profile);
+      if (!$('mapScreen').classList.contains('hidden')) refreshMap();
+    }
+  } catch (e) { /* offline — the local save stands; the next trigger retries */ }
+}
+async function serverLoginSync() {
+  const prof = currentProfile(); if (!prof || serverAuthBlocked) return;
+  try {
+    const { ok, status, data } = await apiPost('player-login', {
+      name: prof.name, phone: prof.phone, dob: prof.dob
+    });
+    if (status === 403) { serverAuthBlocked = true; return; }
+    if (ok && data && data.profile) {
+      adoptServerProfile(data.profile);
+      if (!$('mapScreen').classList.contains('hidden')) refreshMap();
+      serverSave();   // push the merged result back up
+    }
+  } catch (e) { /* offline — play locally, sync later */ }
+}
+window.addEventListener('online', () => { serverLoginSync(); });
+
 function musicOn() { return localStorage.getItem(LS_MUSIC) !== '0'; }
 function setMusicPref(on) { localStorage.setItem(LS_MUSIC, on ? '1' : '0'); }
 
@@ -551,6 +676,77 @@ const $ = id => document.getElementById(id);
 function show(screenId) {
   ['loginScreen','mapScreen','gameScreen'].forEach(s => $(s).classList.toggle('hidden', s !== screenId));
 }
+
+/* ================= level background themes =================
+   Every level gets the next theme in the set (level 1 = theme 1, level 2 =
+   theme 2, ...), so the background keeps changing — new colours AND a new
+   pattern — as the player climbs. Patterns are tiny inline SVG tiles (or CSS
+   gradients) drawn in soft white at low opacity so the board and text stay
+   perfectly readable; the board itself takes a soft tint of the theme. */
+function svgPat(inner, w, h) {
+  return 'url("data:image/svg+xml,' + encodeURIComponent(
+    '<svg xmlns="http://www.w3.org/2000/svg" width="' + w + '" height="' + h +
+    '" viewBox="0 0 ' + w + ' ' + h + '">' + inner + '</svg>') + '")';
+}
+const STAR_PATH = 'M12 2 L14.9 8.6 L22 9.3 L16.7 14 L18.2 21 L12 17.3 L5.8 21 L7.3 14 L2 9.3 L9.1 8.6 Z';
+const HEART_PATH = 'M12 21.35l-1.45-1.32C5.4 15.36 2 12.28 2 8.5 2 5.42 4.42 3 7.5 3c1.74 0 3.41.81 4.5 2.09C13.09 3.81 14.76 3 16.5 3 19.58 3 22 5.42 22 8.5c0 3.78-3.4 6.86-8.55 11.54L12 21.35z';
+const BG_THEMES = [
+  { name: 'Berry Dots',
+    gradient: 'linear-gradient(160deg, #ff9a9e 0%, #f86fb0 35%, #a855f7 75%, #6366f1 100%)',
+    pattern: svgPat('<circle cx="22" cy="22" r="10" fill="#ffffff" fill-opacity="0.13"/><circle cx="67" cy="67" r="7" fill="#ffffff" fill-opacity="0.11"/><circle cx="68" cy="16" r="4" fill="#ffffff" fill-opacity="0.10"/><circle cx="16" cy="70" r="4" fill="#ffffff" fill-opacity="0.10"/>', 90, 90),
+    size: '90px 90px', tint: 'rgba(120,20,80,.45)' },
+  { name: 'Mint Stripes',
+    gradient: 'linear-gradient(160deg, #6ee7b7 0%, #10b981 55%, #047857 100%)',
+    pattern: 'repeating-linear-gradient(45deg, rgba(255,255,255,.09) 0 16px, rgba(255,255,255,0) 16px 34px)',
+    size: 'auto', tint: 'rgba(3,84,63,.5)' },
+  { name: 'Starry Night',
+    gradient: 'linear-gradient(165deg, #8b5cf6 0%, #5b21b6 55%, #2e1065 100%)',
+    pattern: svgPat('<path d="' + STAR_PATH + '" transform="translate(10,8) scale(1.15)" fill="#ffffff" fill-opacity="0.16"/><path d="' + STAR_PATH + '" transform="translate(64,58) scale(0.8)" fill="#ffffff" fill-opacity="0.11"/><circle cx="88" cy="20" r="2.5" fill="#ffffff" fill-opacity="0.2"/><circle cx="30" cy="88" r="2" fill="#ffffff" fill-opacity="0.16"/><circle cx="52" cy="40" r="1.8" fill="#ffffff" fill-opacity="0.14"/>', 110, 110),
+    size: '110px 110px', tint: 'rgba(38,16,101,.55)' },
+  { name: 'Orange Swirls',
+    gradient: 'linear-gradient(160deg, #fcd34d 0%, #fb923c 45%, #ea580c 100%)',
+    pattern: svgPat('<g fill="none" stroke="#ffffff" stroke-opacity="0.13" stroke-width="5"><circle cx="34" cy="32" r="17"/><circle cx="34" cy="32" r="6"/></g><line x1="34" y1="49" x2="34" y2="74" stroke="#ffffff" stroke-opacity="0.11" stroke-width="5" stroke-linecap="round"/><g fill="none" stroke="#ffffff" stroke-opacity="0.10" stroke-width="4"><circle cx="92" cy="92" r="11"/></g>', 120, 120),
+    size: '120px 120px', tint: 'rgba(124,45,18,.5)' },
+  { name: 'Lemon Waves',
+    gradient: 'linear-gradient(160deg, #fef08a 0%, #a3e635 50%, #16a34a 100%)',
+    pattern: svgPat('<g fill="none" stroke="#ffffff" stroke-opacity="0.13" stroke-width="5" stroke-linecap="round"><path d="M0 14 Q15 2 30 14 T60 14 T90 14 T120 14"/><path d="M0 42 Q15 30 30 42 T60 42 T90 42 T120 42"/></g>', 120, 56),
+    size: '120px 56px', tint: 'rgba(54,83,20,.5)' },
+  { name: 'Blueberry Hearts',
+    gradient: 'linear-gradient(160deg, #93c5fd 0%, #3b82f6 50%, #6d28d9 100%)',
+    pattern: svgPat('<path d="' + HEART_PATH + '" transform="translate(8,10) scale(1.2)" fill="#ffffff" fill-opacity="0.12"/><path d="' + HEART_PATH + '" transform="translate(60,58) scale(0.85)" fill="#ffffff" fill-opacity="0.09"/>', 104, 104),
+    size: '104px 104px', tint: 'rgba(30,41,110,.5)' },
+  { name: 'Grape Diamonds',
+    gradient: 'linear-gradient(160deg, #d8b4fe 0%, #a855f7 50%, #6d28d9 100%)',
+    pattern: svgPat('<g fill="#ffffff" fill-opacity="0.06"><rect x="0" y="0" width="34" height="34"/><rect x="34" y="34" width="34" height="34"/></g>', 68, 68),
+    size: '68px 68px', tint: 'rgba(70,20,110,.45)' },
+  { name: 'Confetti Party',
+    gradient: 'linear-gradient(160deg, #f9a8d4 0%, #fb7185 50%, #f59e0b 100%)',
+    pattern: svgPat('<rect x="12" y="16" width="17" height="5.5" rx="2.75" transform="rotate(28 20 19)" fill="#ffffff" fill-opacity="0.17"/><rect x="58" y="10" width="15" height="5" rx="2.5" transform="rotate(-24 65 12)" fill="#ffffff" fill-opacity="0.13"/><rect x="30" y="52" width="16" height="5.5" rx="2.75" transform="rotate(64 38 55)" fill="#ffffff" fill-opacity="0.15"/><rect x="66" y="62" width="14" height="5" rx="2.5" transform="rotate(12 73 64)" fill="#ffffff" fill-opacity="0.12"/><circle cx="84" cy="34" r="3" fill="#ffffff" fill-opacity="0.16"/><circle cx="10" cy="80" r="2.6" fill="#ffffff" fill-opacity="0.14"/>', 96, 96),
+    size: '96px 96px', tint: 'rgba(131,24,67,.45)' },
+  { name: 'Bubble Sky',
+    gradient: 'linear-gradient(160deg, #a5f3fc 0%, #38bdf8 50%, #6366f1 100%)',
+    pattern: svgPat('<g fill="none" stroke="#ffffff" stroke-opacity="0.15" stroke-width="3"><circle cx="24" cy="26" r="13"/><circle cx="72" cy="66" r="9"/></g><circle cx="68" cy="16" r="5" fill="#ffffff" fill-opacity="0.10"/><circle cx="14" cy="78" r="3.5" fill="#ffffff" fill-opacity="0.12"/>', 100, 100),
+    size: '100px 100px', tint: 'rgba(12,53,110,.5)' },
+  { name: 'Raspberry Zigzag',
+    gradient: 'linear-gradient(160deg, #fda4af 0%, #f43f5e 50%, #9f1239 100%)',
+    pattern: svgPat('<g fill="none" stroke="#ffffff" stroke-opacity="0.12" stroke-width="4.5" stroke-linejoin="round" stroke-linecap="round"><path d="M0 12 L14 2 L28 12 L42 2 L56 12"/><path d="M0 32 L14 22 L28 32 L42 22 L56 32"/></g>', 56, 40),
+    size: '56px 40px', tint: 'rgba(110,10,45,.5)' }
+];
+let bgFlip = false, bgCurrent = -1;
+function themeIndexForLevel(n) { return (Math.max(1, n || 1) - 1) % BG_THEMES.length; }
+function applyTheme(levelNum) {
+  const idx = themeIndexForLevel(levelNum);
+  if (idx === bgCurrent) return;
+  bgCurrent = idx;
+  const t = BG_THEMES[idx];
+  const showEl = $(bgFlip ? 'bgA' : 'bgB'), hideEl = $(bgFlip ? 'bgB' : 'bgA');
+  showEl.style.backgroundImage = t.pattern + ', ' + t.gradient;
+  showEl.style.backgroundSize = t.size + ', cover';
+  showEl.classList.add('on');
+  hideEl.classList.remove('on');
+  bgFlip = !bgFlip;
+  document.documentElement.style.setProperty('--boardTint', t.tint);
+}
 function totalStars(p) { return Object.values(p.stars || {}).reduce((a, b) => a + b, 0); }
 
 function refreshMap() {
@@ -558,6 +754,7 @@ function refreshMap() {
   $('playerName').textContent = prof.name;
   $('avatarLetter').textContent = (prof.name.trim()[0] || 'P').toUpperCase();
   $('playerScore').textContent = 'Score ' + prof.progress.totalScore + ' · ★ ' + totalStars(prof.progress);
+  applyTheme(prof.progress.unlocked || 1);   // map wears the current level's background theme
   const grid = $('levelGrid'); grid.innerHTML = '';
   const unlocked = prof.progress.unlocked || 1;
   for (let n = 1; n <= unlocked; n++) {
@@ -589,6 +786,7 @@ $('loginBtn').addEventListener('click', () => {
   upsertProfile(name, phone, dob);
   if (musicOn()) Music.start();
   refreshMap();
+  serverLoginSync();   // fetch + merge the server profile (silent if offline)
 });
 
 /* ================= settings: ONE panel — Music / Privacy / Log Out ================= */
@@ -601,6 +799,62 @@ function openSettings() {
 function closeSettings() { $('settingsOverlay').classList.add('hidden'); }
 $('gearMap').addEventListener('click', openSettings);
 $('gearGame').addEventListener('click', openSettings);
+
+/* ================= rankings: Top 100 players on this device ================= */
+function escHtml(s) {
+  return String(s).replace(/[&<>"']/g, ch => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[ch]));
+}
+function rankRowHtml(rankLabel, name, level, score, you) {
+  return '<div class="rank-row' + (you ? ' you' : '') + '">' +
+    '<div class="rank-num">' + rankLabel + '</div>' +
+    '<div class="rank-name">' + escHtml(name) + (you ? '<span class="you-tag">You</span>' : '') + '</div>' +
+    '<div class="rank-meta">Level <b>' + level + '</b><br>Score <b>' + score + '</b></div></div>';
+}
+function medalFor(i) { return i === 0 ? '🥇' : i === 1 ? '🥈' : i === 2 ? '🥉' : (i + 1); }
+function renderLocalRankings() {
+  $('rankSub').textContent = 'Rankings on this phone';
+  $('rankNote').textContent = 'Worldwide ranking comes with the online version — this list shows players on this phone.';
+  const all = loadProfiles();
+  const curPhone = getCurrentPhone();
+  const rows = Object.values(all).map(p => {
+    const prog = p.progress || {};
+    const bestLv = Object.keys(prog.best || {}).reduce((m, k) => Math.max(m, parseInt(k, 10) || 0), 0);
+    return {
+      name: p.name || 'Player',
+      phone: p.phone,
+      level: Math.max(prog.unlocked || 1, bestLv),   // highest level reached
+      score: prog.totalScore || 0
+    };
+  });
+  rows.sort((a, b) => (b.level - a.level) || (b.score - a.score));   // level first, then score
+  const top = rows.slice(0, 100);
+  $('rankList').innerHTML = top.length
+    ? top.map((r, i) => rankRowHtml(medalFor(i), r.name, r.level, r.score, r.phone === curPhone)).join('')
+    : '<div class="rank-empty">No players yet — be the first!</div>';
+}
+function renderServerRankings(data) {
+  $('rankSub').textContent = 'Worldwide rankings · ' + data.totalPlayers + ' players';
+  $('rankNote').textContent = 'Live worldwide Top 100 — every Sweet Match player, on every phone.';
+  let html = data.entries.map((e, i) => rankRowHtml(medalFor(i), e.name, e.level, e.score, !!e.isYou)).join('');
+  if (data.you && !data.entries.some(e => e.isYou)) {
+    html += '<div class="rank-note" style="text-align:center;margin-top:8px">— Your rank —</div>' +
+      rankRowHtml(data.you.rank, data.you.name, data.you.level, data.you.score, true);
+  }
+  $('rankList').innerHTML = html || '<div class="rank-empty">No players yet — be the first!</div>';
+}
+async function openRankings() {
+  renderLocalRankings();   // instant, always works — even offline
+  $('rankOverlay').classList.remove('hidden');
+  const prof = currentProfile();
+  try {
+    const { ok, data } = await apiPost('leaderboard', { phone: prof ? prof.phone : '' });
+    if (ok && data && Array.isArray(data.entries)) renderServerRankings(data);
+  } catch (e) { /* offline or server not answering — the on-phone list stays */ }
+}
+function closeRankings() { $('rankOverlay').classList.add('hidden'); }
+$('rankMap').addEventListener('click', openRankings);
+$('rankGame').addEventListener('click', openRankings);
+$('rankClose').addEventListener('click', closeRankings);
 $('settingsClose').addEventListener('click', closeSettings);
 $('musicToggle').addEventListener('change', e => {
   setMusicPref(e.target.checked);
@@ -1299,6 +1553,7 @@ boardEl.addEventListener('pointerup', e => {
 /* ---------- level flow ---------- */
 function startLevel(n) {
   level = n; cfg = levelConfig(n);
+  applyTheme(n);   // this level's background theme
   score = 0; movesLeft = cfg.moves; selected = null; busy = false;
   clearIdleTimer(); hideGuideBtn();
   armedBooster = null; updateBoosterBar();
@@ -1384,8 +1639,8 @@ $('backBtn').addEventListener('click', () => { gameActive = false; clearIdleTime
 (function init() {
   const logo = $('logoCandies');
   CANDY_ART.images.forEach(src => { const im = document.createElement('img'); im.src = src; im.alt = ''; logo.appendChild(im); });
-  if (currentProfile()) refreshMap();
-  else show('loginScreen');
+  if (currentProfile()) { refreshMap(); serverLoginSync(); }
+  else { applyTheme(1); show('loginScreen'); }
 })();
 </script>
 </body>
