@@ -323,6 +323,71 @@
   .g2048-cell.big { font-size:19px; }
   @media (max-width:400px) { #g2048Grid { grid-template-columns:repeat(4, 70px); } .g2048-cell { height:70px; font-size:25px; } }
 
+  /* ---------- mini-game full-screen mode ----------
+     When any mini-game opens, its screen becomes a fixed full-viewport
+     layer: the canvas fills the whole phone/browser window, the top bar
+     and status become a compact overlay row, helper buttons float above
+     the canvas bottom, and the page cannot scroll behind it. Leaving
+     the game removes the class and restores the normal layout. */
+  body.mg-fs { overflow:hidden; }
+  .screen.mg-fs {
+    position:fixed; inset:0; width:100vw; height:100dvh; z-index:30;
+    padding:0; background:#101828;
+  }
+  .mg-fs .mg-canvas-wrap { position:absolute; inset:0; display:block; }
+  .mg-fs .mg-canvas {
+    width:100%; height:100%; display:block; border-radius:0;
+    box-shadow:none; max-width:none; touch-action:none;
+  }
+  .mg-fs .mg-topbar {
+    position:absolute; top:0; left:0; right:0; z-index:5; margin:0;
+    padding:calc(6px + env(safe-area-inset-top)) 10px 18px;
+    background:linear-gradient(180deg, rgba(0,0,0,.45), rgba(0,0,0,0));
+    pointer-events:none;
+  }
+  .mg-fs .mg-topbar > * { pointer-events:auto; }
+  .mg-fs .mg-topbar .icon-btn { width:40px; height:40px; font-size:19px; }
+  .mg-fs .mg-title { font-size:16px; }
+  .mg-fs .mg-status {
+    position:absolute; left:0; right:0; z-index:4; margin:0;
+    top:calc(52px + env(safe-area-inset-top));
+    font-size:13.5px; pointer-events:none;
+  }
+  .mg-fs .helper-row {
+    position:absolute; left:0; right:0; z-index:5; margin:0; padding:0 10px;
+    bottom:calc(10px + env(safe-area-inset-bottom));
+  }
+  .mg-fs .rank-note { display:none; }
+  /* in-flow extras (Ludo dice button, 2048 restart) float above the helpers */
+  .mg-extra { text-align:center; margin-top:10px; }
+  .mg-fs .mg-extra {
+    position:absolute; left:0; right:0; z-index:5; text-align:center; margin:0;
+    bottom:calc(58px + env(safe-area-inset-bottom));
+  }
+  /* Ludo's square board and the 2048 grid stay square, centred, as large as fits */
+  #ludoScreen.mg-fs .mg-canvas-wrap, #g2048Screen.mg-fs .mg-canvas-wrap {
+    display:flex; align-items:center; justify-content:center;
+  }
+  #ludoScreen.mg-fs .mg-canvas { width:min(100vw, 100dvh); height:min(100vw, 100dvh); }
+  .mg-fs #g2048Grid { --cell:min(20vw, 15dvh, 104px); grid-template-columns:repeat(4, var(--cell)); }
+  .mg-fs .g2048-cell { height:var(--cell); font-size:calc(var(--cell) * .36); }
+  .mg-fs .g2048-cell.v128, .mg-fs .g2048-cell.v256, .mg-fs .g2048-cell.v512 { font-size:calc(var(--cell) * .3); }
+  .mg-fs .g2048-cell.v1024, .mg-fs .g2048-cell.v2048, .mg-fs .g2048-cell.big { font-size:calc(var(--cell) * .24); }
+
+  /* ---------- snake colour picker ---------- */
+  .snake-startbar { display:flex; justify-content:center; margin:2px 0 4px; }
+  .mg-fs .snake-startbar {
+    position:absolute; left:0; right:0; z-index:5; margin:0;
+    top:calc(84px + env(safe-area-inset-top));
+    display:flex; justify-content:center; pointer-events:none;
+  }
+  .snake-colors { display:flex; align-items:center; gap:8px; justify-content:center; flex-wrap:wrap; }
+  .mg-fs .snake-colors { pointer-events:auto; background:rgba(0,0,0,.28); padding:7px 12px; border-radius:999px; }
+  .snake-colors .sc-label { font-size:13px; font-weight:800; text-shadow:0 1px 3px rgba(0,0,0,.4); }
+  .swatch { width:30px; height:30px; border-radius:50%; border:3px solid rgba(255,255,255,.55); cursor:pointer; padding:0; box-shadow:0 2px 6px rgba(0,0,0,.3); }
+  .swatch.sel { border-color:#ffe45e; transform:scale(1.18); box-shadow:0 0 0 2px rgba(0,0,0,.25), 0 0 10px #ffe45e; }
+  .swatch.rainbow { background:conic-gradient(#ef4444,#f59e0b,#facc15,#22c55e,#38bdf8,#a855f7,#ef4444); }
+
   .stars-big { font-size:44px; text-align:center; color:#ffb340; letter-spacing:6px; text-shadow:0 3px 0 rgba(0,0,0,.12); margin:6px 0; }
   .stars-big .off { color:#ddd3ea; }
   .end-stats { text-align:center; font-size:16px; margin-bottom:6px; }
@@ -480,6 +545,7 @@
       </div>
     </div>
     <div class="mg-status" id="snakeStatus">Score 0 · Best 0</div>
+    <div class="snake-startbar"><div class="snake-colors" id="snakeColors"></div></div>
     <div class="mg-canvas-wrap"><canvas id="snakeCanvas" class="mg-canvas" width="380" height="380"></canvas></div>
     <div class="helper-row" id="snakeHelpers"></div>
     <p class="rank-note" style="text-align:center">Your snake follows your finger or mouse. Eat the glowing food to grow — and never run into a bot's body!</p>
@@ -513,7 +579,7 @@
     </div>
     <div class="mg-status" id="ludoStatus">Your turn — tap the dice</div>
     <div class="mg-canvas-wrap"><canvas id="ludoCanvas" class="mg-canvas" width="380" height="380"></canvas></div>
-    <div style="text-align:center;margin-top:10px">
+    <div class="mg-extra">
       <button class="btn green" id="ludoDice" style="width:auto;padding:12px 30px;font-size:19px">🎲 Roll Dice</button>
     </div>
     <div class="helper-row" id="ludoHelpers"></div>
@@ -549,7 +615,7 @@
     <div class="mg-status" id="g2048Status">Score 0 · Best 0</div>
     <div class="mg-canvas-wrap"><div id="g2048Grid"></div></div>
     <div class="helper-row" id="g2048Helpers"></div>
-    <div style="text-align:center;margin-top:10px">
+    <div class="mg-extra">
       <button class="btn blue" id="g2048Restart" style="width:auto;padding:11px 26px">↻ New Game</button>
     </div>
     <p class="rank-note" style="text-align:center">Swipe (or use arrow keys) to slide and merge the tiles. Reach 2048!</p>
@@ -619,28 +685,39 @@
   </div>
 </div>
 
-<!-- ================= STORE (boosters with coins or money + membership) ================= -->
+<!-- ================= STORE =================
+     Two faces of one panel. The MAIN store (lobby / candy map header)
+     holds ONLY the Membership. The candy game's OWN store (opened from
+     inside the game) holds the booster packs — coins and money prices.
+     Each mini-game has its own separate helper store on top of that. -->
 <div id="storeOverlay" class="overlay hidden">
   <div class="panel">
-    <h2>🛒 Store</h2>
+    <h2 id="storeTitle">👑 Membership</h2>
     <div class="sub" id="storePlayer">Player</div>
     <div id="storeBody">
-      <div class="store-balance">🪙 Coins: <b id="storeCoins">0</b> &nbsp;·&nbsp; ◆ Black Diamonds: <b id="storeDiamonds">0</b></div>
+      <div class="store-balance" id="storeBalance">🪙 Coins: <b id="storeCoins">0</b> &nbsp;·&nbsp; ◆ Black Diamonds: <b id="storeDiamonds">0</b></div>
       <div class="store-msg" id="storeMsg"></div>
       <div class="store-confirm hidden" id="storeConfirm">
         <div id="storeConfirmText"></div>
         <button class="btn green" id="storeConfirmYes">Confirm</button>
         <button class="btn grey" id="storeConfirmNo">Cancel</button>
       </div>
-      <h3 class="store-h">Buy with Coins</h3>
-      <p class="rank-note" style="margin-top:0">You earn coins equal to your score in every level you complete. Spending coins never reduces your ranking score.</p>
-      <div id="storeCoinList"></div>
-      <h3 class="store-h">Buy with Money</h3>
-      <div id="storeMoneyList"></div>
-      <h3 class="store-h">Membership</h3>
-      <div class="store-member">
-        <span class="sm-name">👑 Sweet Member — £4.99/month</span><span class="soon-tag">Coming soon</span><br>
-        Benefits: <b>No ads</b> · <b>+10 Bomb, +10 Hammer, +10 Lightning every month</b>
+      <div id="storeCoinSection">
+        <h3 class="store-h">Buy with Coins</h3>
+        <p class="rank-note" style="margin-top:0">You earn coins equal to your score in every level you complete. Spending coins never reduces your ranking score.</p>
+        <div id="storeCoinList"></div>
+      </div>
+      <div id="storeMoneySection">
+        <h3 class="store-h">Buy with Money</h3>
+        <div id="storeMoneyList"></div>
+      </div>
+      <div id="storeMemberSection">
+        <h3 class="store-h">Membership</h3>
+        <div class="store-member">
+          <span class="sm-name">👑 Sweet Member — £4.99/month</span><span class="soon-tag">Coming soon</span><br>
+          Benefits: <b>No ads</b> · <b>+10 Bomb, +10 Hammer, +10 Lightning every month</b><br>
+          One membership covers the whole app — every game included.
+        </div>
       </div>
     </div>
     <button class="btn blue" id="storeClose">✕ Close</button>
@@ -765,7 +842,7 @@ function currentProfile() {
 function upsertProfile(name, phone, dob) {
   const all = loadProfiles();
   if (!all[phone]) {
-    all[phone] = { name, phone, dob, progress: { unlocked: 1, stars: {}, best: {}, totalScore: 0 }, boosters: { bomb: 3, hammer: 3, lightning: 3 }, coins: 0, diamonds: 0 };
+    all[phone] = { name, phone, dob, progress: { unlocked: 1, stars: {}, best: {}, totalScore: 0 }, boosters: { bomb: 3, hammer: 3, lightning: 3 }, coins: 0, diamonds: 0, snakeColor: 'green' };
   } else {
     all[phone].name = name; all[phone].dob = dob;
   }
@@ -891,6 +968,16 @@ function changeDiamond(delta) {
   saveProfiles(all);
   serverSave();
 }
+/* The player's own Snake colour is a PREFERENCE on the profile
+   (snakeColor): one of the picker's palette keys. It syncs to the
+   server with the other preferences (latest choice wins) so the
+   colour follows the player's login to any phone. */
+const SNAKE_COLOR_KEYS = ['green', 'red', 'blue', 'purple', 'orange', 'pink', 'gold', 'black', 'rainbow'];
+function snakeColorKey() {
+  const prof = currentProfile();
+  const k = prof && prof.snakeColor;
+  return SNAKE_COLOR_KEYS.includes(k) ? k : 'green';
+}
 
 /* ================= server sync =================
    Progress also lives on the game's server under the same phone-number
@@ -952,6 +1039,7 @@ function adoptServerProfile(sp, boosterSource) {
     if (typeof sp.coins === 'number') prof.coins = sp.coins;
     if (typeof sp.diamonds === 'number') prof.diamonds = sp.diamonds;
     if (sp.helpers) prof.helpers = copyHelpers(sp.helpers);
+    if (SNAKE_COLOR_KEYS.includes(sp.snakeColor)) prof.snakeColor = sp.snakeColor;
   }
   if (sp.name) prof.name = sp.name;
   saveProfiles(all);
@@ -977,7 +1065,8 @@ async function syncNow() {
     const { ok, status, data } = await apiPost('player-save', {
       phone: prof.phone, dob: prof.dob, progress: prof.progress, boosters: prof.boosters,
       coins: coinBalance(), diamonds: diamondCount(),
-      records: getRecords(), helpers: copyHelpers(prof.helpers)
+      records: getRecords(), helpers: copyHelpers(prof.helpers),
+      snakeColor: snakeColorKey()
     });
     if (status === 403) { serverAuthBlocked = true; return; }
     if (ok && data && data.profile) {
@@ -1335,10 +1424,13 @@ function closeRankings() { $('rankOverlay').classList.add('hidden'); }
 $('rankMap').addEventListener('click', () => openRankings('sweet'));
 $('rankGame').addEventListener('click', () => openRankings('sweet'));
 $('rankClose').addEventListener('click', closeRankings);
-/* ================= store: boosters with coins or money + membership =================
-   ONE Store panel holds everything: booster packs buyable with coins
-   earned in the game, the same packs priced in real money (honest
-   notice — no payment system in the web version), and Membership.
+/* ================= store: membership (main) + booster packs (candy game's own) =================
+   The MAIN store — opened from the lobby and the candy map header —
+   holds ONLY the Membership: one membership covers the whole app.
+   The candy game's OWN store — opened from inside the game — holds
+   the booster packs: buyable with coins earned in the game, and the
+   same packs priced in real money (honest notice — no payment system
+   in the web version). Each mini-game also has its own helper store.
    Spending coins NEVER reduces the ranking totalScore: coins are a
    separate balance, earned equal to each completed level's score. */
 const STORE_PACKS = [
@@ -1378,6 +1470,7 @@ function approxText(gbp) {
 function fmtCoins(n) { return Number(n || 0).toLocaleString('en-GB'); }
 
 let storePending = null;   // coin pack awaiting the in-panel confirm tap
+let storeMode = 'member';  // 'member' = main store (Membership only) · 'candy' = the candy game's own store (booster packs)
 function showStoreMsg(text, isErr) {
   const m = $('storeMsg');
   m.textContent = text || '';
@@ -1385,6 +1478,13 @@ function showStoreMsg(text, isErr) {
 }
 function renderStore() {
   const prof = currentProfile();
+  const candy = storeMode === 'candy';
+  $('storeTitle').textContent = candy ? '🛒 Sweet Match Store' : '👑 Membership';
+  $('storeCoinSection').classList.toggle('hidden', !candy);
+  $('storeMoneySection').classList.toggle('hidden', !candy);
+  $('storeBalance').classList.toggle('hidden', !candy);
+  $('storeMemberSection').classList.toggle('hidden', candy);
+  if (!candy && storePending) storePending = null;
   $('storePlayer').textContent = prof ? ('Signed in as ' + prof.name) : 'Not signed in';
   $('storeCoins').textContent = fmtCoins(coinBalance());
   $('storeDiamonds').textContent = diamondCount();
@@ -1424,11 +1524,15 @@ function confirmBuyWithCoins() {
   renderStore();
   if (typeof updateBoosterBar === 'function') updateBoosterBar();
 }
-function openStore() { storePending = null; showStoreMsg(''); renderStore(); $('storeOverlay').classList.remove('hidden'); }
+function openStore(mode) {
+  storeMode = mode === 'candy' ? 'candy' : 'member';
+  storePending = null; showStoreMsg(''); renderStore();
+  $('storeOverlay').classList.remove('hidden');
+}
 function closeStore() { $('storeOverlay').classList.add('hidden'); }
-$('storeMap').addEventListener('click', openStore);
-$('storeGame').addEventListener('click', openStore);
-$('storeLobby').addEventListener('click', openStore);
+$('storeMap').addEventListener('click', () => openStore('member'));
+$('storeLobby').addEventListener('click', () => openStore('member'));
+$('storeGame').addEventListener('click', () => openStore('candy'));
 $('rankLobby').addEventListener('click', () => openRankings('sweet'));
 $('gearLobby').addEventListener('click', openSettings);
 $('homeMap').addEventListener('click', showLobby);
@@ -2308,6 +2412,91 @@ $('mgEndPrimary').addEventListener('click', () => { hideMgEnd(); if (mgReplayFn)
 $('mgEndRevive').addEventListener('click', () => { hideMgEnd(); if (mgReviveFn) mgReviveFn(); });
 $('mgEndLobby').addEventListener('click', () => { hideMgEnd(); stopAllMiniGames(); showLobby(); });
 
+/* ---------- mini-game full-screen mode ----------
+   Every mini-game opens full-screen: its screen becomes a fixed
+   full-viewport layer (the .mg-fs CSS), the canvas is sized to the
+   window, the HUD floats on top as a compact overlay and the page
+   cannot scroll. Leaving the game removes the classes and restores
+   the normal layout. Each canvas game keeps its own internal
+   coordinate system; resizing only changes how much of it is visible
+   (Snake's camera) or rescales the playfield to the window (Bubble,
+   Ludo, Fruit). No background music plays inside the mini-games —
+   only sound effects (below). */
+function mgViewportSize() {
+  const vv = window.visualViewport;
+  return {
+    w: Math.max(280, Math.round(vv ? vv.width : window.innerWidth)),
+    h: Math.max(280, Math.round(vv ? vv.height : window.innerHeight))
+  };
+}
+function mgFitCanvas(cv, mode) {
+  if (!cv) return;
+  const { w, h } = mgViewportSize();
+  if (mode === 'fill') { cv.width = w; cv.height = h; }
+  else { const s = Math.min(w, h); cv.width = s; cv.height = s; }
+}
+function mgEnterFs(screenId) {
+  document.body.classList.add('mg-fs');
+  const el = $(screenId); if (el) el.classList.add('mg-fs');
+  mgResizeActive();
+}
+function mgExitFs() {
+  document.body.classList.remove('mg-fs');
+  document.querySelectorAll('.screen.mg-fs').forEach(el => el.classList.remove('mg-fs'));
+}
+function mgResizeActive() {
+  if ($('snakeScreen').classList.contains('mg-fs')) mgFitCanvas($('snakeCanvas'), 'fill');
+  if ($('bubbleScreen').classList.contains('mg-fs')) mgFitBubble();
+  if ($('ludoScreen').classList.contains('mg-fs')) mgFitCanvas($('ludoCanvas'), 'square');
+  if ($('fruitScreen').classList.contains('mg-fs')) {
+    mgFitCanvas($('fruitCanvas'), 'fill');
+    const cv = $('fruitCanvas');
+    FR.W = cv.width; FR.H = cv.height;   // Fruit's physics live in canvas units
+  }
+}
+let mgFsResizeTimer = null;
+function mgScheduleResize() {
+  if (!document.body.classList.contains('mg-fs')) return;
+  clearTimeout(mgFsResizeTimer);
+  mgFsResizeTimer = setTimeout(mgResizeActive, 120);
+}
+window.addEventListener('resize', mgScheduleResize);
+if (window.visualViewport) window.visualViewport.addEventListener('resize', mgScheduleResize);
+
+/* ---------- shared mini-game sound effects (WebAudio) ----------
+   Generated on the spot with the same audio() context as the candy
+   game's popSound/sparkleSound — no audio files, modest volumes.
+   Sound effects play in EVERY game; the Settings toggle governs the
+   background music only, exactly as it already did for the candy
+   game's pops. */
+function sfxTone(freq, delay, dur, type, vol, slideTo) {
+  const ac = audio(); if (!ac) return;
+  const t = ac.currentTime + (delay || 0);
+  const o = ac.createOscillator(), g = ac.createGain();
+  o.type = type || 'sine';
+  o.frequency.setValueAtTime(freq, t);
+  if (slideTo) o.frequency.exponentialRampToValueAtTime(Math.max(30, slideTo), t + dur);
+  g.gain.setValueAtTime(vol || 0.09, t);
+  g.gain.exponentialRampToValueAtTime(0.001, t + dur);
+  o.connect(g); g.connect(ac.destination); o.start(t); o.stop(t + dur + 0.02);
+}
+function sfxNoise(delay, dur, vol, freq) {
+  const ac = audio(); if (!ac) return;
+  const t = ac.currentTime + (delay || 0);
+  const len = Math.max(1, Math.floor(ac.sampleRate * dur));
+  const buf = ac.createBuffer(1, len, ac.sampleRate);
+  const d = buf.getChannelData(0);
+  for (let i = 0; i < len; i++) d[i] = (Math.random() * 2 - 1) * (1 - i / len);
+  const src = ac.createBufferSource(); src.buffer = buf;
+  const f = ac.createBiquadFilter(); f.type = 'bandpass'; f.frequency.value = freq || 1600; f.Q.value = 0.9;
+  const g = ac.createGain(); g.gain.value = vol || 0.1;
+  src.connect(f); f.connect(g); g.connect(ac.destination); src.start(t);
+}
+function sfxJingle(win) {
+  const notes = win ? [523, 659, 784, 1047] : [392, 330, 262, 196];
+  notes.forEach((f, i) => sfxTone(f, i * 0.1, 0.24, 'triangle', 0.09));
+}
+
 /* ---------- helper buttons inside a game ---------- */
 const MG_REFRESH = {};   // game key -> function re-rendering its helper row
 function renderHelperRow(elId, game, defs, onUse) {
@@ -2442,6 +2631,46 @@ const SN = {
 };
 const SN_FOOD_COLORS = ['#fde047', '#f472b6', '#4ade80', '#60a5fa', '#fb923c', '#c084fc'];
 const SN_BOT_COLORS = ['#f87171', '#fbbf24', '#38bdf8', '#a78bfa', '#34d399'];
+/* ---------- the player's snake colour ----------
+   A row of swatches on the Snake screen sets the PLAYER's snake
+   colour (bots keep their own). The body is drawn as a gradient
+   derived from the chosen colour — darker tail, main body, lighter
+   head — and 'rainbow' cycles hues along the body. The choice is a
+   profile preference (snakeColor, see script 1): saved per profile
+   in local storage AND synced to the server, so it follows the
+   player's login to any phone. */
+const SNAKE_PALETTE = {
+  green:   { main: '#22c55e', light: '#4ade80', dark: '#15803d' },
+  red:     { main: '#ef4444', light: '#f87171', dark: '#b91c1c' },
+  blue:    { main: '#3b82f6', light: '#60a5fa', dark: '#1d4ed8' },
+  purple:  { main: '#a855f7', light: '#c084fc', dark: '#7e22ce' },
+  orange:  { main: '#f97316', light: '#fb923c', dark: '#c2410c' },
+  pink:    { main: '#ec4899', light: '#f472b6', dark: '#be185d' },
+  gold:    { main: '#eab308', light: '#facc15', dark: '#a16207' },
+  black:   { main: '#374151', light: '#6b7280', dark: '#111827' },
+  rainbow: { main: '#f43f5e', light: '#fb7185', dark: '#be123c' }
+};
+function snakePalette() { return SNAKE_PALETTE[snakeColorKey()] || SNAKE_PALETTE.green; }
+function setSnakeColor(key) {
+  if (!SNAKE_COLOR_KEYS.includes(key)) return;
+  const ph = getCurrentPhone(); if (!ph) return;
+  const all = loadProfiles(); if (!all[ph]) return;
+  all[ph].snakeColor = key;
+  saveProfiles(all);
+  serverSave();   // the preference follows the player to any phone
+  if (SN.player) SN.player.color = snakePalette().main;
+  renderSnakeColors();
+}
+function renderSnakeColors() {
+  const el = $('snakeColors'); if (!el) return;
+  const cur = snakeColorKey();
+  el.innerHTML = '<span class="sc-label">Your snake:</span>' + SNAKE_COLOR_KEYS.map(k =>
+    '<button class="swatch' + (k === 'rainbow' ? ' rainbow' : '') + (k === cur ? ' sel' : '') +
+    '" data-scolor="' + k + '" aria-label="' + k + ' snake"' +
+    (k === 'rainbow' ? '' : ' style="background:' + SNAKE_PALETTE[k].main + '"') + '></button>').join('');
+  el.querySelectorAll('[data-scolor]').forEach(b =>
+    b.addEventListener('click', () => { audio(); setSnakeColor(b.dataset.scolor); }));
+}
 function snakeMake(x, y, angle, len, color, isPlayer) {
   const pts = [];
   for (let i = 0; i < len; i++) pts.push({ x: x - Math.cos(angle) * i * 5, y: y - Math.sin(angle) * i * 5 });
@@ -2493,7 +2722,7 @@ function snakeSpawnFood(x, y, big) {
   });
 }
 function snakeReset() {
-  SN.player = snakeMake(SN.W / 2, SN.H / 2, 0.4, 26, '#22c55e', true);
+  SN.player = snakeMake(SN.W / 2, SN.H / 2, 0.4, 26, snakePalette().main, true);
   SN.bots = [];
   for (let i = 0; i < 5; i++) {
     const a = Math.random() * Math.PI * 2;
@@ -2537,13 +2766,19 @@ function snakeEat(s) {
     if (dx * dx + dy * dy < (13 + f.r) * (13 + f.r)) {
       SN.food.splice(i, 1);
       s.targetLen += 13 * f.v;
-      if (s.isPlayer) { SN.score += f.v; snakeStatus(); }
+      if (s.isPlayer) {
+        SN.score += f.v; snakeStatus();
+        const nowS = performance.now();   // eat blip, throttled so a food cluster doesn't buzz
+        if (nowS - (SN.lastEatSfx || 0) > 70) { SN.lastEatSfx = nowS; sfxTone(540 + (SN.score % 5) * 40, 0, 0.06, 'sine', 0.05); }
+      }
       snakeSpawnFood();
     }
   }
 }
 function snakeKillBot(b) {
   b.alive = false;
+  const nowK = performance.now();   // a bot died — sparkle, throttled for pile-ups
+  if (nowK - (SN.lastKillSfx || 0) > 120) { SN.lastKillSfx = nowK; sfxTone(240, 0, 0.14, 'sawtooth', 0.05, 720); sfxNoise(0, 0.08, 0.05, 2400); }
   for (let i = 0; i < b.pts.length; i += 4) snakeSpawnFood(b.pts[i].x, b.pts[i].y, true);
   const a = Math.random() * Math.PI * 2;
   let x = 250 + Math.random() * (SN.W - 500), y = 250 + Math.random() * (SN.H - 500);
@@ -2553,6 +2788,7 @@ function snakeKillBot(b) {
 function snakeDie() {
   if (SN.over) return;
   SN.over = true;
+  sfxJingle(false);
   SN.deathSpot = { x: SN.player.pts[0].x, y: SN.player.pts[0].y, len: SN.player.targetLen };
   reportRecord('snakeBest', SN.score);
   const best = getRecords().snakeBest;
@@ -2566,7 +2802,7 @@ function snakeRevive() {
   if (helperCount('snake', 'revive') <= 0 || !SN.deathSpot) return;
   changeHelper('snake', 'revive', -1);
   const d = SN.deathSpot;
-  SN.player = snakeMake(d.x, d.y, Math.random() * Math.PI * 2, Math.max(12, Math.round(d.len / 5 / 2)), '#22c55e', true);
+  SN.player = snakeMake(d.x, d.y, Math.random() * Math.PI * 2, Math.max(12, Math.round(d.len / 5 / 2)), snakePalette().main, true);
   SN.over = false;
   SN.invulnUntil = performance.now() + 3000;
   renderSnakeHelpers();
@@ -2631,13 +2867,34 @@ function snakeDraw() {
     ctx.fillStyle = f.color; ctx.shadowColor = f.color; ctx.shadowBlur = 9; ctx.fill(); ctx.shadowBlur = 0;
   }
   const drawSnake = (s) => {
-    ctx.beginPath();
-    let started = false;
-    for (let i = s.pts.length - 1; i >= 0; i--) {
-      const x = s.pts[i].x - camX, y = s.pts[i].y - camY;
-      if (!started) { ctx.moveTo(x, y); started = true; } else ctx.lineTo(x, y);
+    ctx.lineWidth = 17; ctx.lineCap = 'round'; ctx.lineJoin = 'round';
+    if (s.isPlayer && snakeColorKey() === 'rainbow') {
+      // rainbow: every body segment gets the next hue along the body
+      for (let i = s.pts.length - 1; i > 0; i--) {
+        ctx.beginPath();
+        ctx.moveTo(s.pts[i].x - camX, s.pts[i].y - camY);
+        ctx.lineTo(s.pts[i - 1].x - camX, s.pts[i - 1].y - camY);
+        ctx.strokeStyle = 'hsl(' + ((i * 9 + performance.now() / 14) % 360) + ', 85%, 55%)';
+        ctx.stroke();
+      }
+    } else {
+      ctx.beginPath();
+      let started = false;
+      for (let i = s.pts.length - 1; i >= 0; i--) {
+        const x = s.pts[i].x - camX, y = s.pts[i].y - camY;
+        if (!started) { ctx.moveTo(x, y); started = true; } else ctx.lineTo(x, y);
+      }
+      if (s.isPlayer) {
+        // the player's snake is shaded from its chosen colour:
+        // darker tail, main colour mid-body, lighter head
+        const pal = snakePalette();
+        const tail = s.pts[s.pts.length - 1], head = s.pts[0];
+        const g = ctx.createLinearGradient(tail.x - camX, tail.y - camY, head.x - camX, head.y - camY);
+        g.addColorStop(0, pal.dark); g.addColorStop(0.55, pal.main); g.addColorStop(1, pal.light);
+        ctx.strokeStyle = g;
+      } else ctx.strokeStyle = s.color;
+      ctx.stroke();
     }
-    ctx.strokeStyle = s.color; ctx.lineWidth = 17; ctx.lineCap = 'round'; ctx.lineJoin = 'round'; ctx.stroke();
     const h = s.pts[0], hx = h.x - camX, hy = h.y - camY;
     const ex = Math.cos(s.angle), ey = Math.sin(s.angle), px = -ey, py = ex;
     ctx.fillStyle = '#fff';
@@ -2683,8 +2940,10 @@ function renderSnakeHelpers() {
 function openSnake() {
   stopAllMiniGames();
   show('snakeScreen');
+  mgEnterFs('snakeScreen');   // full-screen: canvas sized to the window
   snakeReset();
   renderSnakeHelpers();
+  renderSnakeColors();
   SN.running = true; SN.lastTs = 0;
   SN.raf = requestAnimationFrame(snakeLoop);
 }
@@ -2722,6 +2981,18 @@ const BB = {
   score: 0, shotsLeft: 6, pushEvery: 6, aimLong: false
 };
 function bbRowLen(r) { return r % 2 === 0 ? BB.cols : BB.cols - 1; }
+/* Full-screen playfield: the internal coordinate system follows the
+   window. The bubble radius scales with the width so the 9-column
+   grid always spans the screen, and the danger line sits just above
+   the shooter at the bottom. Called on open and on resize/rotation. */
+function mgFitBubble() {
+  const { w, h } = mgViewportSize();
+  const cv = $('bubbleCanvas'); if (cv) { cv.width = w; cv.height = h; }
+  BB.W = w; BB.H = h;
+  BB.R = Math.max(13, Math.floor(w / (BB.cols * 2)));
+  BB.topY = 12;
+  BB.lineY = h - 84;
+}
 function bbCellXY(r, c) {
   return { x: BB.R + c * BB.R * 2 + (r % 2 ? BB.R : 0), y: BB.topY + BB.R + r * (BB.R * 1.74) };
 }
@@ -2791,6 +3062,7 @@ function bbStatus() {
 function bbGameOver() {
   if (BB.over) return;
   BB.over = true;
+  sfxJingle(false);
   reportRecord('bubbleBest', BB.score);
   showMgEnd('🫧 Game Over', 'Score <b>' + BB.score + '</b> · Best <b>' + getRecords().bubbleBest + '</b>', () => bbReset());
 }
@@ -2829,20 +3101,23 @@ function bbPlaceBubble(x, y, color) {
   if (group.length >= 3) {
     for (const [r, c] of group) BB.rows[r][c] = -1;
     BB.score += group.length * 10;
+    popSound(Math.min(6, group.length));   // the pop
     const sup = bubbleSupported(BB.rows, BB.cols);
     let dropped = 0;
     for (let r = 0; r < BB.rows.length; r++) for (let c = 0; c < BB.rows[r].length; c++) {
       if (BB.rows[r][c] >= 0 && !sup.has(r + ',' + c)) { BB.rows[r][c] = -1; dropped++; }
     }
     BB.score += dropped * 20;
+    if (dropped > 0) sparkleSound();   // drop bonus sparkle
     // trim empty bottom rows
     while (BB.rows.length && BB.rows[BB.rows.length - 1].every(v => v < 0)) BB.rows.pop();
-    if (!BB.rows.length) { BB.score += 500; for (let r = 0; r < 4; r++) BB.rows.push(bbNewRow(r)); }
+    if (!BB.rows.length) { BB.score += 500; sfxJingle(true); for (let r = 0; r < 4; r++) BB.rows.push(bbNewRow(r)); }   // whole board cleared!
   }
   BB.shotsLeft--;
   if (BB.shotsLeft <= 0) {
     BB.rows.unshift(bbNewRow(0));
     BB.shotsLeft = BB.pushEvery;
+    sfxTone(196, 0, 0.14, 'square', 0.05); sfxTone(196, 0.18, 0.14, 'square', 0.05);   // new-row warning: two low beeps
   }
   BB.cur = BB.next;
   BB.next = bbRandomColor();
@@ -2930,6 +3205,7 @@ function renderBubbleHelpers() {
 function openBubble() {
   stopAllMiniGames();
   show('bubbleScreen');
+  mgEnterFs('bubbleScreen');   // full-screen: playfield sized to the window
   bbReset();
   renderBubbleHelpers();
   BB.running = true; BB.lastTs = 0;
@@ -2951,6 +3227,7 @@ function stopBubble() { BB.running = false; if (BB.raf) cancelAnimationFrame(BB.
   cv.addEventListener('pointerdown', aim);
   cv.addEventListener('pointerup', () => {
     if (BB.over || BB.flying) return;
+    sfxTone(280, 0, 0.12, 'sine', 0.06, 640);   // shoot: a quick rising whoosh-blip
     BB.flying = { x: BB.W / 2, y: BB.H - 26, a: BB.angle, color: BB.cur };
   });
   cv.addEventListener('touchmove', (e) => { aim(e); e.preventDefault(); }, { passive: false });
@@ -3015,6 +3292,73 @@ function ludoCaptures(tokens, player, loopIdx, shields) {
     }
   }
   return out;
+}
+/* ---------- Ludo sounds ----------
+   Dice rattle (noise clicks) on EVERY roll — the player's and the
+   bots' — a tick for each token step, a capture thud, a home/win
+   jingle and a soft cue when the player's turn comes round. */
+function ludoDiceSound() {
+  for (let i = 0; i < 7; i++) sfxNoise(i * 0.055 + Math.random() * 0.012, 0.03, 0.13, 1500 + Math.random() * 900);
+  sfxNoise(0.44, 0.05, 0.15, 1100);   // the dice settle
+}
+function ludoStepTicks(n) {
+  for (let i = 0; i < Math.min(n, 8); i++)
+    setTimeout(() => { if (LUDO.active) sfxTone(660, 0, 0.05, 'square', 0.04); }, i * 70);
+}
+function ludoCaptureSound() { sfxTone(300, 0, 0.16, 'sawtooth', 0.06, 90); sfxNoise(0, 0.12, 0.09, 700); }
+function ludoHomeSound() { [523, 659, 784].forEach((f, i) => sfxTone(f, i * 0.09, 0.22, 'triangle', 0.09)); }
+function ludoTurnSound() { sfxTone(880, 0, 0.09, 'sine', 0.05); }
+/* ---------- chess-pawn tokens ----------
+   Every token is a little chess pawn — round head, collar, tapered
+   body, slab base — drawn as a canvas path in the player's colour
+   with a simple light/shade gradient and a head highlight. 16 pawns
+   in all: 4 red, 4 green, 4 yellow, 4 blue. */
+function ludoShade(hex, f) {
+  const n = parseInt(hex.slice(1), 16);
+  const ch = (v) => Math.min(255, Math.max(0, Math.round(v * f)));
+  return 'rgb(' + ch(n >> 16 & 255) + ',' + ch(n >> 8 & 255) + ',' + ch(n & 255) + ')';
+}
+function ludoDrawPawn(ctx, cx, baseY, s, color, glow) {
+  // (cx, baseY) = centre of the pawn's base; s = pawn height in px
+  ctx.save();
+  ctx.translate(cx, baseY);
+  const grad = ctx.createLinearGradient(-0.36 * s, -s, 0.36 * s, 0);
+  grad.addColorStop(0, ludoShade(color, 0.72));
+  grad.addColorStop(0.35, ludoShade(color, 1.28));
+  grad.addColorStop(0.62, color);
+  grad.addColorStop(1, ludoShade(color, 0.78));
+  if (glow) { ctx.shadowColor = '#ffe45e'; ctx.shadowBlur = 12; }
+  ctx.beginPath();
+  // body: base slab, tapered stem, collar (built around the origin)
+  ctx.moveTo(-0.36 * s, 0);
+  ctx.lineTo(-0.36 * s, -0.10 * s);
+  ctx.quadraticCurveTo(-0.36 * s, -0.17 * s, -0.25 * s, -0.18 * s);
+  ctx.quadraticCurveTo(-0.13 * s, -0.30 * s, -0.115 * s, -0.52 * s);
+  ctx.lineTo(-0.21 * s, -0.56 * s);
+  ctx.quadraticCurveTo(-0.225 * s, -0.65 * s, -0.13 * s, -0.66 * s);
+  ctx.lineTo(0.13 * s, -0.66 * s);
+  ctx.quadraticCurveTo(0.225 * s, -0.65 * s, 0.21 * s, -0.56 * s);
+  ctx.lineTo(0.115 * s, -0.52 * s);
+  ctx.quadraticCurveTo(0.13 * s, -0.30 * s, 0.25 * s, -0.18 * s);
+  ctx.quadraticCurveTo(0.36 * s, -0.17 * s, 0.36 * s, -0.10 * s);
+  ctx.lineTo(0.36 * s, 0);
+  ctx.quadraticCurveTo(0, 0.08 * s, -0.36 * s, 0);
+  ctx.closePath();
+  // head: a round ball on top of the collar
+  ctx.moveTo(0.155 * s, -0.82 * s);
+  ctx.arc(0, -0.82 * s, 0.155 * s, 0, 7);
+  ctx.fillStyle = grad;
+  ctx.fill();
+  ctx.shadowBlur = 0;
+  ctx.lineWidth = Math.max(1.2, s * 0.045);
+  ctx.strokeStyle = glow ? '#ffe45e' : 'rgba(0,0,0,.35)';
+  ctx.stroke();
+  // a soft highlight on the head
+  ctx.beginPath();
+  ctx.arc(-0.055 * s, -0.875 * s, 0.05 * s, 0, 7);
+  ctx.fillStyle = 'rgba(255,255,255,.65)';
+  ctx.fill();
+  ctx.restore();
 }
 function ludoTokenXY(p, ti) {
   const prog = LUDO.tokens[p][ti];
@@ -3105,16 +3449,13 @@ function ludoDraw() {
     }
     const shielded = LUDO.shields[p + ':' + ti] > 0;
     const movable = LUDO.turn === 0 && p === 0 && LUDO.phase === 'move' && LUDO.movable.some(m => m.ti === ti);
-    ctx.beginPath(); ctx.arc(x * cs + ox, y * cs + oy, rad + (shielded ? 2.5 : 0), 0, 7);
-    ctx.fillStyle = shielded ? '#ffd76e' : 'transparent';
-    if (shielded) ctx.fill();
-    ctx.beginPath(); ctx.arc(x * cs + ox, y * cs + oy, rad, 0, 7);
-    ctx.fillStyle = LUDO_COLORS[p]; ctx.fill();
-    ctx.lineWidth = movable ? 4 : 2;
-    ctx.strokeStyle = movable ? '#ffe45e' : '#fff';
-    ctx.stroke();
-    ctx.beginPath(); ctx.arc(x * cs + ox, y * cs + oy, rad * 0.45, 0, 7);
-    ctx.fillStyle = 'rgba(255,255,255,.75)'; ctx.fill();
+    if (shielded) {   // a gold halo on the board marks a shielded pawn
+      ctx.beginPath(); ctx.arc(x * cs + ox, y * cs + oy, rad + 2.5, 0, 7);
+      ctx.fillStyle = '#ffd76e'; ctx.fill();
+    }
+    // every token is a chess pawn in the player's colour
+    const pawnSize = rad * 2.8;
+    ludoDrawPawn(ctx, x * cs + ox, y * cs + oy + pawnSize * 0.42, pawnSize, LUDO_COLORS[p], movable);
   }
 }
 function ludoTokenXYBase(p, i) {
@@ -3123,6 +3464,7 @@ function ludoTokenXYBase(p, i) {
 }
 function ludoWin(player) {
   LUDO.over = true; LUDO.phase = 'over';
+  sfxJingle(player === 0);
   if (player === 0) {
     addRecord('ludoWins', 1);
     showMgEnd('🎉 You Win!', 'You brought all 4 tokens home!<br>🏆 Ludo wins: <b>' + getRecords().ludoWins + '</b>', () => ludoReset());
@@ -3139,21 +3481,24 @@ function ludoNextTurn() {
   ludoDraw();
   renderLudoHelpers();
   if (LUDO.over) return;
-  if (LUDO.turn === 0) ludoStatus('Your turn — tap the dice');
+  if (LUDO.turn === 0) { ludoStatus('Your turn — tap the dice'); ludoTurnSound(); }
   else {
     ludoStatus(LUDO_NAMES[LUDO.turn] + ' is playing…');
     ludoLater(ludoBotRoll, 850);
   }
 }
 function ludoApplyMove(player, move) {
+  const steps = move.from === -1 ? 1 : move.to - move.from;
   LUDO.tokens[player][move.ti] = move.to;
+  ludoStepTicks(steps);   // a tick for each step the pawn takes
   let extra = LUDO.dice === 6;
   if (move.to >= 0 && move.to <= 50) {
     const caps = ludoCaptures(LUDO.tokens, player, ludoLoopIdx(player, move.to), LUDO.shields);
     for (const cap of caps) { LUDO.tokens[cap.player][cap.ti] = -1; extra = true; }
+    if (caps.length) ludoCaptureSound();
     if (caps.length && player === 0) ludoStatus('Captured! Roll again.');
   }
-  if (move.to === 56) extra = true;
+  if (move.to === 56) { extra = true; ludoHomeSound(); }   // a pawn reached home
   LUDO.movable = [];
   if (LUDO.tokens[player].every(v => v === 56)) { ludoDraw(); ludoWin(player); return; }
   ludoDraw();
@@ -3169,6 +3514,7 @@ function ludoApplyMove(player, move) {
 }
 function ludoBotRoll() {
   if (LUDO.over || LUDO.turn === 0) return;
+  ludoDiceSound();   // the bots' rolls rattle too
   LUDO.dice = 1 + Math.floor(Math.random() * 6);
   $('ludoDice').textContent = '🎲 ' + LUDO_DICE_FACES[LUDO.dice - 1] + ' ' + LUDO.dice;
   const moves = ludoMovesFor(LUDO.tokens, LUDO.turn, LUDO.dice);
@@ -3188,6 +3534,7 @@ function renderLudoHelpers() {
     if (id === 'reroll') {
       if (LUDO.turn !== 0 || LUDO.phase !== 'move') { ludoStatus('Re-Roll works after you roll the dice'); return; }
       changeHelper('ludo', 'reroll', -1);
+      ludoDiceSound();
       LUDO.dice = 1 + Math.floor(Math.random() * 6);
       $('ludoDice').textContent = '🎲 ' + LUDO_DICE_FACES[LUDO.dice - 1] + ' ' + LUDO.dice;
       LUDO.movable = ludoMovesFor(LUDO.tokens, 0, LUDO.dice);
@@ -3212,6 +3559,7 @@ function openLudo() {
   stopAllMiniGames();
   LUDO.active = true;
   show('ludoScreen');
+  mgEnterFs('ludoScreen');   // full-screen: board sized to the window
   ludoReset();
 }
 function stopLudo() {
@@ -3222,6 +3570,7 @@ function stopLudo() {
 $('ludoDice').addEventListener('click', () => {
   if (!LUDO.active || LUDO.over || LUDO.turn !== 0 || LUDO.phase !== 'roll') return;
   audio();
+  ludoDiceSound();   // the dice rattle on every roll
   LUDO.dice = 1 + Math.floor(Math.random() * 6);
   $('ludoDice').textContent = '🎲 ' + LUDO_DICE_FACES[LUDO.dice - 1] + ' ' + LUDO.dice;
   LUDO.movable = ludoMovesFor(LUDO.tokens, 0, LUDO.dice);
@@ -3309,6 +3658,8 @@ function fruitReset() {
 function fruitGameOver(reason) {
   if (FR.over) return;
   FR.over = true;
+  if (/bomb/i.test(reason)) { sfxNoise(0, 0.35, 0.16, 300); sfxTone(130, 0, 0.4, 'sawtooth', 0.1, 55); }   // the bomb goes off
+  else sfxJingle(false);
   reportRecord('fruitBest', FR.score);
   showMgEnd('🍓 Game Over', reason + '<br>Score <b>' + FR.score + '</b> · Best <b>' + getRecords().fruitBest + '</b>', () => fruitReset());
 }
@@ -3366,6 +3717,7 @@ function fruitStep(dt) {
       FR.items.splice(i, 1);
       if (!it.sliced && !it.bomb) {
         FR.lives--;
+        sfxTone(210, 0, 0.16, 'sawtooth', 0.05, 120);   // missed a fruit
         FR.floaters.push({ x: it.x, y: FR.H - 30, text: '✖ Missed', t: 0 });
         fruitStatus();
         if (FR.lives <= 0) { fruitGameOver('You missed 3 fruits!'); return; }
@@ -3456,6 +3808,7 @@ function renderFruitHelpers() {
 function openFruit() {
   stopAllMiniGames();
   show('fruitScreen');
+  mgEnterFs('fruitScreen');   // full-screen: playfield sized to the window
   fruitReset();
   renderFruitHelpers();
   FR.running = true; FR.lastTs = 0;
@@ -3496,6 +3849,7 @@ function stopFruit() { FR.running = false; if (FR.raf) cancelAnimationFrame(FR.r
     if (FR.pointerDown && FR.gestureSlices >= 3) {
       const bonus = fruitComboBonus(FR.gestureSlices);
       FR.score += bonus;
+      sparkleSound();   // combo!
       FR.floaters.push({ x: FR.W / 2, y: 120, text: 'Combo ×' + FR.gestureSlices + ' +' + bonus + '!', t: 0 });
       fruitStatus();
     }
@@ -3598,18 +3952,22 @@ function g2048Move(dir) {
   const res = g2048Slide(G2.grid, dir);
   if (!res.moved) return;
   audio();
+  if (res.gained > 0) sfxTone(430 + Math.min(600, res.gained), 0, 0.1, 'triangle', 0.08);   // merge blip, higher for bigger merges
+  else sfxNoise(0, 0.07, 0.035, 500);   // a soft slide whoosh
   G2.prev = { grid: G2.grid.map(r => r.slice()), score: G2.score };
   G2.grid = res.grid;
   G2.score += res.gained;
   g2048Spawn(G2.grid);
   if (!G2.won && G2.grid.some(row => row.some(v => v >= 2048))) {
     G2.won = true;
+    sfxJingle(true);
     $('g2048Status').textContent = '🎉 You made 2048! Keep going for a bigger score!';
     render2048CellsOnly();
   } else render2048();
   if (G2.score > getRecords().g2048Best) reportRecord('g2048Best', G2.score);
   if (!g2048CanMove(G2.grid)) {
     G2.over = true;
+    sfxJingle(false);
     reportRecord('g2048Best', G2.score);
     showMgEnd('🔢 Game Over', 'Score <b>' + G2.score + '</b> · Best <b>' + getRecords().g2048Best + '</b>', () => g2048Reset());
   }
@@ -3667,6 +4025,7 @@ function renderG2048HelpersActive() { /* remove-mode visual state lives in the s
 function open2048() {
   stopAllMiniGames();
   show('g2048Screen');
+  mgEnterFs('g2048Screen');   // full-screen: the grid scales up to the window
   if (!G2.grid.length) g2048Reset();
   else { render2048(); renderG2048Helpers(); }
 }
@@ -3693,6 +4052,7 @@ $('g2048Restart').addEventListener('click', () => g2048Reset());
 /* ---------- lobby wiring: posters, home buttons, per-game 🏆/🛒 ---------- */
 function stopAllMiniGames() {
   stopSnake(); stopBubble(); stopLudo(); stopFruit();
+  mgExitFs();   // leaving any mini-game restores the normal layout
 }
 function mgHome() { stopAllMiniGames(); hideMgEnd(); showLobby(); }
 $('posterSnake').addEventListener('click', () => { audio(); openSnake(); });
