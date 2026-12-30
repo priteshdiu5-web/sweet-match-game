@@ -1,17 +1,20 @@
-// POST /api/player-save — saves a player's progress and boosters.
-// Body: { phone, dob, progress, boosters }. The phone + date of birth
-// must match the saved player (so nobody can overwrite a stranger's
-// progress). PROGRESS is merged with what the server already has,
-// keeping the higher of everything — an older save can never overwrite
-// better progress. BOOSTERS are different: they are stored exactly as
-// the client last reported them (replace, not merge) — a used booster
-// stays used, and only an ad refill on the device raises a count again.
+// POST /api/player-save — saves a player's progress and consumables.
+// Body: { phone, dob, progress, boosters, coins, diamonds, records,
+// helpers }. The phone + date of birth must match the saved player (so
+// nobody can overwrite a stranger's progress). PROGRESS and RECORDS
+// (per-game bests) are merged with what the server already has, keeping
+// the higher of everything — an older save can never overwrite better
+// progress. CONSUMABLES are different: boosters, coins, Black Diamonds
+// and per-game helpers are stored exactly as the client last reported
+// them (replace, not merge) — a used booster stays used, spent coins
+// stay spent, and only earning more on the device raises a count again.
 // Returns the stored profile.
 import {
   gameHandler, readJsonBody, httpError,
   cleanPhone, cleanDob,
   getPlayer, savePlayer, publicProfile,
-  sanitizeProgress, sanitizeBoosters, mergeProgress
+  sanitizeProgress, sanitizeBoosters, mergeProgress,
+  sanitizeAmount, mergeRecords, sanitizeHelpers
 } from './_lib.js';
 
 export default async function handler(req, res) {
@@ -30,7 +33,11 @@ export default async function handler(req, res) {
     }
 
     player.progress = mergeProgress(player.progress, sanitizeProgress(body.progress));
+    player.records = mergeRecords(player.records, body.records);   // bests: keep the higher
     player.boosters = sanitizeBoosters(body.boosters);   // replace, never merge — spent boosters stay spent
+    player.coins = sanitizeAmount(body.coins);          // replace — spent coins stay spent
+    player.diamonds = sanitizeAmount(body.diamonds);    // replace — spent diamonds stay spent
+    player.helpers = sanitizeHelpers(body.helpers);    // replace — used helpers stay used
     await savePlayer(player);
     return { ok: true, profile: publicProfile(player) };
   });

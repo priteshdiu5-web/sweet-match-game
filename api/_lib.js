@@ -95,6 +95,9 @@ export function sameName(a, b) {
    { name, phone, dob ("YYYY-MM-DD"),
      progress: { unlocked, stars {level:0..3}, best {level:score}, totalScore },
      boosters: { bomb, hammer, lightning },
+     coins, diamonds,
+     records: { snakeBest, bubbleBest, fruitBest, g2048Best, ludoWins },
+     helpers: { snake: {...}, bubble: {...}, ludo: {...}, fruit: {...}, g2048: {...} },
      createdAt, updatedAt }
    Leaderboard: sm:board — ZSET member = phone,
      score = levelReached * 1e9 + min(totalScore, 999999999),
@@ -106,11 +109,30 @@ const playerKey = (phone) => 'sm:player:' + phone;
 
 export function defaultProgress() { return { unlocked: 1, stars: {}, best: {}, totalScore: 0 }; }
 export function defaultBoosters() { return { bomb: 3, hammer: 3, lightning: 3 }; }
+/** Per-game bests from the mini-games. These are RECORDS (bests and win
+    counts), never consumable, so they merge keeping the higher value. */
+export function defaultRecords() { return { snakeBest: 0, bubbleBest: 0, fruitBest: 0, g2048Best: 0, ludoWins: 0 }; }
+/** Per-game store helpers owned. Consumable — stored latest-wins. */
+export const HELPER_KEYS = {
+  snake: ['revive', 'shield', 'headstart'],
+  bubble: ['aim', 'shots', 'swap'],
+  ludo: ['reroll', 'shield'],
+  fruit: ['life', 'slowmo', 'guard'],
+  g2048: ['undo', 'remove', 'shuffle']
+};
+export function defaultHelpers() {
+  const out = {};
+  for (const g of Object.keys(HELPER_KEYS)) { out[g] = {}; for (const h of HELPER_KEYS[g]) out[g][h] = 0; }
+  return out;
+}
 export function newPlayer(name, phone, dob, now) {
   return {
     name, phone, dob,
     progress: defaultProgress(),
     boosters: defaultBoosters(),
+    coins: 0, diamonds: 0,
+    records: defaultRecords(),
+    helpers: defaultHelpers(),
     createdAt: now, updatedAt: now
   };
 }
@@ -187,6 +209,46 @@ export function mergeProgress(a, b) {
    count goes up is the player earning a refill (watching an ad, +1) on
    the device, which then saves the new count. A keep-the-higher merge
    here made spent boosters come back to 3 on the next sync. */
+/** A single non-negative amount (coins / diamonds), clamped. */
+export function sanitizeAmount(v) {
+  const n = Math.floor(Number(v));
+  return Number.isFinite(n) ? Math.min(1000000000, Math.max(0, n)) : 0;
+}
+/* Coins and Black Diamonds get the SAME latest-wins treatment as
+   boosters in player-save (replace, never merge): they are consumable,
+   so spent coins/diamonds must stay spent. */
+/** Validates a per-game records object; every field a clamped best. */
+export function sanitizeRecords(input) {
+  const r = input && typeof input === 'object' ? input : {};
+  return {
+    snakeBest: sanitizeAmount(r.snakeBest),
+    bubbleBest: sanitizeAmount(r.bubbleBest),
+    fruitBest: sanitizeAmount(r.fruitBest),
+    g2048Best: sanitizeAmount(r.g2048Best),
+    ludoWins: sanitizeAmount(r.ludoWins)
+  };
+}
+/** Records are bests — merging keeps the HIGHER of each field. */
+export function mergeRecords(a, b) {
+  const ra = sanitizeRecords(a), rb = sanitizeRecords(b);
+  const out = {};
+  for (const k of Object.keys(ra)) out[k] = Math.max(ra[k], rb[k]);
+  return out;
+}
+/** Validates owned per-game helpers against the known games/helpers.
+    Consumable: player-save stores them replace-style, like boosters. */
+export function sanitizeHelpers(input) {
+  const src = input && typeof input === 'object' ? input : {};
+  const out = defaultHelpers();
+  for (const g of Object.keys(HELPER_KEYS)) {
+    const gh = src[g] && typeof src[g] === 'object' ? src[g] : {};
+    for (const h of HELPER_KEYS[g]) {
+      const n = Math.floor(Number(gh[h]));
+      out[g][h] = Number.isFinite(n) ? Math.min(999, Math.max(0, n)) : 0;
+    }
+  }
+  return out;
+}
 
 export async function getPlayer(phone) {
   if (!phone) return null;
@@ -204,6 +266,10 @@ export function publicProfile(player) {
   return {
     name: player.name,
     progress: sanitizeProgress(player.progress),
-    boosters: sanitizeBoosters(player.boosters)
+    boosters: sanitizeBoosters(player.boosters),
+    coins: sanitizeAmount(player.coins),
+    diamonds: sanitizeAmount(player.diamonds),
+    records: sanitizeRecords(player.records),
+    helpers: sanitizeHelpers(player.helpers)
   };
 }
