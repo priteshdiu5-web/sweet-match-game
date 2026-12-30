@@ -255,6 +255,73 @@
   .rank-row.you { background:linear-gradient(90deg, rgba(255,179,64,.28), rgba(255,110,199,.16)); border-radius:12px; }
   .rank-note { font-size:12px; color:#7a6a8a; line-height:1.45; margin-top:10px; }
   .rank-empty { text-align:center; color:#7a6a8a; font-size:14px; padding:16px 0 8px; }
+  .rank-tabs { display:flex; flex-wrap:wrap; gap:6px; margin-bottom:8px; }
+  .rank-tab { border:2px solid #e3d5f5; background:#faf7ff; color:#6d28a8; font-family:inherit; font-size:12.5px; font-weight:800; padding:6px 10px; border-radius:999px; cursor:pointer; }
+  .rank-tab.on { background:#7c3aed; border-color:#7c3aed; color:#fff; }
+  /* ---------- store panel ---------- */
+  #storeBody { overflow-y:auto; margin:0 -4px; padding:0 4px; }
+  .store-h { font-size:16px; margin:16px 0 4px; color:#3b2350; }
+  .store-h:first-child { margin-top:2px; }
+  .store-balance { background:#faf3ff; border:1px solid #e3d5f5; border-radius:13px; padding:10px 12px; font-size:14.5px; color:#4a3566; }
+  .store-balance b { color:#7c3aed; }
+  .store-msg { font-size:13.5px; font-weight:700; color:#7c3aed; min-height:18px; margin-top:8px; }
+  .store-msg.err { color:#dc2626; }
+  .store-row { display:flex; align-items:center; gap:10px; padding:10px 8px; border-top:1px solid #eee5f8; font-size:14.5px; }
+  .store-row .s-label { flex:1; font-weight:700; color:#3b2350; }
+  .store-row .s-price { flex:none; text-align:right; font-weight:900; color:#3b2350; }
+  .store-row .s-approx { display:block; font-size:11.5px; font-weight:600; color:#7a6a8a; }
+  .store-row .btn { width:auto; flex:none; margin-top:0; padding:9px 16px; }
+  .store-confirm { background:#fff7e6; border:1px solid #ffd76e; border-radius:13px; padding:12px; margin-top:10px; font-size:14px; color:#4a3566; }
+  .store-confirm .btn { margin-top:8px; }
+  .store-member { background:linear-gradient(90deg, rgba(255,179,64,.22), rgba(255,110,199,.14)); border-radius:13px; padding:12px; font-size:14px; color:#4a3566; line-height:1.5; }
+  .store-member .sm-name { font-weight:900; font-size:16px; color:#3b2350; }
+  .soon-tag { display:inline-block; background:#7c3aed; color:#fff; font-size:11px; font-weight:900; padding:2px 8px; border-radius:99px; vertical-align:2px; margin-left:6px; }
+  /* Black Diamond booster button: dark gem beside the other three */
+  .booster-btn.diamond { background:radial-gradient(circle at 32% 28%, #6b7280, #111827 72%); box-shadow:0 5px 0 #000, 0 9px 16px rgba(0,0,0,.35); color:#e5e7eb; }
+  .booster-btn.diamond:active { box-shadow:0 2px 0 #000; }
+
+  /* ---------- lobby / home posters ---------- */
+  .poster-grid { display:grid; grid-template-columns:1fr 1fr; gap:12px; overflow-y:auto; padding:4px 2px 18px; }
+  .poster { border:none; cursor:pointer; border-radius:20px; padding:14px 10px 12px; color:#fff; font-family:inherit; text-align:center; box-shadow:0 6px 0 rgba(0,0,0,.22), 0 10px 18px rgba(0,0,0,.25); }
+  .poster:active { transform:translateY(3px); box-shadow:0 2px 0 rgba(0,0,0,.22); }
+  .poster-art { height:86px; display:flex; align-items:center; justify-content:center; gap:2px; }
+  .poster-art img { width:42px; height:42px; object-fit:contain; filter:drop-shadow(0 3px 3px rgba(0,0,0,.3)); }
+  .poster-art svg { height:84px; width:auto; max-width:100%; filter:drop-shadow(0 3px 4px rgba(0,0,0,.3)); }
+  .poster-name { font-size:17px; font-weight:900; margin-top:6px; text-shadow:0 2px 4px rgba(0,0,0,.35); }
+  .poster-sub { font-size:11.5px; opacity:.93; line-height:1.3; }
+  .poster-candy { background:linear-gradient(160deg,#ff6ec7,#a855f7); }
+  .poster-snake { background:linear-gradient(160deg,#34d399,#047857); }
+  .poster-bubble { background:linear-gradient(160deg,#7dd3fc,#7c3aed); }
+  .poster-ludo { background:linear-gradient(160deg,#fbbf24,#dc2626); }
+  .poster-fruit { background:linear-gradient(160deg,#fb7185,#f97316); }
+  .poster-2048 { background:linear-gradient(160deg,#f59e0b,#92400e); }
+  .g2048-mini { display:grid; grid-template-columns:repeat(2,34px); gap:4px; }
+  .g2048-mini div { background:#fff7e6; color:#92400e; font-weight:900; border-radius:7px; height:34px; display:flex; align-items:center; justify-content:center; font-size:15px; }
+  /* ---------- mini-game screens ---------- */
+  .mg-topbar { display:flex; align-items:center; justify-content:space-between; gap:8px; margin-bottom:8px; }
+  .mg-title { font-weight:900; font-size:19px; text-shadow:0 2px 6px rgba(0,0,0,.3); }
+  .mg-status { text-align:center; font-weight:800; font-size:15px; margin:6px 0; text-shadow:0 1px 3px rgba(0,0,0,.4); min-height:20px; }
+  .mg-canvas-wrap { display:flex; justify-content:center; }
+  .mg-canvas { border-radius:18px; box-shadow:0 14px 30px rgba(0,0,0,.35), inset 0 0 0 3px rgba(255,255,255,.18); touch-action:none; max-width:94vw; }
+  .helper-row { display:flex; flex-wrap:wrap; gap:8px; justify-content:center; margin-top:10px; }
+  .helper-btn { border:none; cursor:pointer; font-family:inherit; font-weight:800; font-size:13.5px; color:#3b2350; background:rgba(255,255,255,.94); padding:9px 13px; border-radius:999px; box-shadow:0 3px 0 rgba(0,0,0,.25); }
+  .helper-btn:active { transform:translateY(2px); box-shadow:none; }
+  .helper-btn .hcount { background:#ff4757; color:#fff; border-radius:99px; padding:1px 7px; font-size:12px; margin-left:4px; }
+  #gsBody { overflow-y:auto; margin:0 -4px; padding:0 4px; }
+  .store-row .s-owned { display:block; font-size:11.5px; font-weight:700; color:#7c3aed; }
+  .store-row .buy-btns { flex:none; display:flex; flex-direction:column; gap:5px; }
+  .store-row .buy-btns .btn { width:auto; margin-top:0; padding:7px 12px; font-size:13px; }
+  /* 2048 board */
+  #g2048Grid { display:grid; grid-template-columns:repeat(4, 82px); gap:9px; background:rgba(70,20,110,.45); padding:11px; border-radius:18px; box-shadow:0 14px 30px rgba(0,0,0,.35), inset 0 0 0 3px rgba(255,255,255,.18); touch-action:none; }
+  .g2048-cell { height:82px; border-radius:12px; background:rgba(255,255,255,.14); display:flex; align-items:center; justify-content:center; font-weight:900; font-size:30px; color:#3b2350; }
+  .g2048-cell.v2 { background:#fef3c7; } .g2048-cell.v4 { background:#fde68a; }
+  .g2048-cell.v8 { background:#fcd34d; } .g2048-cell.v16 { background:#fbbf24; }
+  .g2048-cell.v32 { background:#fb923c; color:#fff; } .g2048-cell.v64 { background:#f97316; color:#fff; }
+  .g2048-cell.v128 { background:#f472b6; color:#fff; font-size:26px; } .g2048-cell.v256 { background:#ec4899; color:#fff; font-size:26px; }
+  .g2048-cell.v512 { background:#a855f7; color:#fff; font-size:26px; } .g2048-cell.v1024 { background:#7c3aed; color:#fff; font-size:21px; }
+  .g2048-cell.v2048 { background:#ffe45e; color:#7c2d12; font-size:21px; box-shadow:0 0 18px #ffe45e; }
+  .g2048-cell.big { font-size:19px; }
+  @media (max-width:400px) { #g2048Grid { grid-template-columns:repeat(4, 70px); } .g2048-cell { height:70px; font-size:25px; } }
 
   .stars-big { font-size:44px; text-align:center; color:#ffb340; letter-spacing:6px; text-shadow:0 3px 0 rgba(0,0,0,.12); margin:6px 0; }
   .stars-big .off { color:#ddd3ea; }
@@ -291,6 +358,57 @@
     </div>
   </section>
 
+  <!-- ================= LOBBY / HOME (first screen after login) ================= -->
+  <section id="lobbyScreen" class="screen hidden">
+    <div class="topbar">
+      <div class="player-chip">
+        <div class="avatar" id="lobbyAvatar">P</div>
+        <div>
+          <div class="pname" id="lobbyName">Player</div>
+          <div class="pscore" id="lobbyScore">Score 0 · ★ 0</div>
+        </div>
+      </div>
+      <div class="top-actions">
+        <button class="icon-btn" id="storeLobby" aria-label="Store">🛒</button>
+        <button class="icon-btn" id="rankLobby" aria-label="Rankings">🏆</button>
+        <button class="icon-btn" id="gearLobby" aria-label="Settings">⚙</button>
+      </div>
+    </div>
+    <div class="map-title">Choose a Game</div>
+    <div class="poster-grid">
+      <button class="poster poster-candy" id="posterSweet">
+        <div class="poster-art" id="lobbyCandies"></div>
+        <div class="poster-name">🍬 Sweet Match</div>
+        <div class="poster-sub">Match-3 candy puzzles · endless levels</div>
+      </button>
+      <button class="poster poster-snake" id="posterSnake">
+        <div class="poster-art"><svg viewBox="0 0 120 90"><path d="M14 66 Q34 30 58 48 T104 34" fill="none" stroke="#bbf7d0" stroke-width="13" stroke-linecap="round" opacity=".45"/><path d="M14 66 Q34 30 58 48 T104 34" fill="none" stroke="#22c55e" stroke-width="10" stroke-linecap="round"/><circle cx="104" cy="34" r="11" fill="#16a34a"/><circle cx="108" cy="31" r="3" fill="#fff"/><circle cx="109" cy="31" r="1.6" fill="#111"/><path d="M114 36 l8 3 M114 36 l7 -4" stroke="#ef4444" stroke-width="2.4" stroke-linecap="round"/><circle cx="30" cy="58" r="4.5" fill="#fde047"/><circle cx="76" cy="62" r="4.5" fill="#f472b6"/></svg></div>
+        <div class="poster-name">🐍 Snake</div>
+        <div class="poster-sub">Eat, grow, outplay the bot snakes</div>
+      </button>
+      <button class="poster poster-bubble" id="posterBubble">
+        <div class="poster-art"><svg viewBox="0 0 120 90"><circle cx="36" cy="24" r="13" fill="#f472b6"/><circle cx="62" cy="18" r="13" fill="#60a5fa"/><circle cx="86" cy="26" r="13" fill="#facc15"/><circle cx="49" cy="42" r="13" fill="#4ade80"/><circle cx="74" cy="46" r="13" fill="#c084fc"/><circle cx="31" cy="48" r="6" fill="#fff" opacity=".35"/><circle cx="57" cy="72" r="11" fill="#fb923c"/><path d="M57 72 L44 40" stroke="#fff" stroke-width="2.5" stroke-dasharray="4 4"/></svg></div>
+        <div class="poster-name">🫧 Bubble Shooter</div>
+        <div class="poster-sub">Aim, shoot, pop the clusters</div>
+      </button>
+      <button class="poster poster-ludo" id="posterLudo">
+        <div class="poster-art"><svg viewBox="0 0 120 90"><rect x="22" y="8" width="76" height="76" rx="10" fill="#fff"/><rect x="22" y="8" width="38" height="38" fill="#ef4444"/><rect x="60" y="8" width="38" height="38" fill="#22c55e"/><rect x="22" y="46" width="38" height="38" fill="#3b82f6"/><rect x="60" y="46" width="38" height="38" fill="#eab308"/><circle cx="41" cy="27" r="8" fill="#fff"/><circle cx="79" cy="27" r="8" fill="#fff"/><circle cx="41" cy="65" r="8" fill="#fff"/><circle cx="79" cy="65" r="8" fill="#fff"/><rect x="86" y="58" width="26" height="26" rx="6" fill="#fff" stroke="#999" stroke-width="1.5"/><circle cx="94" cy="66" r="3" fill="#111"/><circle cx="104" cy="66" r="3" fill="#111"/><circle cx="99" cy="71" r="3" fill="#111"/><circle cx="94" cy="76" r="3" fill="#111"/><circle cx="104" cy="76" r="3" fill="#111"/></svg></div>
+        <div class="poster-name">🎲 Ludo</div>
+        <div class="poster-sub">You vs 3 bots · race your tokens home</div>
+      </button>
+      <button class="poster poster-fruit" id="posterFruit">
+        <div class="poster-art"><svg viewBox="0 0 120 90"><circle cx="38" cy="52" r="17" fill="#ef4444"/><path d="M38 36 q3 -8 10 -9" stroke="#16a34a" stroke-width="4" fill="none" stroke-linecap="round"/><ellipse cx="38" cy="30" rx="7" ry="4" fill="#22c55e" transform="rotate(-24 38 30)"/><circle cx="76" cy="58" r="15" fill="#fb923c"/><ellipse cx="99" cy="40" rx="14" ry="11" fill="#4ade80"/><path d="M99 30 q2 -6 8 -7" stroke="#16a34a" stroke-width="3.5" fill="none" stroke-linecap="round"/><path d="M14 78 L104 16" stroke="#e5e7eb" stroke-width="4" stroke-linecap="round"/><path d="M14 78 L104 16" stroke="#9ca3af" stroke-width="1.6" stroke-linecap="round"/></svg></div>
+        <div class="poster-name">🍓 Fruit Cut</div>
+        <div class="poster-sub">Swipe to slice · dodge the bombs</div>
+      </button>
+      <button class="poster poster-2048" id="poster2048">
+        <div class="poster-art"><div class="g2048-mini"><div>2</div><div>4</div><div>8</div><div>16</div></div></div>
+        <div class="poster-name">🔢 2048</div>
+        <div class="poster-sub">Swipe, merge, reach 2048</div>
+      </button>
+    </div>
+  </section>
+
   <!-- ================= LEVEL MAP ================= -->
   <section id="mapScreen" class="screen hidden">
     <div class="topbar">
@@ -302,6 +420,8 @@
         </div>
       </div>
       <div class="top-actions">
+        <button class="icon-btn" id="homeMap" aria-label="Home">🏠</button>
+        <button class="icon-btn" id="storeMap" aria-label="Store">🛒</button>
         <button class="icon-btn" id="rankMap" aria-label="Rankings">🏆</button>
         <button class="icon-btn" id="gearMap" aria-label="Settings">⚙</button>
       </div>
@@ -316,6 +436,7 @@
       <button class="icon-btn" id="backBtn" aria-label="Back to map">←</button>
       <div class="player-chip"><div class="pname" id="hudLevel">Level 1</div></div>
       <div class="top-actions">
+        <button class="icon-btn" id="storeGame" aria-label="Store">🛒</button>
         <button class="icon-btn" id="rankGame" aria-label="Rankings">🏆</button>
         <button class="icon-btn" id="gearGame" aria-label="Settings">⚙</button>
       </div>
@@ -340,9 +461,129 @@
         <button class="booster-btn" id="boost_lightning" aria-label="Lightning booster">⚡<span class="bcount">3</span><span class="ad-badge hidden">AD</span></button>
         <div class="blabel">Lightning</div>
       </div>
+      <div class="booster-wrap">
+        <button class="booster-btn diamond" id="boost_diamond" aria-label="Black Diamond">◆<span class="bcount">0</span><span class="ad-badge hidden">AD</span></button>
+        <div class="blabel">Diamond</div>
+      </div>
     </div>
     <button id="guideBtn" class="btn blue hidden">💡 Guide — Watch Ad for a Hint</button>
   </section>
+
+  <!-- ================= SNAKE (arena, offline bots) ================= -->
+  <section id="snakeScreen" class="screen hidden">
+    <div class="mg-topbar">
+      <button class="icon-btn" id="snakeHome" aria-label="Home">🏠</button>
+      <div class="mg-title">🐍 Snake</div>
+      <div class="top-actions">
+        <button class="icon-btn" id="snakeRank" aria-label="Rankings">🏆</button>
+        <button class="icon-btn" id="snakeStoreBtn" aria-label="Store">🛒</button>
+      </div>
+    </div>
+    <div class="mg-status" id="snakeStatus">Score 0 · Best 0</div>
+    <div class="mg-canvas-wrap"><canvas id="snakeCanvas" class="mg-canvas" width="380" height="380"></canvas></div>
+    <div class="helper-row" id="snakeHelpers"></div>
+    <p class="rank-note" style="text-align:center">Your snake follows your finger or mouse. Eat the glowing food to grow — and never run into a bot's body!</p>
+  </section>
+
+  <!-- ================= BUBBLE SHOOTER ================= -->
+  <section id="bubbleScreen" class="screen hidden">
+    <div class="mg-topbar">
+      <button class="icon-btn" id="bubbleHome" aria-label="Home">🏠</button>
+      <div class="mg-title">🫧 Bubble Shooter</div>
+      <div class="top-actions">
+        <button class="icon-btn" id="bubbleRank" aria-label="Rankings">🏆</button>
+        <button class="icon-btn" id="bubbleStoreBtn" aria-label="Store">🛒</button>
+      </div>
+    </div>
+    <div class="mg-status" id="bubbleStatus">Score 0 · Best 0</div>
+    <div class="mg-canvas-wrap"><canvas id="bubbleCanvas" class="mg-canvas" width="380" height="470"></canvas></div>
+    <div class="helper-row" id="bubbleHelpers"></div>
+    <p class="rank-note" style="text-align:center">Aim with your finger or mouse, tap to shoot. Match 3+ of a colour to pop them — don't let the bubbles cross the line!</p>
+  </section>
+
+  <!-- ================= LUDO ================= -->
+  <section id="ludoScreen" class="screen hidden">
+    <div class="mg-topbar">
+      <button class="icon-btn" id="ludoHome" aria-label="Home">🏠</button>
+      <div class="mg-title">🎲 Ludo</div>
+      <div class="top-actions">
+        <button class="icon-btn" id="ludoRank" aria-label="Rankings">🏆</button>
+        <button class="icon-btn" id="ludoStoreBtn" aria-label="Store">🛒</button>
+      </div>
+    </div>
+    <div class="mg-status" id="ludoStatus">Your turn — tap the dice</div>
+    <div class="mg-canvas-wrap"><canvas id="ludoCanvas" class="mg-canvas" width="380" height="380"></canvas></div>
+    <div style="text-align:center;margin-top:10px">
+      <button class="btn green" id="ludoDice" style="width:auto;padding:12px 30px;font-size:19px">🎲 Roll Dice</button>
+    </div>
+    <div class="helper-row" id="ludoHelpers"></div>
+    <p class="rank-note" style="text-align:center">You are 🔴 Red. Roll a 6 to leave base. Land on a bot token to send it home — star squares are safe.</p>
+  </section>
+
+  <!-- ================= FRUIT CUT ================= -->
+  <section id="fruitScreen" class="screen hidden">
+    <div class="mg-topbar">
+      <button class="icon-btn" id="fruitHome" aria-label="Home">🏠</button>
+      <div class="mg-title">🍓 Fruit Cut</div>
+      <div class="top-actions">
+        <button class="icon-btn" id="fruitRank" aria-label="Rankings">🏆</button>
+        <button class="icon-btn" id="fruitStoreBtn" aria-label="Store">🛒</button>
+      </div>
+    </div>
+    <div class="mg-status" id="fruitStatus">Score 0 · Lives ❤❤❤</div>
+    <div class="mg-canvas-wrap"><canvas id="fruitCanvas" class="mg-canvas" width="380" height="470"></canvas></div>
+    <div class="helper-row" id="fruitHelpers"></div>
+    <p class="rank-note" style="text-align:center">Swipe across the fruit to slice it. Miss 3 fruits and it's over — and never slice a bomb!</p>
+  </section>
+
+  <!-- ================= 2048 ================= -->
+  <section id="g2048Screen" class="screen hidden">
+    <div class="mg-topbar">
+      <button class="icon-btn" id="g2048Home" aria-label="Home">🏠</button>
+      <div class="mg-title">🔢 2048</div>
+      <div class="top-actions">
+        <button class="icon-btn" id="g2048Rank" aria-label="Rankings">🏆</button>
+        <button class="icon-btn" id="g2048StoreBtn" aria-label="Store">🛒</button>
+      </div>
+    </div>
+    <div class="mg-status" id="g2048Status">Score 0 · Best 0</div>
+    <div class="mg-canvas-wrap"><div id="g2048Grid"></div></div>
+    <div class="helper-row" id="g2048Helpers"></div>
+    <div style="text-align:center;margin-top:10px">
+      <button class="btn blue" id="g2048Restart" style="width:auto;padding:11px 26px">↻ New Game</button>
+    </div>
+    <p class="rank-note" style="text-align:center">Swipe (or use arrow keys) to slide and merge the tiles. Reach 2048!</p>
+  </section>
+</div>
+
+<!-- ================= MINI-GAME END (shared) ================= -->
+<div id="mgEndOverlay" class="overlay hidden">
+  <div class="panel" style="text-align:center">
+    <h2 id="mgEndTitle">Game Over</h2>
+    <div class="end-stats" id="mgEndStats">Score <b>0</b></div>
+    <button class="btn green" id="mgEndRevive">❤️ Revive — continue at half length</button>
+    <button class="btn green" id="mgEndPrimary">Play Again</button>
+    <button class="btn grey" id="mgEndLobby">🏠 Lobby</button>
+  </div>
+</div>
+
+<!-- ================= PER-GAME STORE ================= -->
+<div id="gameStoreOverlay" class="overlay hidden">
+  <div class="panel">
+    <h2 id="gsTitle">🛒 Store</h2>
+    <div class="sub" id="gsSub">Helpers for this game</div>
+    <div id="gsBody">
+      <div class="store-balance">🪙 Coins: <b id="gsCoins">0</b> &nbsp;·&nbsp; ◆ Black Diamonds: <b id="gsDiamonds">0</b></div>
+      <div class="store-msg" id="gsMsg"></div>
+      <div class="store-confirm hidden" id="gsConfirm">
+        <div id="gsConfirmText"></div>
+        <button class="btn green" id="gsConfirmYes">Confirm</button>
+        <button class="btn grey" id="gsConfirmNo">Cancel</button>
+      </div>
+      <div id="gsList"></div>
+    </div>
+    <button class="btn blue" id="gsClose">✕ Close</button>
+  </div>
 </div>
 
 <!-- ================= SETTINGS (single panel: Music / Privacy / Log Out) ================= -->
@@ -371,9 +612,51 @@
   <div class="panel">
     <h2>🏆 Top 100 Players</h2>
     <div class="sub" id="rankSub">Rankings on this phone</div>
+    <div class="rank-tabs" id="rankTabs"></div>
     <div id="rankList"></div>
     <p class="rank-note" id="rankNote">Worldwide ranking comes with the online version — this list shows players on this phone.</p>
     <button class="btn blue" id="rankClose">✕ Close</button>
+  </div>
+</div>
+
+<!-- ================= STORE (boosters with coins or money + membership) ================= -->
+<div id="storeOverlay" class="overlay hidden">
+  <div class="panel">
+    <h2>🛒 Store</h2>
+    <div class="sub" id="storePlayer">Player</div>
+    <div id="storeBody">
+      <div class="store-balance">🪙 Coins: <b id="storeCoins">0</b> &nbsp;·&nbsp; ◆ Black Diamonds: <b id="storeDiamonds">0</b></div>
+      <div class="store-msg" id="storeMsg"></div>
+      <div class="store-confirm hidden" id="storeConfirm">
+        <div id="storeConfirmText"></div>
+        <button class="btn green" id="storeConfirmYes">Confirm</button>
+        <button class="btn grey" id="storeConfirmNo">Cancel</button>
+      </div>
+      <h3 class="store-h">Buy with Coins</h3>
+      <p class="rank-note" style="margin-top:0">You earn coins equal to your score in every level you complete. Spending coins never reduces your ranking score.</p>
+      <div id="storeCoinList"></div>
+      <h3 class="store-h">Buy with Money</h3>
+      <div id="storeMoneyList"></div>
+      <h3 class="store-h">Membership</h3>
+      <div class="store-member">
+        <span class="sm-name">👑 Sweet Member — £4.99/month</span><span class="soon-tag">Coming soon</span><br>
+        Benefits: <b>No ads</b> · <b>+10 Bomb, +10 Hammer, +10 Lightning every month</b>
+      </div>
+    </div>
+    <button class="btn blue" id="storeClose">✕ Close</button>
+  </div>
+</div>
+
+<!-- ================= BLACK DIAMOND EXCHANGE ================= -->
+<div id="diamondOverlay" class="overlay hidden">
+  <div class="panel" style="text-align:center">
+    <h2>◆ Black Diamond</h2>
+    <div class="sub">You have <b id="diamondCountTxt">0</b> ◆ Black Diamonds</div>
+    <p style="font-size:15px;color:#4a3566">1 ◆ Black Diamond = 3 boosters — choose:</p>
+    <button class="btn green" id="exBomb">💣 3× Bomb</button>
+    <button class="btn green" id="exHammer">🔨 3× Hammer</button>
+    <button class="btn green" id="exLightning">⚡ 3× Lightning</button>
+    <button class="btn grey" id="diamondClose">Cancel</button>
   </div>
 </div>
 
@@ -384,11 +667,13 @@
     <div class="sub">Sweet Match — last updated December 2026</div>
     <div id="privacyText">
       <h3>What this game saves</h3>
-      <p>When you start playing, the game asks for your full name, your phone number and your date of birth. It also saves your game progress — your levels, stars, scores and boosters.</p>
+      <p>When you start playing, the game asks for your full name, your phone number and your date of birth. It also saves your game progress — your levels, stars, scores, boosters, coins and Black Diamonds.</p>
       <h3>Where it is kept</h3>
       <p>Your details and your progress are stored on the game's own server, so your progress is kept safe and the worldwide rankings can work. A copy is also kept on your own device, inside your browser's local storage, so the game still works when you are offline. Whenever you are back online the two copies are merged, always keeping your best progress.</p>
       <h3>What it is used for</h3>
       <p>Your name, phone number, date of birth and game progress are used for one thing only: saving your progress and showing the rankings. They are never sold and never shared with anyone else. The game collects nothing else — there is no tracking, no advertising and no analytics.</p>
+      <h3>Coins and the Store</h3>
+      <p>You earn coins equal to your score in every level you complete, and you can also earn Black Diamonds. Boosters can be bought in the Store with the coins you earn in the game. In this web version no real-money payment is taken — card payments will only open in the Play Store app version.</p>
       <h3>What other players see</h3>
       <p>The rankings show only your name, your highest level and your total score. Your phone number and your date of birth are never shown to other players.</p>
       <h3>Your different profiles</h3>
@@ -480,7 +765,7 @@ function currentProfile() {
 function upsertProfile(name, phone, dob) {
   const all = loadProfiles();
   if (!all[phone]) {
-    all[phone] = { name, phone, dob, progress: { unlocked: 1, stars: {}, best: {}, totalScore: 0 }, boosters: { bomb: 3, hammer: 3, lightning: 3 } };
+    all[phone] = { name, phone, dob, progress: { unlocked: 1, stars: {}, best: {}, totalScore: 0 }, boosters: { bomb: 3, hammer: 3, lightning: 3 }, coins: 0, diamonds: 0 };
   } else {
     all[phone].name = name; all[phone].dob = dob;
   }
@@ -515,6 +800,97 @@ function changeBooster(kind, delta) {
   saveProfiles(all);
   serverSave();
 }
+/* Coins and Black Diamonds live on the profile too. Both are CONSUMABLE
+   (earned and spent), so — exactly like boosters — they are never
+   merged by keeping the higher value; the latest count wins. Coins are
+   earned equal to the score of each completed level and spent in the
+   Store; spending them never touches the ranking totalScore. Older
+   profiles without the fields are treated as 0. */
+function coinBalance() {
+  const prof = currentProfile();
+  return prof && typeof prof.coins === 'number' ? prof.coins : 0;
+}
+function changeCoins(delta) {
+  const ph = getCurrentPhone(); if (!ph) return;
+  const all = loadProfiles(); if (!all[ph]) return;
+  const cur = typeof all[ph].coins === 'number' ? all[ph].coins : 0;
+  all[ph].coins = Math.max(0, cur + delta);
+  saveProfiles(all);
+  serverSave();
+}
+function diamondCount() {
+  const prof = currentProfile();
+  return prof && typeof prof.diamonds === 'number' ? prof.diamonds : 0;
+}
+/* Per-game records (mini-game bests + Ludo wins) live on the profile as
+   `records`. They are BESTS, never spent, so they always merge keeping
+   the higher value — locally and on the server. */
+const RECORD_KEYS = ['snakeBest', 'bubbleBest', 'fruitBest', 'g2048Best', 'ludoWins'];
+function getRecords() {
+  const prof = currentProfile();
+  const r = (prof && prof.records) || {};
+  const out = {};
+  for (const k of RECORD_KEYS) out[k] = typeof r[k] === 'number' ? r[k] : 0;
+  return out;
+}
+function reportRecord(key, value) {   // a finished run: keep the best
+  const ph = getCurrentPhone(); if (!ph) return;
+  const all = loadProfiles(); if (!all[ph]) return;
+  if (!all[ph].records) all[ph].records = {};
+  const cur = typeof all[ph].records[key] === 'number' ? all[ph].records[key] : 0;
+  if (value > cur) { all[ph].records[key] = value; saveProfiles(all); serverSave(); }
+}
+function addRecord(key, delta) {   // e.g. a Ludo win: wins only ever go up
+  const ph = getCurrentPhone(); if (!ph) return;
+  const all = loadProfiles(); if (!all[ph]) return;
+  if (!all[ph].records) all[ph].records = {};
+  const cur = typeof all[ph].records[key] === 'number' ? all[ph].records[key] : 0;
+  all[ph].records[key] = cur + delta;
+  saveProfiles(all);
+  serverSave();
+}
+/* Per-game store helpers owned, profile.helpers[game][helper]. Consumable
+   — same latest-wins rule as boosters/coins/diamonds. */
+const HELPER_KEYS = {
+  snake: ['revive', 'shield', 'headstart'],
+  bubble: ['aim', 'shots', 'swap'],
+  ludo: ['reroll', 'shield'],
+  fruit: ['life', 'slowmo', 'guard'],
+  g2048: ['undo', 'remove', 'shuffle']
+};
+function helperCount(game, helper) {
+  const prof = currentProfile();
+  const h = prof && prof.helpers && prof.helpers[game];
+  return h && typeof h[helper] === 'number' ? h[helper] : 0;
+}
+function changeHelper(game, helper, delta) {
+  const ph = getCurrentPhone(); if (!ph) return;
+  const all = loadProfiles(); if (!all[ph]) return;
+  if (!all[ph].helpers) all[ph].helpers = {};
+  if (!all[ph].helpers[game]) all[ph].helpers[game] = {};
+  const cur = typeof all[ph].helpers[game][helper] === 'number' ? all[ph].helpers[game][helper] : 0;
+  all[ph].helpers[game][helper] = Math.max(0, cur + delta);
+  saveProfiles(all);
+  serverSave();
+}
+function copyHelpers(input) {
+  const src = input && typeof input === 'object' ? input : {};
+  const out = {};
+  for (const g of Object.keys(HELPER_KEYS)) {
+    out[g] = {};
+    const gh = src[g] && typeof src[g] === 'object' ? src[g] : {};
+    for (const h of HELPER_KEYS[g]) out[g][h] = typeof gh[h] === 'number' ? gh[h] : 0;
+  }
+  return out;
+}
+function changeDiamond(delta) {
+  const ph = getCurrentPhone(); if (!ph) return;
+  const all = loadProfiles(); if (!all[ph]) return;
+  const cur = typeof all[ph].diamonds === 'number' ? all[ph].diamonds : 0;
+  all[ph].diamonds = Math.max(0, cur + delta);
+  saveProfiles(all);
+  serverSave();
+}
 
 /* ================= server sync =================
    Progress also lives on the game's server under the same phone-number
@@ -522,9 +898,12 @@ function changeBooster(kind, delta) {
    Everything here is best-effort: any failure (offline, server not
    answering) leaves the game running fully on this device. PROGRESS
    syncs by merging both sides keeping the higher of everything —
-   nobody loses progress. BOOSTERS never merge: a used booster stays
-   used, and the only way back is an ad refill (+1). Which side's
-   booster counts win depends on the moment — a device that already
+   nobody loses progress. CONSUMABLES never merge: boosters, coins and
+   Black Diamonds are stored exactly as the playing device last
+   reported them — a used booster stays used, spent coins stay spent,
+   and the only way a count goes up is earning it on the device (an ad
+   refill, a completed level, a Store purchase). Which side's
+   consumable counts win depends on the moment — a device that already
    has this player's profile trusts its own counts and pushes them
    up; a brand-new device adopts the server's counts. No secrets
    live in this code; the endpoints are same-origin /api/ paths. */
@@ -550,17 +929,30 @@ function copyBoosters(b) {
   }
   return out;
 }
-/* Progress always merges keeping the higher of both sides. Boosters
-   follow boosterSource: 'server' adopts the server's counts wholesale
-   (brand-new device — it has none of its own); 'local' leaves this
-   device's counts untouched (they are the freshest — a booster spent
-   or refilled since the last save must not be overwritten by the
-   server's older echo). */
+/* Progress always merges keeping the higher of both sides. Consumables
+   (boosters, coins, Black Diamonds) follow boosterSource: 'server'
+   adopts the server's counts wholesale (brand-new device — it has none
+   of its own); 'local' leaves this device's counts untouched (they are
+   the freshest — anything spent or earned since the last save must not
+   be overwritten by the server's older echo). */
 function adoptServerProfile(sp, boosterSource) {
   const ph = getCurrentPhone(); if (!ph || !sp) return;
   const all = loadProfiles(); const prof = all[ph]; if (!prof) return;
   prof.progress = mergeProgressLocal(prof.progress, sp.progress);
-  if (boosterSource === 'server' && sp.boosters) prof.boosters = copyBoosters(sp.boosters);
+  // records are bests: always merge keeping the higher, from either side
+  const sr = sp.records || {};
+  if (!prof.records) prof.records = {};
+  for (const k of RECORD_KEYS) {
+    const sv = typeof sr[k] === 'number' ? sr[k] : 0;
+    const lv = typeof prof.records[k] === 'number' ? prof.records[k] : 0;
+    prof.records[k] = Math.max(lv, sv);
+  }
+  if (boosterSource === 'server') {
+    if (sp.boosters) prof.boosters = copyBoosters(sp.boosters);
+    if (typeof sp.coins === 'number') prof.coins = sp.coins;
+    if (typeof sp.diamonds === 'number') prof.diamonds = sp.diamonds;
+    if (sp.helpers) prof.helpers = copyHelpers(sp.helpers);
+  }
   if (sp.name) prof.name = sp.name;
   saveProfiles(all);
 }
@@ -583,7 +975,9 @@ async function syncNow() {
   const prof = currentProfile(); if (!prof || serverAuthBlocked) return;
   try {
     const { ok, status, data } = await apiPost('player-save', {
-      phone: prof.phone, dob: prof.dob, progress: prof.progress, boosters: prof.boosters
+      phone: prof.phone, dob: prof.dob, progress: prof.progress, boosters: prof.boosters,
+      coins: coinBalance(), diamonds: diamondCount(),
+      records: getRecords(), helpers: copyHelpers(prof.helpers)
     });
     if (status === 403) { serverAuthBlocked = true; return; }
     if (ok && data && data.profile) {
@@ -686,7 +1080,8 @@ document.addEventListener('pointerdown', () => { if (musicOn()) Music.start(); }
 /* ================= screens ================= */
 const $ = id => document.getElementById(id);
 function show(screenId) {
-  ['loginScreen','mapScreen','gameScreen'].forEach(s => $(s).classList.toggle('hidden', s !== screenId));
+  ['loginScreen','lobbyScreen','mapScreen','gameScreen','snakeScreen','bubbleScreen','ludoScreen','fruitScreen','g2048Screen']
+    .forEach(s => { const el = $(s); if (el) el.classList.toggle('hidden', s !== screenId); });
 }
 
 /* ================= level background themes =================
@@ -761,6 +1156,17 @@ function applyTheme(levelNum) {
 }
 function totalStars(p) { return Object.values(p.stars || {}).reduce((a, b) => a + b, 0); }
 
+/* The lobby is the home screen: first thing after login, with a poster
+   per game. The candy level map and every mini-game return here. */
+function showLobby() {
+  const prof = currentProfile(); if (!prof) { show('loginScreen'); return; }
+  $('lobbyName').textContent = prof.name;
+  $('lobbyAvatar').textContent = (prof.name.trim()[0] || 'P').toUpperCase();
+  $('lobbyScore').textContent = 'Score ' + prof.progress.totalScore + ' · ★ ' + totalStars(prof.progress);
+  applyTheme(prof.progress.unlocked || 1);
+  show('lobbyScreen');
+}
+
 function refreshMap() {
   const prof = currentProfile(); if (!prof) { show('loginScreen'); return; }
   $('playerName').textContent = prof.name;
@@ -798,7 +1204,7 @@ $('loginBtn').addEventListener('click', () => {
   const hadLocalProfile = !!loadProfiles()[phone];   // before upsert creates one — decides whose booster counts win at sync
   upsertProfile(name, phone, dob);
   if (musicOn()) Music.start();
-  refreshMap();
+  showLobby();
   serverLoginSync(hadLocalProfile);   // fetch + merge the server profile (silent if offline)
 });
 
@@ -824,50 +1230,213 @@ function rankRowHtml(rankLabel, name, level, score, you) {
     '<div class="rank-meta">Level <b>' + level + '</b><br>Score <b>' + score + '</b></div></div>';
 }
 function medalFor(i) { return i === 0 ? '🥇' : i === 1 ? '🥈' : i === 2 ? '🥉' : (i + 1); }
+/* One ranking per game: tabs switch the board. Sweet Match ranks by
+   level + total score; the mini-games rank by their record field. */
+const RANK_GAMES = [
+  { key: 'sweet',  label: '🍬 Sweet Match', field: null,         unit: 'Score' },
+  { key: 'snake',  label: '🐍 Snake',       field: 'snakeBest',  unit: 'Score' },
+  { key: 'bubble', label: '🫧 Bubble',      field: 'bubbleBest', unit: 'Score' },
+  { key: 'ludo',   label: '🎲 Ludo',        field: 'ludoWins',   unit: 'Wins' },
+  { key: 'fruit',  label: '🍓 Fruit Cut',   field: 'fruitBest',  unit: 'Score' },
+  { key: 'g2048',  label: '🔢 2048',        field: 'g2048Best',  unit: 'Score' }
+];
+let rankTabKey = 'sweet';
+function rankGameDef() { return RANK_GAMES.find(g => g.key === rankTabKey) || RANK_GAMES[0]; }
+function rankValueRowHtml(rankLabel, name, unit, value, you) {
+  return '<div class="rank-row' + (you ? ' you' : '') + '">' +
+    '<div class="rank-num">' + rankLabel + '</div>' +
+    '<div class="rank-name">' + escHtml(name) + (you ? '<span class="you-tag">You</span>' : '') + '</div>' +
+    '<div class="rank-meta">' + unit + ' <b>' + value + '</b></div></div>';
+}
+function renderRankTabs() {
+  $('rankTabs').innerHTML = RANK_GAMES.map(g =>
+    '<button class="rank-tab' + (g.key === rankTabKey ? ' on' : '') + '" data-game="' + g.key + '">' + g.label + '</button>').join('');
+  $('rankTabs').querySelectorAll('.rank-tab').forEach(b =>
+    b.addEventListener('click', () => switchRankTab(b.dataset.game)));
+}
 function renderLocalRankings() {
+  const def = rankGameDef();
   $('rankSub').textContent = 'Rankings on this phone';
   $('rankNote').textContent = 'Worldwide ranking comes with the online version — this list shows players on this phone.';
   const all = loadProfiles();
   const curPhone = getCurrentPhone();
-  const rows = Object.values(all).map(p => {
-    const prog = p.progress || {};
-    const bestLv = Object.keys(prog.best || {}).reduce((m, k) => Math.max(m, parseInt(k, 10) || 0), 0);
-    return {
-      name: p.name || 'Player',
-      phone: p.phone,
-      level: Math.max(prog.unlocked || 1, bestLv),   // highest level reached
-      score: prog.totalScore || 0
-    };
-  });
-  rows.sort((a, b) => (b.level - a.level) || (b.score - a.score));   // level first, then score
+  if (def.key === 'sweet') {
+    const rows = Object.values(all).map(p => {
+      const prog = p.progress || {};
+      const bestLv = Object.keys(prog.best || {}).reduce((m, k) => Math.max(m, parseInt(k, 10) || 0), 0);
+      return {
+        name: p.name || 'Player',
+        phone: p.phone,
+        level: Math.max(prog.unlocked || 1, bestLv),   // highest level reached
+        score: prog.totalScore || 0
+      };
+    });
+    rows.sort((a, b) => (b.level - a.level) || (b.score - a.score));   // level first, then score
+    const top = rows.slice(0, 100);
+    $('rankList').innerHTML = top.length
+      ? top.map((r, i) => rankRowHtml(medalFor(i), r.name, r.level, r.score, r.phone === curPhone)).join('')
+      : '<div class="rank-empty">No players yet — be the first!</div>';
+    return;
+  }
+  const rows = Object.values(all).map(p => ({
+    name: p.name || 'Player',
+    phone: p.phone,
+    value: (p.records && typeof p.records[def.field] === 'number') ? p.records[def.field] : 0
+  })).filter(r => r.value > 0);
+  rows.sort((a, b) => b.value - a.value);
   const top = rows.slice(0, 100);
   $('rankList').innerHTML = top.length
-    ? top.map((r, i) => rankRowHtml(medalFor(i), r.name, r.level, r.score, r.phone === curPhone)).join('')
-    : '<div class="rank-empty">No players yet — be the first!</div>';
+    ? top.map((r, i) => rankValueRowHtml(medalFor(i), r.name, def.unit, r.value, r.phone === curPhone)).join('')
+    : '<div class="rank-empty">No scores yet — play ' + def.label.replace(/^\S+\s/, '') + ' to be the first!</div>';
 }
 function renderServerRankings(data) {
+  const def = rankGameDef();
   $('rankSub').textContent = 'Worldwide rankings · ' + data.totalPlayers + ' players';
-  $('rankNote').textContent = 'Live worldwide Top 100 — every Sweet Match player, on every phone.';
-  let html = data.entries.map((e, i) => rankRowHtml(medalFor(i), e.name, e.level, e.score, !!e.isYou)).join('');
+  $('rankNote').textContent = 'Live worldwide Top 100 — every player, on every phone.';
+  if (def.key === 'sweet') {
+    let html = data.entries.map((e, i) => rankRowHtml(medalFor(i), e.name, e.level, e.score, !!e.isYou)).join('');
+    if (data.you && !data.entries.some(e => e.isYou)) {
+      html += '<div class="rank-note" style="text-align:center;margin-top:8px">— Your rank —</div>' +
+        rankRowHtml(data.you.rank, data.you.name, data.you.level, data.you.score, true);
+    }
+    $('rankList').innerHTML = html || '<div class="rank-empty">No players yet — be the first!</div>';
+    return;
+  }
+  let html = data.entries.map((e, i) => rankValueRowHtml(medalFor(i), e.name, def.unit, e.value, !!e.isYou)).join('');
   if (data.you && !data.entries.some(e => e.isYou)) {
     html += '<div class="rank-note" style="text-align:center;margin-top:8px">— Your rank —</div>' +
-      rankRowHtml(data.you.rank, data.you.name, data.you.level, data.you.score, true);
+      rankValueRowHtml(data.you.rank, data.you.name, def.unit, data.you.value, true);
   }
-  $('rankList').innerHTML = html || '<div class="rank-empty">No players yet — be the first!</div>';
+  $('rankList').innerHTML = html || '<div class="rank-empty">No scores yet — be the first!</div>';
 }
-async function openRankings() {
-  renderLocalRankings();   // instant, always works — even offline
-  $('rankOverlay').classList.remove('hidden');
+async function fetchRankings() {
   const prof = currentProfile();
   try {
-    const { ok, data } = await apiPost('leaderboard', { phone: prof ? prof.phone : '' });
-    if (ok && data && Array.isArray(data.entries)) renderServerRankings(data);
+    const payload = { phone: prof ? prof.phone : '' };
+    if (rankTabKey !== 'sweet') payload.game = rankTabKey;
+    const { ok, data } = await apiPost('leaderboard', payload);
+    if (ok && data && Array.isArray(data.entries) && !$('rankOverlay').classList.contains('hidden')) renderServerRankings(data);
   } catch (e) { /* offline or server not answering — the on-phone list stays */ }
 }
+function switchRankTab(key) {
+  rankTabKey = key || 'sweet';
+  renderRankTabs();
+  renderLocalRankings();   // instant, always works — even offline
+  fetchRankings();
+}
+async function openRankings(gameKey) {
+  rankTabKey = gameKey || 'sweet';
+  renderRankTabs();
+  renderLocalRankings();   // instant, always works — even offline
+  $('rankOverlay').classList.remove('hidden');
+  fetchRankings();
+}
 function closeRankings() { $('rankOverlay').classList.add('hidden'); }
-$('rankMap').addEventListener('click', openRankings);
-$('rankGame').addEventListener('click', openRankings);
+$('rankMap').addEventListener('click', () => openRankings('sweet'));
+$('rankGame').addEventListener('click', () => openRankings('sweet'));
 $('rankClose').addEventListener('click', closeRankings);
+/* ================= store: boosters with coins or money + membership =================
+   ONE Store panel holds everything: booster packs buyable with coins
+   earned in the game, the same packs priced in real money (honest
+   notice — no payment system in the web version), and Membership.
+   Spending coins NEVER reduces the ranking totalScore: coins are a
+   separate balance, earned equal to each completed level's score. */
+const STORE_PACKS = [
+  { kind: 'bomb', qty: 1 }, { kind: 'bomb', qty: 5 },
+  { kind: 'hammer', qty: 1 }, { kind: 'hammer', qty: 5 },
+  { kind: 'lightning', qty: 1 }, { kind: 'lightning', qty: 5 },
+  { kind: 'bundle', qty: 10 }
+];
+const PACK_COINS = p => p.kind === 'bundle' ? 20000 : (p.qty === 1 ? 2000 : 8000);
+const PACK_GBP = p => p.kind === 'bundle' ? 5.00 : (p.qty === 1 ? 0.99 : 2.49);
+const PACK_ICONS = { bomb: '💣', hammer: '🔨', lightning: '⚡' };
+function packLabel(p) {
+  if (p.kind === 'bundle') return '🎁 Bundle — 10 Bomb + 10 Hammer + 10 Lightning';
+  return PACK_ICONS[p.kind] + ' ' + BOOSTER_NAMES[p.kind] + ' ×' + p.qty;
+}
+function applyPack(pack) {
+  if (pack.kind === 'bundle') { changeBooster('bomb', 10); changeBooster('hammer', 10); changeBooster('lightning', 10); }
+  else changeBooster(pack.kind, pack.qty);
+}
+/* Approximate local-currency equivalents for the money prices, from the
+   player's locale, using a small static rate table (£1 ≈ …). */
+const FX_TABLE = { GBP: { rate: 1, sym: '£' }, USD: { rate: 1.27, sym: '$' }, EUR: { rate: 1.17, sym: '€' }, INR: { rate: 106, sym: '₹' } };
+function localCurrency() {
+  try {
+    const region = ((navigator.language || 'en-GB').split('-')[1] || 'GB').toUpperCase();
+    const byRegion = { GB: 'GBP', US: 'USD', IN: 'INR', DE: 'EUR', FR: 'EUR', ES: 'EUR', IT: 'EUR', IE: 'EUR', NL: 'EUR', PT: 'EUR', BE: 'EUR', AT: 'EUR' };
+    return FX_TABLE[byRegion[region]] ? byRegion[region] : 'GBP';
+  } catch (e) { return 'GBP'; }
+}
+function approxText(gbp) {
+  const cur = localCurrency();
+  if (cur === 'GBP') return '';
+  const fx = FX_TABLE[cur];
+  const v = gbp * fx.rate;
+  return 'approx. ' + fx.sym + (v >= 100 ? String(Math.round(v)) : v.toFixed(2));
+}
+function fmtCoins(n) { return Number(n || 0).toLocaleString('en-GB'); }
+
+let storePending = null;   // coin pack awaiting the in-panel confirm tap
+function showStoreMsg(text, isErr) {
+  const m = $('storeMsg');
+  m.textContent = text || '';
+  m.classList.toggle('err', !!isErr);
+}
+function renderStore() {
+  const prof = currentProfile();
+  $('storePlayer').textContent = prof ? ('Signed in as ' + prof.name) : 'Not signed in';
+  $('storeCoins').textContent = fmtCoins(coinBalance());
+  $('storeDiamonds').textContent = diamondCount();
+  $('storeCoinList').innerHTML = STORE_PACKS.map((p, i) =>
+    '<div class="store-row"><div class="s-label">' + packLabel(p) + '</div>' +
+    '<div class="s-price">🪙 ' + fmtCoins(PACK_COINS(p)) + '</div>' +
+    '<button class="btn green" data-coinbuy="' + i + '">Buy</button></div>').join('');
+  $('storeMoneyList').innerHTML = STORE_PACKS.map((p, i) => {
+    const ap = approxText(PACK_GBP(p));
+    return '<div class="store-row"><div class="s-label">' + packLabel(p) + '</div>' +
+      '<div class="s-price">£' + PACK_GBP(p).toFixed(2) + (ap ? '<span class="s-approx">' + ap + '</span>' : '') + '</div>' +
+      '<button class="btn blue" data-moneybuy="' + i + '">Buy</button></div>';
+  }).join('');
+  $('storeCoinList').querySelectorAll('[data-coinbuy]').forEach(b =>
+    b.addEventListener('click', () => askBuyWithCoins(STORE_PACKS[+b.dataset.coinbuy])));
+  $('storeMoneyList').querySelectorAll('[data-moneybuy]').forEach(b =>
+    b.addEventListener('click', () => showStoreMsg('Card payments open in the Play Store app version — coming soon.')));
+  const box = $('storeConfirm');
+  if (storePending) {
+    box.classList.remove('hidden');
+    $('storeConfirmText').textContent = 'Buy ' + packLabel(storePending) + ' for 🪙 ' + fmtCoins(PACK_COINS(storePending)) + ' coins? Your balance: 🪙 ' + fmtCoins(coinBalance());
+  } else box.classList.add('hidden');
+}
+function askBuyWithCoins(pack) { storePending = pack; showStoreMsg(''); renderStore(); }
+function confirmBuyWithCoins() {
+  const pack = storePending; if (!pack) return;
+  const price = PACK_COINS(pack);
+  storePending = null;
+  if (coinBalance() < price) {
+    showStoreMsg('Not enough coins — you have ' + fmtCoins(coinBalance()), true);
+    renderStore();
+    return;
+  }
+  changeCoins(-price);
+  applyPack(pack);
+  showStoreMsg('Done! ' + packLabel(pack) + ' added to your boosters.');
+  renderStore();
+  if (typeof updateBoosterBar === 'function') updateBoosterBar();
+}
+function openStore() { storePending = null; showStoreMsg(''); renderStore(); $('storeOverlay').classList.remove('hidden'); }
+function closeStore() { $('storeOverlay').classList.add('hidden'); }
+$('storeMap').addEventListener('click', openStore);
+$('storeGame').addEventListener('click', openStore);
+$('storeLobby').addEventListener('click', openStore);
+$('rankLobby').addEventListener('click', () => openRankings('sweet'));
+$('gearLobby').addEventListener('click', openSettings);
+$('homeMap').addEventListener('click', showLobby);
+$('posterSweet').addEventListener('click', () => { audio(); refreshMap(); });
+$('storeClose').addEventListener('click', closeStore);
+$('storeConfirmYes').addEventListener('click', confirmBuyWithCoins);
+$('storeConfirmNo').addEventListener('click', () => { storePending = null; renderStore(); });
+
 $('settingsClose').addEventListener('click', closeSettings);
 $('musicToggle').addEventListener('change', e => {
   setMusicPref(e.target.checked);
@@ -1331,6 +1900,22 @@ async function trySwap(r1, c1, r2, c2) {
     finishTurn(); busy = false; armIdleTimer(); return;
   }
 
+  // Line + Line combo: BOTH line candies fire — each clears its full
+  // row AND its full column (the cross), other specials inside chain as
+  // usual. No match needed; the swap itself triggers it.
+  if (a.special === 'line' && b.special === 'line') {
+    movesLeft--; updateHUD();
+    const clear = new Map();
+    clear.set(aPos.r + ',' + aPos.c, aPos);
+    clear.set(bPos.r + ',' + bPos.c, bPos);
+    expandSpecials(clear, new Map(), new Set());
+    sparkleSound();
+    await popCells([...clear.values()], 1);
+    applyGravity(); renderBoard(); await wait(280);
+    await resolveBoard(null);
+    finishTurn(); busy = false; armIdleTimer(); return;
+  }
+
   // Fish swap: no match needed — the fish swims off and bursts a target.
   if (a.special === 'fish' || b.special === 'fish') {
     movesLeft--; updateHUD();
@@ -1378,6 +1963,13 @@ function updateBoosterBar() {
     btn.classList.toggle('armed', armedBooster === kind);
     btn.classList.toggle('empty', counts[kind] <= 0);
   }
+  const dBtn = $('boost_diamond');
+  if (dBtn) {
+    const d = diamondCount();
+    dBtn.querySelector('.bcount').textContent = d;
+    dBtn.querySelector('.ad-badge').classList.toggle('hidden', d > 0);
+    dBtn.classList.toggle('empty', d <= 0);
+  }
 }
 
 let adShowing = false;
@@ -1423,6 +2015,36 @@ function boosterTap(kind) {
 $('boost_bomb').addEventListener('click', () => boosterTap('bomb'));
 $('boost_hammer').addEventListener('click', () => boosterTap('hammer'));
 $('boost_lightning').addEventListener('click', () => boosterTap('lightning'));
+
+/* ---------- Black Diamond: earn by ad, exchange 1 ◆ for 3 boosters ---------- */
+function diamondTap() {
+  if (!gameActive || adShowing) return;
+  audio();
+  if (diamondCount() <= 0) {
+    // empty: earn one by watching the demo ad (the only way in)
+    showDemoAd(() => {
+      changeDiamond(1);
+      updateBoosterBar();
+      floatScore(0, 3, '+1 ◆ Black Diamond!');
+    });
+    return;
+  }
+  $('diamondCountTxt').textContent = diamondCount();
+  $('diamondOverlay').classList.remove('hidden');
+}
+function exchangeDiamond(kind) {
+  if (diamondCount() < 1) { $('diamondOverlay').classList.add('hidden'); return; }
+  changeDiamond(-1);
+  changeBooster(kind, 3);
+  updateBoosterBar();
+  $('diamondOverlay').classList.add('hidden');
+  floatScore(0, 3, '+3 ' + BOOSTER_NAMES[kind] + '!');
+}
+$('boost_diamond').addEventListener('click', diamondTap);
+$('exBomb').addEventListener('click', () => exchangeDiamond('bomb'));
+$('exHammer').addEventListener('click', () => exchangeDiamond('hammer'));
+$('exLightning').addEventListener('click', () => exchangeDiamond('lightning'));
+$('diamondClose').addEventListener('click', () => $('diamondOverlay').classList.add('hidden'));
 
 async function applyBooster(kind, r, c) {
   if (busy || !gameActive) return;
@@ -1601,6 +2223,7 @@ function endLevel(won) {
       p.totalScore = Object.values(p.best).reduce((a, b) => a + b, 0);
       if (p.unlocked < level + 1) p.unlocked = level + 1;
     });
+    changeCoins(score);   // coins earned = this level's score (ranking totalScore is never spent)
   }
   $('endTitle').textContent = won ? ('Level ' + level + ' Complete!') : ('Level ' + level + ' — Out of Moves');
   $('endStars').innerHTML = won
@@ -1611,7 +2234,7 @@ function endLevel(won) {
   const outOfLifelines = !won && counts.bomb <= 0 && counts.hammer <= 0 && counts.lightning <= 0;
   if (outOfLifelines) $('endTitle').textContent = 'Level ' + level + ' — Out of Lifelines!';
   $('endStats').innerHTML = 'Score <b>' + score + '</b> · Target <b>' + cfg.target + '</b>' +
-    (won ? '' : outOfLifelines
+    (won ? '<br>🪙 +' + score + ' coins earned!' : outOfLifelines
       ? '<br>You are out of lifelines — no Bomb, Hammer or Lightning left!<br>Watch an ad to get a free Bomb and try again, or take +5 moves and continue this try.'
       : '<br>Reach the target before your moves run out!<br>Tip: watch an ad for +5 moves and keep this score going — or use your boosters under the board.');
   $('endPrimary').textContent = won ? 'Next Level' : 'Try Again';
@@ -1652,9 +2275,1454 @@ $('backBtn').addEventListener('click', () => { gameActive = false; clearIdleTime
 (function init() {
   const logo = $('logoCandies');
   CANDY_ART.images.forEach(src => { const im = document.createElement('img'); im.src = src; im.alt = ''; logo.appendChild(im); });
-  if (currentProfile()) { refreshMap(); serverLoginSync(true); }   // this device has the profile — its booster counts win
+  const lobbyArt = $('lobbyCandies');
+  if (lobbyArt) CANDY_ART.images.forEach(src => { const im = document.createElement('img'); im.src = src; im.alt = ''; lobbyArt.appendChild(im); });
+  if (currentProfile()) { showLobby(); serverLoginSync(true); }   // this device has the profile — its booster counts win
   else { applyTheme(1); show('loginScreen'); }
 })();
+</script>
+
+<script>
+'use strict';
+/* ================================================================
+   MINI-GAMES: Snake · Bubble Shooter · Ludo · Fruit Cut · 2048
+   Each is self-contained, uses no external assets, saves its best
+   score into the profile records, and has its own helper store.
+   Entering or leaving a mini-game never touches the candy game:
+   the candy board state lives in the engine above and is only
+   changed by playing it.
+   ================================================================ */
+
+/* ---------- shared mini-game end panel ---------- */
+let mgReplayFn = null, mgReviveFn = null;
+function showMgEnd(title, statsHtml, onReplay, onRevive) {
+  $('mgEndTitle').textContent = title;
+  $('mgEndStats').innerHTML = statsHtml;
+  mgReplayFn = onReplay || null;
+  mgReviveFn = onRevive || null;
+  $('mgEndRevive').classList.toggle('hidden', !onRevive);
+  $('mgEndOverlay').classList.remove('hidden');
+}
+function hideMgEnd() { $('mgEndOverlay').classList.add('hidden'); }
+$('mgEndPrimary').addEventListener('click', () => { hideMgEnd(); if (mgReplayFn) mgReplayFn(); });
+$('mgEndRevive').addEventListener('click', () => { hideMgEnd(); if (mgReviveFn) mgReviveFn(); });
+$('mgEndLobby').addEventListener('click', () => { hideMgEnd(); stopAllMiniGames(); showLobby(); });
+
+/* ---------- helper buttons inside a game ---------- */
+const MG_REFRESH = {};   // game key -> function re-rendering its helper row
+function renderHelperRow(elId, game, defs, onUse) {
+  const el = $(elId); if (!el) return;
+  el.innerHTML = '';
+  for (const d of defs) {
+    const n = helperCount(game, d.id);
+    if (n <= 0) continue;
+    const b = document.createElement('button');
+    b.className = 'helper-btn';
+    b.innerHTML = d.icon + ' ' + d.name + '<span class="hcount">' + n + '</span>';
+    b.addEventListener('click', () => onUse(d.id));
+    el.appendChild(b);
+  }
+}
+
+/* ---------- per-game stores ----------
+   Every mini-game has its OWN store selling its own helpers. Helpers
+   are bought with coins or Black Diamonds (both fully working, same
+   confirm flow as the main store); money prices are shown with the
+   same honest notice — no payment system exists in the web version. */
+const GAME_STORES = {
+  snake: { title: '🐍 Snake Store', helpers: [
+    { id: 'revive',    icon: '❤️', name: 'Revive',     desc: 'After dying, continue once from the death spot at half length', coins: 2500, diamonds: 1, gbp: 1.49 },
+    { id: 'shield',    icon: '🛡️', name: 'Shield',     desc: 'Survive one body or wall hit', coins: 2000, diamonds: 1, gbp: 0.99 },
+    { id: 'headstart', icon: '🚀', name: 'Head Start', desc: 'Instantly grow +20 length', coins: 1500, diamonds: 1, gbp: 0.99 }
+  ]},
+  bubble: { title: '🫧 Bubble Shooter Store', helpers: [
+    { id: 'aim',   icon: '🎯', name: 'Aim Guide',  desc: 'A longer aim line for the whole game', coins: 2000, diamonds: 1, gbp: 0.99 },
+    { id: 'shots', icon: '➕', name: 'Extra Shots', desc: '+10 shots before the rows push down', coins: 1500, diamonds: 1, gbp: 0.99 },
+    { id: 'swap',  icon: '🔀', name: 'Colour Swap', desc: 'Swap the current bubble with the next one', coins: 2000, diamonds: 1, gbp: 0.99 }
+  ]},
+  ludo: { title: '🎲 Ludo Store', helpers: [
+    { id: 'reroll', icon: '🎲', name: 'Re-Roll',      desc: 'Re-roll the dice once', coins: 2000, diamonds: 1, gbp: 0.99 },
+    { id: 'shield', icon: '🛡️', name: 'Token Shield', desc: 'One token cannot be captured for a full round', coins: 2500, diamonds: 1, gbp: 1.49 }
+  ]},
+  fruit: { title: '🍓 Fruit Cut Store', helpers: [
+    { id: 'life',   icon: '❤️', name: 'Extra Life',  desc: '+1 miss allowed', coins: 2000, diamonds: 1, gbp: 0.99 },
+    { id: 'slowmo', icon: '🐌', name: 'Slow-Mo',     desc: 'Fruits fly slower for 30 seconds', coins: 1500, diamonds: 1, gbp: 0.99 },
+    { id: 'guard',  icon: '💣', name: 'Bomb Guard',  desc: 'One bomb slice is forgiven', coins: 2500, diamonds: 1, gbp: 1.49 }
+  ]},
+  g2048: { title: '🔢 2048 Store', helpers: [
+    { id: 'undo',    icon: '↩️', name: 'Undo',       desc: 'Take back the last move', coins: 1500, diamonds: 1, gbp: 0.99 },
+    { id: 'remove',  icon: '🧹', name: 'Remove Tile', desc: 'Delete one small tile (up to 256)', coins: 2000, diamonds: 1, gbp: 0.99 },
+    { id: 'shuffle', icon: '🔀', name: 'Shuffle',     desc: 'Shuffle the board once', coins: 2000, diamonds: 1, gbp: 0.99 }
+  ]}
+};
+let gsGame = null, gsPending = null;   // gsPending: { def, currency: 'coins' | 'diamonds' }
+function gsMsg(text, isErr) {
+  const m = $('gsMsg');
+  m.textContent = text || '';
+  m.classList.toggle('err', !!isErr);
+}
+function gsPriceText(def, currency) {
+  return currency === 'coins' ? '🪙 ' + fmtCoins(def.coins) : '◆ ' + def.diamonds;
+}
+function gsBalance(currency) { return currency === 'coins' ? coinBalance() : diamondCount(); }
+function renderGameStore() {
+  const cfg = GAME_STORES[gsGame]; if (!cfg) return;
+  $('gsTitle').textContent = '🛒 ' + cfg.title;
+  $('gsSub').textContent = 'Helpers for this game — buy with coins or Black Diamonds';
+  $('gsCoins').textContent = fmtCoins(coinBalance());
+  $('gsDiamonds').textContent = diamondCount();
+  $('gsList').innerHTML = cfg.helpers.map((h, i) => {
+    const ap = approxText(h.gbp);
+    return '<div class="store-row"><div class="s-label">' + h.icon + ' ' + h.name +
+      '<span class="s-approx">' + h.desc + '</span>' +
+      '<span class="s-owned">You have: ' + helperCount(gsGame, h.id) + '</span></div>' +
+      '<div class="buy-btns">' +
+      '<button class="btn green" data-gsbuy="' + i + ':coins">🪙 ' + fmtCoins(h.coins) + '</button>' +
+      '<button class="btn green" data-gsbuy="' + i + ':diamonds">◆ ' + h.diamonds + '</button>' +
+      '<button class="btn blue" data-gsmoney="' + i + '">£' + h.gbp.toFixed(2) + (ap ? ' · ' + ap : '') + '</button>' +
+      '</div></div>';
+  }).join('');
+  $('gsList').querySelectorAll('[data-gsbuy]').forEach(b =>
+    b.addEventListener('click', () => {
+      const parts = b.dataset.gsbuy.split(':');
+      gsPending = { def: cfg.helpers[+parts[0]], currency: parts[1] };
+      gsMsg('');
+      renderGameStore();
+    }));
+  $('gsList').querySelectorAll('[data-gsmoney]').forEach(b =>
+    b.addEventListener('click', () => gsMsg('Card payments open in the Play Store app version — coming soon.')));
+  const box = $('gsConfirm');
+  if (gsPending) {
+    box.classList.remove('hidden');
+    $('gsConfirmText').textContent = 'Buy ' + gsPending.def.icon + ' ' + gsPending.def.name + ' for ' +
+      gsPriceText(gsPending.def, gsPending.currency) + '? Your balance: ' +
+      (gsPending.currency === 'coins' ? '🪙 ' + fmtCoins(coinBalance()) : '◆ ' + diamondCount());
+  } else box.classList.add('hidden');
+}
+function openGameStore(game) {
+  gsGame = game; gsPending = null; gsMsg('');
+  renderGameStore();
+  $('gameStoreOverlay').classList.remove('hidden');
+}
+function confirmGameStoreBuy() {
+  if (!gsPending || !gsGame) return;
+  const { def, currency } = gsPending;
+  const price = currency === 'coins' ? def.coins : def.diamonds;
+  gsPending = null;
+  if (gsBalance(currency) < price) {
+    gsMsg(currency === 'coins'
+      ? 'Not enough coins — you have ' + fmtCoins(coinBalance())
+      : 'Not enough ◆ Black Diamonds — you have ' + diamondCount(), true);
+    renderGameStore();
+    return;
+  }
+  if (currency === 'coins') changeCoins(-price); else changeDiamond(-price);
+  changeHelper(gsGame, def.id, 1);
+  gsMsg('Done! ' + def.icon + ' ' + def.name + ' added.');
+  renderGameStore();
+  if (MG_REFRESH[gsGame]) MG_REFRESH[gsGame]();
+}
+$('gsClose').addEventListener('click', () => $('gameStoreOverlay').classList.add('hidden'));
+$('gsConfirmYes').addEventListener('click', confirmGameStoreBuy);
+$('gsConfirmNo').addEventListener('click', () => { gsPending = null; renderGameStore(); });
+
+/* ================================================================
+   SNAKE — a scrolling arena bigger than the screen. The player's
+   snake follows the finger/mouse with smooth turning, eats glowing
+   food and grows. Offline BOT snakes roam the same arena. If a
+   bot's head touches the player's body the bot dies and its body
+   becomes food; if the player's head touches a bot's body (or its
+   own body, or the arena wall) the run ends.
+   ================================================================ */
+const SN = {
+  running: false, raf: 0, lastTs: 0, over: false,
+  W: 2600, H: 2600,
+  player: null, bots: [], food: [],
+  score: 0, pointer: null, invulnUntil: 0, shieldArmed: false, deathSpot: null
+};
+const SN_FOOD_COLORS = ['#fde047', '#f472b6', '#4ade80', '#60a5fa', '#fb923c', '#c084fc'];
+const SN_BOT_COLORS = ['#f87171', '#fbbf24', '#38bdf8', '#a78bfa', '#34d399'];
+function snakeMake(x, y, angle, len, color, isPlayer) {
+  const pts = [];
+  for (let i = 0; i < len; i++) pts.push({ x: x - Math.cos(angle) * i * 5, y: y - Math.sin(angle) * i * 5 });
+  return { pts, angle, speed: 168, targetLen: len * 5, color, isPlayer: !!isPlayer, alive: true, seed: Math.random() * 100, think: 0, want: angle };
+}
+function snakePathLen(s) {
+  let L = 0;
+  for (let i = 1; i < s.pts.length; i++) L += Math.hypot(s.pts[i].x - s.pts[i - 1].x, s.pts[i].y - s.pts[i - 1].y);
+  return L;
+}
+function snakeTrim(s) {
+  let L = 0;
+  for (let i = 1; i < s.pts.length; i++) {
+    L += Math.hypot(s.pts[i].x - s.pts[i - 1].x, s.pts[i].y - s.pts[i - 1].y);
+    if (L > s.targetLen) { s.pts.length = i + 1; return; }
+  }
+}
+function snakeTurnToward(s, want, dt) {
+  let d = want - s.angle;
+  while (d > Math.PI) d -= Math.PI * 2;
+  while (d < -Math.PI) d += Math.PI * 2;
+  const maxTurn = 3.4 * dt;
+  s.angle += Math.max(-maxTurn, Math.min(maxTurn, d));
+}
+function snakeAdvance(s, dt) {
+  const h = s.pts[0];
+  const nx = h.x + Math.cos(s.angle) * s.speed * dt;
+  const ny = h.y + Math.sin(s.angle) * s.speed * dt;
+  if (Math.hypot(nx - h.x, ny - h.y) >= 2) s.pts.unshift({ x: nx, y: ny });
+  else { s.pts[0] = { x: nx, y: ny }; }
+  snakeTrim(s);
+}
+/* Does a head at (hx,hy) touch a body made of pts (skipping the first
+   `skip` neck points)? Pure geometry — used for every kill rule. */
+function snakeHeadHitsBody(hx, hy, pts, skip, radius) {
+  for (let i = skip; i < pts.length; i += 2) {
+    const dx = pts[i].x - hx, dy = pts[i].y - hy;
+    if (dx * dx + dy * dy < radius * radius) return true;
+  }
+  return false;
+}
+function snakeSpawnFood(x, y, big) {
+  SN.food.push({
+    x: x !== undefined ? x : 60 + Math.random() * (SN.W - 120),
+    y: y !== undefined ? y : 60 + Math.random() * (SN.H - 120),
+    r: big ? 7 : 3.5 + Math.random() * 2.5,
+    v: big ? 3 : 1,
+    color: SN_FOOD_COLORS[Math.floor(Math.random() * SN_FOOD_COLORS.length)]
+  });
+}
+function snakeReset() {
+  SN.player = snakeMake(SN.W / 2, SN.H / 2, 0.4, 26, '#22c55e', true);
+  SN.bots = [];
+  for (let i = 0; i < 5; i++) {
+    const a = Math.random() * Math.PI * 2;
+    SN.bots.push(snakeMake(300 + Math.random() * (SN.W - 600), 300 + Math.random() * (SN.H - 600), a, 22 + Math.floor(Math.random() * 22), SN_BOT_COLORS[i % SN_BOT_COLORS.length], false));
+  }
+  SN.food = [];
+  for (let i = 0; i < 240; i++) snakeSpawnFood();
+  SN.score = 0; SN.over = false; SN.shieldArmed = false;
+  SN.invulnUntil = 0; SN.deathSpot = null; SN.pointer = null;
+  snakeStatus();
+}
+function snakeStatus() {
+  const best = Math.max(getRecords().snakeBest, SN.score);
+  $('snakeStatus').textContent = 'Score ' + SN.score + ' · Length ' + Math.round(SN.player ? SN.player.targetLen / 5 : 0) + ' · Best ' + best + (SN.shieldArmed ? ' · 🛡️ Shield on' : '');
+}
+function snakeBotThink(b, dt) {
+  b.think -= dt;
+  const h = b.pts[0];
+  if (b.think <= 0) {
+    b.think = 0.25;
+    let bestF = null, bd = 460 * 460;
+    for (const f of SN.food) {
+      const d = (f.x - h.x) * (f.x - h.x) + (f.y - h.y) * (f.y - h.y);
+      if (d < bd) { bd = d; bestF = f; }
+    }
+    b.want = bestF ? Math.atan2(bestF.y - h.y, bestF.x - h.x) : b.angle + Math.sin(performance.now() / 900 + b.seed) * 0.7;
+    // steer away from the arena edge and from the player's body
+    if (h.x < 190) b.want = 0; else if (h.x > SN.W - 190) b.want = Math.PI;
+    if (h.y < 190) b.want = Math.PI / 2; else if (h.y > SN.H - 190) b.want = -Math.PI / 2;
+    if (SN.player && SN.player.alive && snakeHeadHitsBody(h.x + Math.cos(b.angle) * 52, h.y + Math.sin(b.angle) * 52, SN.player.pts, 6, 46)) {
+      b.want = b.angle + Math.PI * 0.9;
+    }
+  }
+  snakeTurnToward(b, b.want, dt);
+}
+function snakeEat(s) {
+  const h = s.pts[0];
+  for (let i = SN.food.length - 1; i >= 0; i--) {
+    const f = SN.food[i];
+    const dx = f.x - h.x, dy = f.y - h.y;
+    if (dx * dx + dy * dy < (13 + f.r) * (13 + f.r)) {
+      SN.food.splice(i, 1);
+      s.targetLen += 13 * f.v;
+      if (s.isPlayer) { SN.score += f.v; snakeStatus(); }
+      snakeSpawnFood();
+    }
+  }
+}
+function snakeKillBot(b) {
+  b.alive = false;
+  for (let i = 0; i < b.pts.length; i += 4) snakeSpawnFood(b.pts[i].x, b.pts[i].y, true);
+  const a = Math.random() * Math.PI * 2;
+  let x = 250 + Math.random() * (SN.W - 500), y = 250 + Math.random() * (SN.H - 500);
+  if (SN.player && Math.hypot(x - SN.player.pts[0].x, y - SN.player.pts[0].y) < 500) { x = SN.W - x; y = SN.H - y; }
+  SN.bots.push(snakeMake(x, y, a, 22 + Math.floor(Math.random() * 18), b.color, false));
+}
+function snakeDie() {
+  if (SN.over) return;
+  SN.over = true;
+  SN.deathSpot = { x: SN.player.pts[0].x, y: SN.player.pts[0].y, len: SN.player.targetLen };
+  reportRecord('snakeBest', SN.score);
+  const best = getRecords().snakeBest;
+  const canRevive = helperCount('snake', 'revive') > 0;
+  showMgEnd('🐍 Game Over',
+    'Score <b>' + SN.score + '</b> · Best <b>' + best + '</b>',
+    () => { snakeReset(); },
+    canRevive ? snakeRevive : null);
+}
+function snakeRevive() {
+  if (helperCount('snake', 'revive') <= 0 || !SN.deathSpot) return;
+  changeHelper('snake', 'revive', -1);
+  const d = SN.deathSpot;
+  SN.player = snakeMake(d.x, d.y, Math.random() * Math.PI * 2, Math.max(12, Math.round(d.len / 5 / 2)), '#22c55e', true);
+  SN.over = false;
+  SN.invulnUntil = performance.now() + 3000;
+  renderSnakeHelpers();
+  snakeStatus();
+}
+function snakeStep(dt) {
+  const p = SN.player;
+  if (!p || SN.over) return;
+  // player steering: toward the pointer, relative to the screen centre
+  if (SN.pointer) {
+    const cv = $('snakeCanvas');
+    const want = Math.atan2(SN.pointer.y - cv.height / 2, SN.pointer.x - cv.width / 2);
+    if (Math.hypot(SN.pointer.x - cv.width / 2, SN.pointer.y - cv.height / 2) > 14) snakeTurnToward(p, want, dt);
+  }
+  snakeAdvance(p, dt);
+  for (const b of SN.bots) if (b.alive) { snakeBotThink(b, dt); snakeAdvance(b, dt); }
+  snakeEat(p);
+  for (const b of SN.bots) if (b.alive) snakeEat(b);
+  const now = performance.now();
+  const ph = p.pts[0];
+  // bot heads into the player's body -> the bot dies, body becomes food
+  for (const b of SN.bots) {
+    if (!b.alive) continue;
+    const bh = b.pts[0];
+    if (snakeHeadHitsBody(bh.x, bh.y, p.pts, 8, 15)) { snakeKillBot(b); continue; }
+    if (snakeHeadHitsBody(bh.x, bh.y, b.pts, 14, 13)) { snakeKillBot(b); continue; }
+    if (bh.x < 8 || bh.y < 8 || bh.x > SN.W - 8 || bh.y > SN.H - 8) snakeKillBot(b);
+  }
+  SN.bots = SN.bots.filter(b => b.alive);
+  // player collisions (shield/invulnerability can save the player once)
+  if (now > SN.invulnUntil) {
+    let hit = ph.x < 10 || ph.y < 10 || ph.x > SN.W - 10 || ph.y > SN.H - 10;
+    if (!hit) hit = snakeHeadHitsBody(ph.x, ph.y, p.pts, 16, 13);
+    if (!hit) for (const b of SN.bots) { if (snakeHeadHitsBody(ph.x, ph.y, b.pts, 3, 15)) { hit = true; break; } }
+    if (hit) {
+      if (SN.shieldArmed) {
+        SN.shieldArmed = false;
+        SN.invulnUntil = now + 2500;
+        p.angle += Math.PI;   // bounce back the way it came
+        snakeStatus();
+      } else { snakeDie(); return; }
+    }
+  }
+}
+function snakeDraw() {
+  const cv = $('snakeCanvas'); if (!cv || !cv.getContext) return;
+  const ctx = cv.getContext('2d'); if (!ctx) return;
+  const p = SN.player; if (!p) return;
+  const camX = p.pts[0].x - cv.width / 2, camY = p.pts[0].y - cv.height / 2;
+  ctx.fillStyle = '#0b3d24';
+  ctx.fillRect(0, 0, cv.width, cv.height);
+  ctx.strokeStyle = 'rgba(255,255,255,.05)';
+  ctx.lineWidth = 1;
+  for (let gx = -camX % 52; gx < cv.width; gx += 52) { ctx.beginPath(); ctx.moveTo(gx, 0); ctx.lineTo(gx, cv.height); ctx.stroke(); }
+  for (let gy = -camY % 52; gy < cv.height; gy += 52) { ctx.beginPath(); ctx.moveTo(0, gy); ctx.lineTo(cv.width, gy); ctx.stroke(); }
+  ctx.strokeStyle = '#ef4444'; ctx.lineWidth = 6;
+  ctx.strokeRect(-camX, -camY, SN.W, SN.H);
+  for (const f of SN.food) {
+    const x = f.x - camX, y = f.y - camY;
+    if (x < -12 || y < -12 || x > cv.width + 12 || y > cv.height + 12) continue;
+    ctx.beginPath(); ctx.arc(x, y, f.r, 0, 7);
+    ctx.fillStyle = f.color; ctx.shadowColor = f.color; ctx.shadowBlur = 9; ctx.fill(); ctx.shadowBlur = 0;
+  }
+  const drawSnake = (s) => {
+    ctx.beginPath();
+    let started = false;
+    for (let i = s.pts.length - 1; i >= 0; i--) {
+      const x = s.pts[i].x - camX, y = s.pts[i].y - camY;
+      if (!started) { ctx.moveTo(x, y); started = true; } else ctx.lineTo(x, y);
+    }
+    ctx.strokeStyle = s.color; ctx.lineWidth = 17; ctx.lineCap = 'round'; ctx.lineJoin = 'round'; ctx.stroke();
+    const h = s.pts[0], hx = h.x - camX, hy = h.y - camY;
+    const ex = Math.cos(s.angle), ey = Math.sin(s.angle), px = -ey, py = ex;
+    ctx.fillStyle = '#fff';
+    ctx.beginPath(); ctx.arc(hx + ex * 5 + px * 6, hy + ey * 5 + py * 6, 3.6, 0, 7); ctx.fill();
+    ctx.beginPath(); ctx.arc(hx + ex * 5 - px * 6, hy + ey * 5 - py * 6, 3.6, 0, 7); ctx.fill();
+    ctx.fillStyle = '#111';
+    ctx.beginPath(); ctx.arc(hx + ex * 7 + px * 6, hy + ey * 7 + py * 6, 1.9, 0, 7); ctx.fill();
+    ctx.beginPath(); ctx.arc(hx + ex * 7 - px * 6, hy + ey * 7 - py * 6, 1.9, 0, 7); ctx.fill();
+    if (s.isPlayer && SN.shieldArmed) {
+      ctx.beginPath(); ctx.arc(hx, hy, 17, 0, 7);
+      ctx.strokeStyle = '#7dd3fc'; ctx.lineWidth = 3; ctx.stroke();
+    }
+  };
+  for (const b of SN.bots) if (b.alive) drawSnake(b);
+  drawSnake(p);
+}
+function snakeLoop(ts) {
+  if (!SN.running) return;
+  const dt = Math.min(0.033, (ts - SN.lastTs) / 1000 || 0.016);
+  SN.lastTs = ts;
+  snakeStep(dt);
+  snakeDraw();
+  SN.raf = requestAnimationFrame(snakeLoop);
+}
+function renderSnakeHelpers() {
+  renderHelperRow('snakeHelpers', 'snake', GAME_STORES.snake.helpers, (id) => {
+    if (helperCount('snake', id) <= 0) return;
+    if (id === 'shield') {
+      if (SN.shieldArmed) return;
+      changeHelper('snake', 'shield', -1);
+      SN.shieldArmed = true;
+    } else if (id === 'headstart') {
+      changeHelper('snake', 'headstart', -1);
+      if (SN.player) SN.player.targetLen += 20 * 5;
+    } else if (id === 'revive') {
+      return;   // revive is used from the game-over panel, not mid-run
+    }
+    renderSnakeHelpers();
+    snakeStatus();
+  });
+  MG_REFRESH.snake = renderSnakeHelpers;
+}
+function openSnake() {
+  stopAllMiniGames();
+  show('snakeScreen');
+  snakeReset();
+  renderSnakeHelpers();
+  SN.running = true; SN.lastTs = 0;
+  SN.raf = requestAnimationFrame(snakeLoop);
+}
+function stopSnake() {
+  SN.running = false;
+  if (SN.raf) cancelAnimationFrame(SN.raf);
+}
+(function wireSnake() {
+  const cv = $('snakeCanvas');
+  const setPointer = (e) => {
+    const r = cv.getBoundingClientRect();
+    const cx = (e.touches && e.touches[0]) ? e.touches[0].clientX : e.clientX;
+    const cy = (e.touches && e.touches[0]) ? e.touches[0].clientY : e.clientY;
+    SN.pointer = { x: (cx - r.left) * (cv.width / r.width), y: (cy - r.top) * (cv.height / r.height) };
+  };
+  cv.addEventListener('pointermove', setPointer);
+  cv.addEventListener('pointerdown', setPointer);
+  cv.addEventListener('touchmove', (e) => { setPointer(e); e.preventDefault(); }, { passive: false });
+})();
+</script>
+
+<script>
+'use strict';
+/* ================================================================
+   BUBBLE SHOOTER — aim with finger/mouse, tap to shoot. 3+ bubbles
+   of one colour touching pop; bubbles left hanging drop for bonus
+   points. Every few shots a new row pushes the cluster down; if
+   the cluster crosses the bottom line the game ends.
+   ================================================================ */
+const BB_COLORS = ['#f472b6', '#60a5fa', '#facc15', '#4ade80', '#c084fc', '#fb923c'];
+const BB = {
+  running: false, raf: 0, lastTs: 0, over: false,
+  cols: 9, R: 21, topY: 12, W: 380, H: 470, lineY: 392,
+  rows: [], cur: 0, next: 1, flying: null, angle: -Math.PI / 2,
+  score: 0, shotsLeft: 6, pushEvery: 6, aimLong: false
+};
+function bbRowLen(r) { return r % 2 === 0 ? BB.cols : BB.cols - 1; }
+function bbCellXY(r, c) {
+  return { x: BB.R + c * BB.R * 2 + (r % 2 ? BB.R : 0), y: BB.topY + BB.R + r * (BB.R * 1.74) };
+}
+function bbColorsInPlay() {
+  const n = BB.score >= 1400 ? 6 : BB.score >= 600 ? 5 : 4;
+  const present = new Set();
+  for (const row of BB.rows) for (const v of row) if (v >= 0) present.add(v);
+  const list = [...present].filter(v => v < n);
+  return list.length ? list : [0, 1, 2, 3].slice(0, n);
+}
+function bbRandomColor() { const l = bbColorsInPlay(); return l[Math.floor(Math.random() * l.length)]; }
+function bbNewRow(atIndex) {
+  const len = bbRowLen(atIndex === undefined ? BB.rows.length : atIndex);
+  const row = [];
+  const n = BB.score >= 1400 ? 6 : BB.score >= 600 ? 5 : 4;
+  for (let c = 0; c < len; c++) row.push(Math.floor(Math.random() * n));
+  return row;
+}
+function bubbleNeighbors(rows, r, c, cols) {
+  const len = rr => (rr % 2 === 0 ? cols : cols - 1);
+  const cand = [[r, c - 1], [r, c + 1]];
+  if (r % 2 === 0) cand.push([r - 1, c - 1], [r - 1, c], [r + 1, c - 1], [r + 1, c]);
+  else cand.push([r - 1, c], [r - 1, c + 1], [r + 1, c], [r + 1, c + 1]);
+  return cand.filter(([rr, cc]) => rr >= 0 && rr < rows.length && cc >= 0 && cc < len(rr));
+}
+function bubbleFindGroup(rows, r, c, cols) {
+  const color = rows[r] && rows[r][c];
+  if (color === undefined || color < 0) return [];
+  const seen = new Set([r + ',' + c]);
+  const stack = [[r, c]];
+  const out = [];
+  while (stack.length) {
+    const [cr, cc] = stack.pop();
+    out.push([cr, cc]);
+    for (const [nr, nc] of bubbleNeighbors(rows, cr, cc, cols)) {
+      const k = nr + ',' + nc;
+      if (!seen.has(k) && rows[nr][nc] === color) { seen.add(k); stack.push([nr, nc]); }
+    }
+  }
+  return out;
+}
+function bubbleSupported(rows, cols) {
+  const seen = new Set();
+  const stack = [];
+  if (rows.length) for (let c = 0; c < rows[0].length; c++) if (rows[0][c] >= 0) { seen.add('0,' + c); stack.push([0, c]); }
+  while (stack.length) {
+    const [cr, cc] = stack.pop();
+    for (const [nr, nc] of bubbleNeighbors(rows, cr, cc, cols)) {
+      const k = nr + ',' + nc;
+      if (!seen.has(k) && rows[nr][nc] >= 0) { seen.add(k); stack.push([nr, nc]); }
+    }
+  }
+  return seen;
+}
+function bbReset() {
+  BB.rows = [];
+  for (let r = 0; r < 5; r++) BB.rows.push(bbNewRow(r));
+  BB.score = 0; BB.over = false; BB.flying = null;
+  BB.shotsLeft = BB.pushEvery; BB.aimLong = false;
+  BB.cur = bbRandomColor(); BB.next = bbRandomColor();
+  bbStatus();
+}
+function bbStatus() {
+  const best = Math.max(getRecords().bubbleBest, BB.score);
+  $('bubbleStatus').textContent = 'Score ' + BB.score + ' · Best ' + best + ' · Rows push in ' + BB.shotsLeft + ' shots';
+}
+function bbGameOver() {
+  if (BB.over) return;
+  BB.over = true;
+  reportRecord('bubbleBest', BB.score);
+  showMgEnd('🫧 Game Over', 'Score <b>' + BB.score + '</b> · Best <b>' + getRecords().bubbleBest + '</b>', () => bbReset());
+}
+function bbCheckOver() {
+  for (let r = 0; r < BB.rows.length; r++) {
+    for (let c = 0; c < BB.rows[r].length; c++) {
+      if (BB.rows[r][c] >= 0) {
+        const { y } = bbCellXY(r, c);
+        if (y + BB.R > BB.lineY) { bbGameOver(); return true; }
+      }
+    }
+  }
+  return false;
+}
+function bbPlaceBubble(x, y, color) {
+  // nearest empty cell to the landing point
+  let bestCell = null, bd = 1e12;
+  const rGuess = Math.max(0, Math.round((y - BB.topY - BB.R) / (BB.R * 1.74)));
+  for (let r = Math.max(0, rGuess - 1); r <= Math.min(BB.rows.length, rGuess + 1); r++) {
+    const len = bbRowLen(r);
+    for (let c = 0; c < len; c++) {
+      if (r < BB.rows.length && BB.rows[r][c] >= 0) continue;
+      const { x: cx, y: cy } = bbCellXY(r, c);
+      const d = (cx - x) * (cx - x) + (cy - y) * (cy - y);
+      if (d < bd) { bd = d; bestCell = { r, c }; }
+    }
+  }
+  if (!bestCell) return;
+  while (BB.rows.length <= bestCell.r) {
+    const nr = [];
+    for (let c = 0; c < bbRowLen(BB.rows.length); c++) nr.push(-1);
+    BB.rows.push(nr);
+  }
+  BB.rows[bestCell.r][bestCell.c] = color;
+  const group = bubbleFindGroup(BB.rows, bestCell.r, bestCell.c, BB.cols);
+  if (group.length >= 3) {
+    for (const [r, c] of group) BB.rows[r][c] = -1;
+    BB.score += group.length * 10;
+    const sup = bubbleSupported(BB.rows, BB.cols);
+    let dropped = 0;
+    for (let r = 0; r < BB.rows.length; r++) for (let c = 0; c < BB.rows[r].length; c++) {
+      if (BB.rows[r][c] >= 0 && !sup.has(r + ',' + c)) { BB.rows[r][c] = -1; dropped++; }
+    }
+    BB.score += dropped * 20;
+    // trim empty bottom rows
+    while (BB.rows.length && BB.rows[BB.rows.length - 1].every(v => v < 0)) BB.rows.pop();
+    if (!BB.rows.length) { BB.score += 500; for (let r = 0; r < 4; r++) BB.rows.push(bbNewRow(r)); }
+  }
+  BB.shotsLeft--;
+  if (BB.shotsLeft <= 0) {
+    BB.rows.unshift(bbNewRow(0));
+    BB.shotsLeft = BB.pushEvery;
+  }
+  BB.cur = BB.next;
+  BB.next = bbRandomColor();
+  bbStatus();
+  bbCheckOver();
+}
+function bbStep(dt) {
+  const f = BB.flying;
+  if (!f) return;
+  f.x += Math.cos(f.a) * 560 * dt;
+  f.y += Math.sin(f.a) * 560 * dt;
+  if (f.x < BB.R) { f.x = BB.R; f.a = Math.PI - f.a; }
+  if (f.x > BB.W - BB.R) { f.x = BB.W - BB.R; f.a = Math.PI - f.a; }
+  let stop = f.y <= BB.topY + BB.R;
+  if (!stop) {
+    outer:
+    for (let r = 0; r < BB.rows.length; r++) for (let c = 0; c < BB.rows[r].length; c++) {
+      if (BB.rows[r][c] < 0) continue;
+      const { x, y } = bbCellXY(r, c);
+      if ((x - f.x) * (x - f.x) + (y - f.y) * (y - f.y) < (BB.R * 2 - 3) * (BB.R * 2 - 3)) { stop = true; break outer; }
+    }
+  }
+  if (stop) {
+    const color = f.color;
+    BB.flying = null;
+    bbPlaceBubble(f.x, f.y, color);
+  }
+}
+function bbDraw() {
+  const cv = $('bubbleCanvas'); if (!cv || !cv.getContext) return;
+  const ctx = cv.getContext('2d'); if (!ctx) return;
+  ctx.fillStyle = '#1e1b4b';
+  ctx.fillRect(0, 0, BB.W, BB.H);
+  const drawBubble = (x, y, colorIdx, r) => {
+    ctx.beginPath(); ctx.arc(x, y, r, 0, 7);
+    ctx.fillStyle = BB_COLORS[colorIdx]; ctx.fill();
+    ctx.beginPath(); ctx.arc(x - r * 0.32, y - r * 0.32, r * 0.34, 0, 7);
+    ctx.fillStyle = 'rgba(255,255,255,.55)'; ctx.fill();
+  };
+  for (let r = 0; r < BB.rows.length; r++) for (let c = 0; c < BB.rows[r].length; c++) {
+    if (BB.rows[r][c] < 0) continue;
+    const { x, y } = bbCellXY(r, c);
+    drawBubble(x, y, BB.rows[r][c], BB.R - 1);
+  }
+  // danger line
+  ctx.strokeStyle = '#ef4444'; ctx.lineWidth = 2; ctx.setLineDash([7, 6]);
+  ctx.beginPath(); ctx.moveTo(0, BB.lineY); ctx.lineTo(BB.W, BB.lineY); ctx.stroke();
+  ctx.setLineDash([]);
+  const sx = BB.W / 2, sy = BB.H - 26;
+  if (!BB.flying && !BB.over) {
+    // aim guide
+    const len = BB.aimLong ? 300 : 130;
+    ctx.strokeStyle = 'rgba(255,255,255,.65)'; ctx.lineWidth = 3; ctx.setLineDash([3, 11]);
+    ctx.beginPath(); ctx.moveTo(sx, sy);
+    ctx.lineTo(sx + Math.cos(BB.angle) * len, sy + Math.sin(BB.angle) * len);
+    ctx.stroke(); ctx.setLineDash([]);
+  }
+  // shooter base + current + next
+  ctx.beginPath(); ctx.arc(sx, sy + 8, 17, 0, 7); ctx.fillStyle = '#7c3aed'; ctx.fill();
+  if (!BB.over) drawBubble(sx, sy, BB.cur, BB.R - 2);
+  ctx.fillStyle = '#fff'; ctx.font = 'bold 12px sans-serif'; ctx.fillText('NEXT', BB.W - 52, BB.H - 44);
+  drawBubble(BB.W - 34, BB.H - 24, BB.next, 13);
+  if (BB.flying) drawBubble(BB.flying.x, BB.flying.y, BB.flying.color, BB.R - 2);
+}
+function bbLoop(ts) {
+  if (!BB.running) return;
+  const dt = Math.min(0.033, (ts - BB.lastTs) / 1000 || 0.016);
+  BB.lastTs = ts;
+  bbStep(dt);
+  bbDraw();
+  BB.raf = requestAnimationFrame(bbLoop);
+}
+function renderBubbleHelpers() {
+  renderHelperRow('bubbleHelpers', 'bubble', GAME_STORES.bubble.helpers, (id) => {
+    if (helperCount('bubble', id) <= 0 || BB.over) return;
+    if (id === 'aim') { if (BB.aimLong) return; BB.aimLong = true; }
+    else if (id === 'shots') { BB.shotsLeft += 10; }
+    else if (id === 'swap') { const t = BB.cur; BB.cur = BB.next; BB.next = t; }
+    changeHelper('bubble', id, -1);
+    renderBubbleHelpers();
+    bbStatus();
+  });
+  MG_REFRESH.bubble = renderBubbleHelpers;
+}
+function openBubble() {
+  stopAllMiniGames();
+  show('bubbleScreen');
+  bbReset();
+  renderBubbleHelpers();
+  BB.running = true; BB.lastTs = 0;
+  BB.raf = requestAnimationFrame(bbLoop);
+}
+function stopBubble() { BB.running = false; if (BB.raf) cancelAnimationFrame(BB.raf); }
+(function wireBubble() {
+  const cv = $('bubbleCanvas');
+  const aim = (e) => {
+    const r = cv.getBoundingClientRect();
+    const cx = (e.touches && e.touches[0]) ? e.touches[0].clientX : e.clientX;
+    const cy = (e.touches && e.touches[0]) ? e.touches[0].clientY : e.clientY;
+    const x = (cx - r.left) * (cv.width / r.width), y = (cy - r.top) * (cv.height / r.height);
+    let a = Math.atan2(y - (BB.H - 26), x - BB.W / 2);
+    a = Math.max(-Math.PI + 0.28, Math.min(-0.28, a));
+    BB.angle = a;
+  };
+  cv.addEventListener('pointermove', aim);
+  cv.addEventListener('pointerdown', aim);
+  cv.addEventListener('pointerup', () => {
+    if (BB.over || BB.flying) return;
+    BB.flying = { x: BB.W / 2, y: BB.H - 26, a: BB.angle, color: BB.cur };
+  });
+  cv.addEventListener('touchmove', (e) => { aim(e); e.preventDefault(); }, { passive: false });
+})();
+</script>
+
+<script>
+'use strict';
+/* ================================================================
+   LUDO — you are Red against three offline bots (Green, Yellow,
+   Blue) with simple AI. Roll a 6 to leave base, race around the
+   52-cell loop and up your home column; first to bring all four
+   tokens home wins. Landing on an opponent sends it home, unless
+   the square is a safe star.
+   ================================================================ */
+const LUDO_LOOP = [
+  [6,1],[6,2],[6,3],[6,4],[6,5],[5,6],[4,6],[3,6],[2,6],[1,6],[0,6],[0,7],
+  [0,8],[1,8],[2,8],[3,8],[4,8],[5,8],[6,9],[6,10],[6,11],[6,12],[6,13],[6,14],[7,14],
+  [8,14],[8,13],[8,12],[8,11],[8,10],[8,9],[9,8],[10,8],[11,8],[12,8],[13,8],[14,8],[14,7],
+  [14,6],[13,6],[12,6],[11,6],[10,6],[9,6],[8,5],[8,4],[8,3],[8,2],[8,1],[8,0],[7,0],[6,0]
+];
+const LUDO_STARTS = [0, 13, 26, 39];
+const LUDO_SAFE = new Set([0, 8, 13, 21, 26, 34, 39, 47]);
+const LUDO_HOMECOLS = [
+  [[7,1],[7,2],[7,3],[7,4],[7,5]],
+  [[1,7],[2,7],[3,7],[4,7],[5,7]],
+  [[7,13],[7,12],[7,11],[7,10],[7,9]],
+  [[13,7],[12,7],[11,7],[10,7],[9,7]]
+];
+const LUDO_BASES = [[0,0],[0,9],[9,9],[9,0]];
+const LUDO_COLORS = ['#ef4444', '#22c55e', '#eab308', '#3b82f6'];
+const LUDO_NAMES = ['Red (you)', 'Green', 'Yellow', 'Blue'];
+const LUDO_DICE_FACES = ['⚀','⚁','⚂','⚃','⚄','⚅'];
+const LUDO = {
+  active: false, tokens: null, turn: 0, dice: null, phase: 'roll',
+  movable: [], shields: {}, shieldPick: false, over: false, timers: []
+};
+function ludoLoopIdx(player, progress) { return (LUDO_STARTS[player] + progress) % 52; }
+/* Legal moves for a roll — pure, works on any tokens array. */
+function ludoMovesFor(tokens, player, roll) {
+  const out = [];
+  for (let ti = 0; ti < 4; ti++) {
+    const p = tokens[player][ti];
+    if (p === -1) { if (roll === 6) out.push({ ti, from: -1, to: 0 }); }
+    else if (p < 56 && p + roll <= 56) out.push({ ti, from: p, to: p + roll });
+  }
+  return out;
+}
+/* Opponent tokens that WOULD be captured by landing on loopIdx —
+   safe squares protect everyone, shielded tokens are protected. */
+function ludoCaptures(tokens, player, loopIdx, shields) {
+  if (LUDO_SAFE.has(loopIdx)) return [];
+  const out = [];
+  for (let pl = 0; pl < 4; pl++) {
+    if (pl === player) continue;
+    for (let ti = 0; ti < 4; ti++) {
+      const p = tokens[pl][ti];
+      if (p >= 0 && p <= 50 && ludoLoopIdx(pl, p) === loopIdx) {
+        if (shields && shields[pl + ':' + ti] > 0) continue;
+        out.push({ player: pl, ti });
+      }
+    }
+  }
+  return out;
+}
+function ludoTokenXY(p, ti) {
+  const prog = LUDO.tokens[p][ti];
+  if (prog === -1) {
+    const [br, bc] = LUDO_BASES[p];
+    return { x: bc + (ti % 2 ? 4 : 2), y: br + (ti < 2 ? 2 : 4) };
+  }
+  if (prog === 56) {
+    const offs = [[-0.9, -0.9], [0.9, -0.9], [0.9, 0.9], [-0.9, 0.9]];
+    return { x: 7.5 + offs[p][0] * 0.8, y: 7.5 + offs[p][1] * 0.8 };
+  }
+  const cell = prog <= 50 ? LUDO_LOOP[ludoLoopIdx(p, prog)] : LUDO_HOMECOLS[p][prog - 51];
+  return { x: cell[1] + 0.5, y: cell[0] + 0.5 };
+}
+function ludoStatus(t) { $('ludoStatus').textContent = t; }
+function ludoLater(fn, ms) { LUDO.timers.push(setTimeout(() => { if (LUDO.active) fn(); }, ms)); }
+function ludoReset() {
+  LUDO.tokens = [0, 1, 2, 3].map(() => [-1, -1, -1, -1]);
+  LUDO.turn = 0; LUDO.dice = null; LUDO.phase = 'roll';
+  LUDO.movable = []; LUDO.shields = {}; LUDO.shieldPick = false; LUDO.over = false;
+  ludoStatus('Your turn — tap the dice');
+  $('ludoDice').textContent = '🎲 Roll Dice';
+  ludoDraw();
+  renderLudoHelpers();
+}
+function ludoDraw() {
+  const cv = $('ludoCanvas'); if (!cv || !cv.getContext || !LUDO.tokens) return;
+  const ctx = cv.getContext('2d'); if (!ctx) return;
+  const cs = cv.width / 15;
+  ctx.fillStyle = '#fff';
+  ctx.fillRect(0, 0, cv.width, cv.height);
+  // loop cells
+  ctx.strokeStyle = '#d8cfe8'; ctx.lineWidth = 1;
+  for (const [r, c] of LUDO_LOOP) { ctx.strokeRect(c * cs, r * cs, cs, cs); }
+  // home columns + start cells
+  for (let p = 0; p < 4; p++) {
+    ctx.fillStyle = LUDO_COLORS[p];
+    for (const [r, c] of LUDO_HOMECOLS[p]) ctx.fillRect(c * cs, r * cs, cs, cs);
+    const [sr, sc] = LUDO_LOOP[LUDO_STARTS[p]];
+    ctx.globalAlpha = 0.45; ctx.fillRect(sc * cs, sr * cs, cs, cs); ctx.globalAlpha = 1;
+  }
+  // safe stars
+  ctx.fillStyle = '#9a8bb5'; ctx.font = 'bold ' + Math.round(cs * 0.7) + 'px sans-serif'; ctx.textAlign = 'center'; ctx.textBaseline = 'middle';
+  for (const idx of LUDO_SAFE) { const [r, c] = LUDO_LOOP[idx]; ctx.fillText('★', (c + 0.5) * cs, (r + 0.55) * cs); }
+  // bases
+  for (let p = 0; p < 4; p++) {
+    const [br, bc] = LUDO_BASES[p];
+    ctx.fillStyle = LUDO_COLORS[p];
+    ctx.fillRect(bc * cs, br * cs, 6 * cs, 6 * cs);
+    ctx.fillStyle = '#fff';
+    ctx.fillRect((bc + 1) * cs, (br + 1) * cs, 4 * cs, 4 * cs);
+    ctx.strokeStyle = LUDO_COLORS[p]; ctx.lineWidth = 2.5;
+    for (let i = 0; i < 4; i++) {
+      const { x, y } = ludoTokenXYBase(p, i);
+      ctx.beginPath(); ctx.arc(x * cs, y * cs, cs * 0.52, 0, 7); ctx.stroke();
+    }
+  }
+  // centre home
+  const cx = 7.5 * cs, cy = 7.5 * cs, h = 1.5 * cs;
+  for (let p = 0; p < 4; p++) {
+    ctx.beginPath(); ctx.fillStyle = LUDO_COLORS[p];
+    ctx.moveTo(cx, cy);
+    if (p === 0) { ctx.lineTo(cx - h, cy - h); ctx.lineTo(cx - h, cy + h); }
+    if (p === 1) { ctx.lineTo(cx - h, cy - h); ctx.lineTo(cx + h, cy - h); }
+    if (p === 2) { ctx.lineTo(cx + h, cy - h); ctx.lineTo(cx + h, cy + h); }
+    if (p === 3) { ctx.lineTo(cx + h, cy + h); ctx.lineTo(cx - h, cy + h); }
+    ctx.closePath(); ctx.fill();
+  }
+  // tokens (group same-cell tokens with small offsets)
+  const cellCount = {};
+  for (let p = 0; p < 4; p++) for (let ti = 0; ti < 4; ti++) {
+    const prog = LUDO.tokens[p][ti];
+    if (prog === -1 || prog === 56) continue;
+    const { x, y } = ludoTokenXY(p, ti);
+    const k = x + ',' + y;
+    cellCount[k] = (cellCount[k] || 0) + 1;
+  }
+  const cellSeen = {};
+  for (let p = 0; p < 4; p++) for (let ti = 0; ti < 4; ti++) {
+    const prog = LUDO.tokens[p][ti];
+    const { x, y } = ludoTokenXY(p, ti);
+    let ox = 0, oy = 0, rad = cs * 0.34;
+    if (prog >= 0 && prog !== 56) {
+      const k = x + ',' + y;
+      const n = cellCount[k] || 1, idx = cellSeen[k] || 0;
+      cellSeen[k] = idx + 1;
+      if (n > 1) { rad = cs * 0.24; ox = (idx % 2 ? 0.22 : -0.22) * cs; oy = (idx < 2 ? -0.22 : 0.22) * cs; }
+    }
+    const shielded = LUDO.shields[p + ':' + ti] > 0;
+    const movable = LUDO.turn === 0 && p === 0 && LUDO.phase === 'move' && LUDO.movable.some(m => m.ti === ti);
+    ctx.beginPath(); ctx.arc(x * cs + ox, y * cs + oy, rad + (shielded ? 2.5 : 0), 0, 7);
+    ctx.fillStyle = shielded ? '#ffd76e' : 'transparent';
+    if (shielded) ctx.fill();
+    ctx.beginPath(); ctx.arc(x * cs + ox, y * cs + oy, rad, 0, 7);
+    ctx.fillStyle = LUDO_COLORS[p]; ctx.fill();
+    ctx.lineWidth = movable ? 4 : 2;
+    ctx.strokeStyle = movable ? '#ffe45e' : '#fff';
+    ctx.stroke();
+    ctx.beginPath(); ctx.arc(x * cs + ox, y * cs + oy, rad * 0.45, 0, 7);
+    ctx.fillStyle = 'rgba(255,255,255,.75)'; ctx.fill();
+  }
+}
+function ludoTokenXYBase(p, i) {
+  const [br, bc] = LUDO_BASES[p];
+  return { x: bc + (i % 2 ? 4 : 2), y: br + (i < 2 ? 2 : 4) };
+}
+function ludoWin(player) {
+  LUDO.over = true; LUDO.phase = 'over';
+  if (player === 0) {
+    addRecord('ludoWins', 1);
+    showMgEnd('🎉 You Win!', 'You brought all 4 tokens home!<br>🏆 Ludo wins: <b>' + getRecords().ludoWins + '</b>', () => ludoReset());
+  } else {
+    showMgEnd('Game Over', LUDO_NAMES[player] + ' brought all 4 tokens home first.<br>🏆 Your Ludo wins: <b>' + getRecords().ludoWins + '</b>', () => ludoReset());
+  }
+  ludoDraw();
+}
+function ludoNextTurn() {
+  for (const k of Object.keys(LUDO.shields)) { LUDO.shields[k]--; if (LUDO.shields[k] <= 0) delete LUDO.shields[k]; }
+  LUDO.turn = (LUDO.turn + 1) % 4;
+  LUDO.dice = null; LUDO.phase = 'roll'; LUDO.movable = [];
+  $('ludoDice').textContent = '🎲 Roll Dice';
+  ludoDraw();
+  renderLudoHelpers();
+  if (LUDO.over) return;
+  if (LUDO.turn === 0) ludoStatus('Your turn — tap the dice');
+  else {
+    ludoStatus(LUDO_NAMES[LUDO.turn] + ' is playing…');
+    ludoLater(ludoBotRoll, 850);
+  }
+}
+function ludoApplyMove(player, move) {
+  LUDO.tokens[player][move.ti] = move.to;
+  let extra = LUDO.dice === 6;
+  if (move.to >= 0 && move.to <= 50) {
+    const caps = ludoCaptures(LUDO.tokens, player, ludoLoopIdx(player, move.to), LUDO.shields);
+    for (const cap of caps) { LUDO.tokens[cap.player][cap.ti] = -1; extra = true; }
+    if (caps.length && player === 0) ludoStatus('Captured! Roll again.');
+  }
+  if (move.to === 56) extra = true;
+  LUDO.movable = [];
+  if (LUDO.tokens[player].every(v => v === 56)) { ludoDraw(); ludoWin(player); return; }
+  ludoDraw();
+  renderLudoHelpers();
+  if (extra) {
+    LUDO.dice = null; LUDO.phase = 'roll';
+    $('ludoDice').textContent = '🎲 Roll Dice';
+    if (player === 0) ludoStatus('Extra roll — tap the dice again!');
+    else { ludoStatus(LUDO_NAMES[player] + ' rolls again…'); ludoLater(ludoBotRoll, 850); }
+  } else {
+    ludoNextTurn();
+  }
+}
+function ludoBotRoll() {
+  if (LUDO.over || LUDO.turn === 0) return;
+  LUDO.dice = 1 + Math.floor(Math.random() * 6);
+  $('ludoDice').textContent = '🎲 ' + LUDO_DICE_FACES[LUDO.dice - 1] + ' ' + LUDO.dice;
+  const moves = ludoMovesFor(LUDO.tokens, LUDO.turn, LUDO.dice);
+  if (!moves.length) { ludoStatus(LUDO_NAMES[LUDO.turn] + ' rolled ' + LUDO.dice + ' — no move'); ludoLater(ludoNextTurn, 900); return; }
+  ludoLater(() => {
+    // bot AI: leave base > capture > head home > furthest token
+    let chosen = moves.find(m => m.from === -1);
+    if (!chosen) chosen = moves.find(m => m.to <= 50 && ludoCaptures(LUDO.tokens, LUDO.turn, ludoLoopIdx(LUDO.turn, m.to), LUDO.shields).length > 0);
+    if (!chosen) chosen = moves.find(m => m.to >= 51);
+    if (!chosen) chosen = moves.slice().sort((a, b) => b.to - a.to)[0];
+    ludoApplyMove(LUDO.turn, chosen);
+  }, 650);
+}
+function renderLudoHelpers() {
+  renderHelperRow('ludoHelpers', 'ludo', GAME_STORES.ludo.helpers, (id) => {
+    if (helperCount('ludo', id) <= 0 || LUDO.over) return;
+    if (id === 'reroll') {
+      if (LUDO.turn !== 0 || LUDO.phase !== 'move') { ludoStatus('Re-Roll works after you roll the dice'); return; }
+      changeHelper('ludo', 'reroll', -1);
+      LUDO.dice = 1 + Math.floor(Math.random() * 6);
+      $('ludoDice').textContent = '🎲 ' + LUDO_DICE_FACES[LUDO.dice - 1] + ' ' + LUDO.dice;
+      LUDO.movable = ludoMovesFor(LUDO.tokens, 0, LUDO.dice);
+      if (!LUDO.movable.length) {
+        LUDO.phase = 'wait';
+        ludoStatus('Re-rolled ' + LUDO.dice + ' — still no move. Turn passes.');
+        ludoLater(ludoNextTurn, 1100);
+      } else ludoStatus('Re-rolled: ' + LUDO.dice + ' — tap a glowing token');
+    } else if (id === 'shield') {
+      if (LUDO.turn !== 0) return;
+      const hasOut = LUDO.tokens[0].some(v => v >= 0 && v <= 50);
+      if (!hasOut) { ludoStatus('No token on the board to shield yet'); return; }
+      LUDO.shieldPick = true;
+      ludoStatus('Tap one of your tokens on the board to shield it 🛡️');
+    }
+    renderLudoHelpers();
+    ludoDraw();
+  });
+  MG_REFRESH.ludo = renderLudoHelpers;
+}
+function openLudo() {
+  stopAllMiniGames();
+  LUDO.active = true;
+  show('ludoScreen');
+  ludoReset();
+}
+function stopLudo() {
+  LUDO.active = false;
+  for (const t of LUDO.timers) clearTimeout(t);
+  LUDO.timers = [];
+}
+$('ludoDice').addEventListener('click', () => {
+  if (!LUDO.active || LUDO.over || LUDO.turn !== 0 || LUDO.phase !== 'roll') return;
+  audio();
+  LUDO.dice = 1 + Math.floor(Math.random() * 6);
+  $('ludoDice').textContent = '🎲 ' + LUDO_DICE_FACES[LUDO.dice - 1] + ' ' + LUDO.dice;
+  LUDO.movable = ludoMovesFor(LUDO.tokens, 0, LUDO.dice);
+  if (!LUDO.movable.length) {
+    LUDO.phase = 'wait';
+    ludoStatus('You rolled ' + LUDO.dice + ' — no move possible. Turn passes.');
+    ludoLater(ludoNextTurn, 1100);
+  } else {
+    LUDO.phase = 'move';
+    ludoStatus(LUDO.dice === 6 ? 'You rolled 6! Tap a glowing token' : 'You rolled ' + LUDO.dice + ' — tap a glowing token');
+  }
+  ludoDraw();
+  renderLudoHelpers();
+});
+$('ludoCanvas').addEventListener('click', (e) => {
+  if (!LUDO.active || LUDO.over || LUDO.turn !== 0) return;
+  const cv = $('ludoCanvas');
+  const r = cv.getBoundingClientRect();
+  const gx = (e.clientX - r.left) * (15 / r.width), gy = (e.clientY - r.top) * (15 / r.height);
+  const near = (ti) => { const { x, y } = ludoTokenXY(0, ti); return Math.hypot(x - gx, y - gy) < 0.62; };
+  if (LUDO.shieldPick) {
+    for (let ti = 0; ti < 4; ti++) {
+      const v = LUDO.tokens[0][ti];
+      if (v >= 0 && v <= 50 && near(ti)) {
+        changeHelper('ludo', 'shield', -1);
+        LUDO.shields['0:' + ti] = 4;
+        LUDO.shieldPick = false;
+        ludoStatus('🛡️ Token shielded for a full round!');
+        renderLudoHelpers();
+        ludoDraw();
+        return;
+      }
+    }
+    LUDO.shieldPick = false;
+    ludoStatus('Shield cancelled');
+    return;
+  }
+  if (LUDO.phase !== 'move') return;
+  for (const m of LUDO.movable) {
+    if (near(m.ti)) { audio(); ludoApplyMove(0, m); return; }
+  }
+});
+</script>
+
+<script>
+'use strict';
+/* ================================================================
+   FRUIT CUT — fruits are tossed up from the bottom; swipe across
+   them to slice (the halves fly apart). Missing 3 fruits ends the
+   game, and slicing a bomb ends it at once. 3+ fruits in a single
+   swipe earns a combo bonus.
+   ================================================================ */
+const FR = {
+  running: false, raf: 0, lastTs: 0, over: false,
+  items: [], halves: [], floaters: [],
+  score: 0, lives: 3, spawnT: 0.4, time: 0,
+  pointerDown: false, lastPt: null, lastPtT: 0, gestureSlices: 0, trail: [],
+  slowUntil: 0, guardArmed: false, W: 380, H: 470
+};
+const FRUIT_TYPES = [
+  { color: '#ef4444', r: 26 }, { color: '#fb923c', r: 24 }, { color: '#4ade80', r: 33 },
+  { color: '#facc15', r: 22 }, { color: '#a855f7', r: 23 }, { color: '#f472b6', r: 24 }
+];
+function distToSegment(px, py, x1, y1, x2, y2) {
+  const dx = x2 - x1, dy = y2 - y1;
+  const L2 = dx * dx + dy * dy;
+  if (!L2) return Math.hypot(px - x1, py - y1);
+  let t = ((px - x1) * dx + (py - y1) * dy) / L2;
+  t = Math.max(0, Math.min(1, t));
+  return Math.hypot(px - (x1 + t * dx), py - (y1 + t * dy));
+}
+function fruitComboBonus(n) { return n >= 3 ? (n - 2) * 10 : 0; }
+function fruitStatus() {
+  const best = Math.max(getRecords().fruitBest, FR.score);
+  $('fruitStatus').textContent = 'Score ' + FR.score + ' · Lives ' + '❤'.repeat(Math.max(0, FR.lives)) +
+    ' · Best ' + best + (FR.guardArmed ? ' · 💣 Guard on' : '') + (performance.now() < FR.slowUntil ? ' · 🐌 Slow-Mo' : '');
+}
+function fruitReset() {
+  FR.items = []; FR.halves = []; FR.floaters = [];
+  FR.score = 0; FR.lives = 3; FR.over = false;
+  FR.spawnT = 0.4; FR.gestureSlices = 0; FR.trail = [];
+  FR.slowUntil = 0; FR.guardArmed = false;
+  fruitStatus();
+}
+function fruitGameOver(reason) {
+  if (FR.over) return;
+  FR.over = true;
+  reportRecord('fruitBest', FR.score);
+  showMgEnd('🍓 Game Over', reason + '<br>Score <b>' + FR.score + '</b> · Best <b>' + getRecords().fruitBest + '</b>', () => fruitReset());
+}
+function fruitSpawn() {
+  const n = 1 + Math.floor(Math.random() * 3);
+  for (let i = 0; i < n; i++) {
+    const isBomb = Math.random() < 0.14;
+    const t = FRUIT_TYPES[Math.floor(Math.random() * FRUIT_TYPES.length)];
+    const x = 50 + Math.random() * (FR.W - 100);
+    FR.items.push({
+      x, y: FR.H + 36,
+      vx: (FR.W / 2 - x) * (0.25 + Math.random() * 0.3) + (Math.random() * 60 - 30),
+      vy: -(660 + Math.random() * 150),
+      rot: Math.random() * 6, vr: Math.random() * 2 - 1,
+      r: isBomb ? 22 : t.r, color: isBomb ? '#374151' : t.color,
+      bomb: isBomb, sliced: false
+    });
+  }
+}
+function fruitSlice(item) {
+  item.sliced = true;
+  if (item.bomb) {
+    if (FR.guardArmed) {
+      FR.guardArmed = false;
+      FR.floaters.push({ x: item.x, y: item.y, text: '💣 Guard saved you!', t: 0 });
+      fruitStatus();
+      return;
+    }
+    fruitGameOver('You sliced a bomb! 💣');
+    return;
+  }
+  FR.score += 10;
+  FR.gestureSlices++;
+  popSound(1);
+  for (const side of [-1, 1]) {
+    FR.halves.push({
+      x: item.x, y: item.y, vx: item.vx + side * 90, vy: item.vy * 0.55 - 40,
+      rot: item.rot, vr: side * 3.2, r: item.r, color: item.color, side, alpha: 1
+    });
+  }
+  fruitStatus();
+}
+function fruitStep(dt) {
+  if (FR.over) return;
+  const scale = performance.now() < FR.slowUntil ? 0.55 : 1;
+  const sdt = dt * scale;
+  FR.time += sdt;
+  FR.spawnT -= sdt;
+  if (FR.spawnT <= 0) { fruitSpawn(); FR.spawnT = 0.8 + Math.random() * 0.55; }
+  for (let i = FR.items.length - 1; i >= 0; i--) {
+    const it = FR.items[i];
+    it.vy += 1500 * sdt;
+    it.x += it.vx * sdt; it.y += it.vy * sdt; it.rot += it.vr * sdt;
+    if (it.y - it.r > FR.H + 30 && it.vy > 0) {
+      FR.items.splice(i, 1);
+      if (!it.sliced && !it.bomb) {
+        FR.lives--;
+        FR.floaters.push({ x: it.x, y: FR.H - 30, text: '✖ Missed', t: 0 });
+        fruitStatus();
+        if (FR.lives <= 0) { fruitGameOver('You missed 3 fruits!'); return; }
+      }
+    }
+  }
+  for (let i = FR.halves.length - 1; i >= 0; i--) {
+    const h = FR.halves[i];
+    h.vy += 1500 * sdt; h.x += h.vx * sdt; h.y += h.vy * sdt; h.rot += h.vr * sdt; h.alpha -= dt * 1.3;
+    if (h.alpha <= 0 || h.y > FR.H + 50) FR.halves.splice(i, 1);
+  }
+  for (let i = FR.floaters.length - 1; i >= 0; i--) {
+    const f = FR.floaters[i];
+    f.t += dt; f.y -= 34 * dt;
+    if (f.t > 0.9) FR.floaters.splice(i, 1);
+  }
+  for (let i = FR.trail.length - 1; i >= 0; i--) if (performance.now() - FR.trail[i].t > 110) FR.trail.splice(i, 1);
+}
+function fruitDraw() {
+  const cv = $('fruitCanvas'); if (!cv || !cv.getContext) return;
+  const ctx = cv.getContext('2d'); if (!ctx) return;
+  const grad = ctx.createLinearGradient(0, 0, 0, FR.H);
+  grad.addColorStop(0, '#fff7e6'); grad.addColorStop(1, '#ffe4e6');
+  ctx.fillStyle = grad;
+  ctx.fillRect(0, 0, FR.W, FR.H);
+  const drawFruitShape = (x, y, r, color, rot) => {
+    ctx.save(); ctx.translate(x, y); ctx.rotate(rot);
+    ctx.beginPath(); ctx.arc(0, 0, r, 0, 7); ctx.fillStyle = color; ctx.fill();
+    ctx.beginPath(); ctx.arc(-r * 0.3, -r * 0.32, r * 0.3, 0, 7); ctx.fillStyle = 'rgba(255,255,255,.4)'; ctx.fill();
+    ctx.beginPath(); ctx.ellipse(r * 0.16, -r * 1.02, r * 0.3, r * 0.15, -0.5, 0, 7); ctx.fillStyle = '#22c55e'; ctx.fill();
+    ctx.restore();
+  };
+  for (const it of FR.items) {
+    if (it.sliced) continue;
+    if (it.bomb) {
+      ctx.save(); ctx.translate(it.x, it.y);
+      ctx.beginPath(); ctx.arc(0, 0, it.r, 0, 7); ctx.fillStyle = '#374151'; ctx.fill();
+      ctx.beginPath(); ctx.arc(-6, -7, 6, 0, 7); ctx.fillStyle = 'rgba(255,255,255,.35)'; ctx.fill();
+      ctx.strokeStyle = '#92400e'; ctx.lineWidth = 3;
+      ctx.beginPath(); ctx.moveTo(4, -it.r + 2); ctx.quadraticCurveTo(10, -it.r - 8, 15, -it.r - 4); ctx.stroke();
+      ctx.fillStyle = '#fbbf24';
+      ctx.beginPath(); ctx.arc(16, -it.r - 4, 3.4, 0, 7); ctx.fill();
+      ctx.restore();
+    } else drawFruitShape(it.x, it.y, it.r, it.color, it.rot);
+  }
+  for (const h of FR.halves) {
+    ctx.save(); ctx.translate(h.x, h.y); ctx.rotate(h.rot); ctx.globalAlpha = Math.max(0, h.alpha);
+    ctx.beginPath(); ctx.arc(0, 0, h.r, h.side < 0 ? Math.PI * 0.5 : -Math.PI * 0.5, h.side < 0 ? Math.PI * 1.5 : Math.PI * 0.5);
+    ctx.closePath(); ctx.fillStyle = h.color; ctx.fill();
+    ctx.beginPath(); ctx.arc(0, 0, h.r * 0.68, h.side < 0 ? Math.PI * 0.5 : -Math.PI * 0.5, h.side < 0 ? Math.PI * 1.5 : Math.PI * 0.5);
+    ctx.closePath(); ctx.fillStyle = 'rgba(255,255,255,.55)'; ctx.fill();
+    ctx.restore(); ctx.globalAlpha = 1;
+  }
+  if (FR.trail.length > 1) {
+    ctx.beginPath();
+    ctx.moveTo(FR.trail[0].x, FR.trail[0].y);
+    for (const p of FR.trail) ctx.lineTo(p.x, p.y);
+    ctx.strokeStyle = 'rgba(124,58,237,.75)'; ctx.lineWidth = 4; ctx.lineCap = 'round'; ctx.stroke();
+  }
+  ctx.font = 'bold 16px sans-serif'; ctx.textAlign = 'center';
+  for (const f of FR.floaters) {
+    ctx.globalAlpha = Math.max(0, 1 - f.t);
+    ctx.fillStyle = '#7c3aed';
+    ctx.fillText(f.text, f.x, f.y);
+  }
+  ctx.globalAlpha = 1;
+}
+function fruitLoop(ts) {
+  if (!FR.running) return;
+  const dt = Math.min(0.033, (ts - FR.lastTs) / 1000 || 0.016);
+  FR.lastTs = ts;
+  fruitStep(dt);
+  fruitDraw();
+  FR.raf = requestAnimationFrame(fruitLoop);
+}
+function renderFruitHelpers() {
+  renderHelperRow('fruitHelpers', 'fruit', GAME_STORES.fruit.helpers, (id) => {
+    if (helperCount('fruit', id) <= 0 || FR.over) return;
+    if (id === 'life') { if (FR.lives >= 6) return; FR.lives++; }
+    else if (id === 'slowmo') { FR.slowUntil = performance.now() + 30000; }
+    else if (id === 'guard') { if (FR.guardArmed) return; FR.guardArmed = true; }
+    changeHelper('fruit', id, -1);
+    renderFruitHelpers();
+    fruitStatus();
+  });
+  MG_REFRESH.fruit = renderFruitHelpers;
+}
+function openFruit() {
+  stopAllMiniGames();
+  show('fruitScreen');
+  fruitReset();
+  renderFruitHelpers();
+  FR.running = true; FR.lastTs = 0;
+  FR.raf = requestAnimationFrame(fruitLoop);
+}
+function stopFruit() { FR.running = false; if (FR.raf) cancelAnimationFrame(FR.raf); }
+(function wireFruit() {
+  const cv = $('fruitCanvas');
+  const pt = (e) => {
+    const r = cv.getBoundingClientRect();
+    const cx = (e.touches && e.touches[0]) ? e.touches[0].clientX : e.clientX;
+    const cy = (e.touches && e.touches[0]) ? e.touches[0].clientY : e.clientY;
+    return { x: (cx - r.left) * (cv.width / r.width), y: (cy - r.top) * (cv.height / r.height) };
+  };
+  cv.addEventListener('pointerdown', (e) => {
+    FR.pointerDown = true; FR.gestureSlices = 0;
+    const p = pt(e);
+    FR.lastPt = p; FR.lastPtT = performance.now();
+    FR.trail = [{ ...p, t: performance.now() }];
+  });
+  cv.addEventListener('pointermove', (e) => {
+    if (!FR.pointerDown || FR.over) return;
+    const p = pt(e);
+    const now = performance.now();
+    const dtMs = Math.max(1, now - FR.lastPtT);
+    const dist = Math.hypot(p.x - FR.lastPt.x, p.y - FR.lastPt.y);
+    FR.trail.push({ ...p, t: now });
+    if (dist / dtMs > 0.22) {   // a real swipe, not a slow drag
+      for (const it of FR.items) {
+        if (it.sliced) continue;
+        if (distToSegment(it.x, it.y, FR.lastPt.x, FR.lastPt.y, p.x, p.y) < it.r + 4) fruitSlice(it);
+        if (FR.over) break;
+      }
+    }
+    FR.lastPt = p; FR.lastPtT = now;
+  });
+  const endGesture = () => {
+    if (FR.pointerDown && FR.gestureSlices >= 3) {
+      const bonus = fruitComboBonus(FR.gestureSlices);
+      FR.score += bonus;
+      FR.floaters.push({ x: FR.W / 2, y: 120, text: 'Combo ×' + FR.gestureSlices + ' +' + bonus + '!', t: 0 });
+      fruitStatus();
+    }
+    FR.pointerDown = false; FR.gestureSlices = 0; FR.trail = [];
+  };
+  cv.addEventListener('pointerup', endGesture);
+  cv.addEventListener('pointercancel', endGesture);
+  cv.addEventListener('touchmove', (e) => e.preventDefault(), { passive: false });
+})();
+
+/* ================================================================
+   2048 — swipe to slide and merge tiles on a 4×4 grid. Score is
+   the merged values; reaching 2048 shows a win note and play
+   continues; no moves left ends the game.
+   ================================================================ */
+const G2 = { grid: [], score: 0, over: false, won: false, prev: null, removeMode: false };
+function g2048EmptyCells(g) {
+  const out = [];
+  for (let r = 0; r < 4; r++) for (let c = 0; c < 4; c++) if (!g[r][c]) out.push([r, c]);
+  return out;
+}
+function g2048Spawn(g) {
+  const e = g2048EmptyCells(g);
+  if (!e.length) return;
+  const [r, c] = e[Math.floor(Math.random() * e.length)];
+  g[r][c] = Math.random() < 0.9 ? 2 : 4;
+}
+function g2048SlideLine(line) {
+  const vals = line.filter(v => v);
+  const out = [];
+  let gained = 0;
+  for (let i = 0; i < vals.length; i++) {
+    if (i + 1 < vals.length && vals[i] === vals[i + 1]) { out.push(vals[i] * 2); gained += vals[i] * 2; i++; }
+    else out.push(vals[i]);
+  }
+  while (out.length < 4) out.push(0);
+  return { line: out, gained };
+}
+function g2048Slide(grid, dir) {
+  const g = grid.map(r => r.slice());
+  let gained = 0, moved = false;
+  const getLine = (i) => {
+    if (dir === 'left') return [g[i][0], g[i][1], g[i][2], g[i][3]];
+    if (dir === 'right') return [g[i][3], g[i][2], g[i][1], g[i][0]];
+    if (dir === 'up') return [g[0][i], g[1][i], g[2][i], g[3][i]];
+    return [g[3][i], g[2][i], g[1][i], g[0][i]];
+  };
+  const setLine = (i, line) => {
+    for (let j = 0; j < 4; j++) {
+      if (dir === 'left') g[i][j] = line[j];
+      else if (dir === 'right') g[i][3 - j] = line[j];
+      else if (dir === 'up') g[j][i] = line[j];
+      else g[3 - j][i] = line[j];
+    }
+  };
+  for (let i = 0; i < 4; i++) {
+    const before = getLine(i);
+    const res = g2048SlideLine(before);
+    if (res.line.join(',') !== before.join(',')) moved = true;
+    gained += res.gained;
+    setLine(i, res.line);
+  }
+  return { grid: g, gained, moved };
+}
+function g2048CanMove(g) {
+  if (g2048EmptyCells(g).length) return true;
+  for (let r = 0; r < 4; r++) for (let c = 0; c < 4; c++) {
+    if (c < 3 && g[r][c] === g[r][c + 1]) return true;
+    if (r < 3 && g[r][c] === g[r + 1][c]) return true;
+  }
+  return false;
+}
+function g2048StatusDefault() {
+  const best = Math.max(getRecords().g2048Best, G2.score);
+  $('g2048Status').textContent = 'Score ' + G2.score + ' · Best ' + best + (G2.removeMode ? ' · Tap a tile to remove it' : '');
+}
+function render2048() {
+  const el = $('g2048Grid');
+  el.innerHTML = '';
+  for (let r = 0; r < 4; r++) for (let c = 0; c < 4; c++) {
+    const v = G2.grid[r][c];
+    const d = document.createElement('div');
+    d.className = 'g2048-cell' + (v ? ' v' + Math.min(v, 2048) + (v > 2048 ? ' big' : '') : '');
+    d.textContent = v || '';
+    d.dataset.r = r; d.dataset.c = c;
+    d.addEventListener('click', () => g2048CellTap(r, c));
+    el.appendChild(d);
+  }
+  g2048StatusDefault();
+}
+function g2048Reset() {
+  G2.grid = [[0,0,0,0],[0,0,0,0],[0,0,0,0],[0,0,0,0]];
+  G2.score = 0; G2.over = false; G2.won = false; G2.prev = null; G2.removeMode = false;
+  g2048Spawn(G2.grid); g2048Spawn(G2.grid);
+  render2048();
+  renderG2048Helpers();
+}
+function g2048Move(dir) {
+  if (G2.over || G2.removeMode) return;
+  const res = g2048Slide(G2.grid, dir);
+  if (!res.moved) return;
+  audio();
+  G2.prev = { grid: G2.grid.map(r => r.slice()), score: G2.score };
+  G2.grid = res.grid;
+  G2.score += res.gained;
+  g2048Spawn(G2.grid);
+  if (!G2.won && G2.grid.some(row => row.some(v => v >= 2048))) {
+    G2.won = true;
+    $('g2048Status').textContent = '🎉 You made 2048! Keep going for a bigger score!';
+    render2048CellsOnly();
+  } else render2048();
+  if (G2.score > getRecords().g2048Best) reportRecord('g2048Best', G2.score);
+  if (!g2048CanMove(G2.grid)) {
+    G2.over = true;
+    reportRecord('g2048Best', G2.score);
+    showMgEnd('🔢 Game Over', 'Score <b>' + G2.score + '</b> · Best <b>' + getRecords().g2048Best + '</b>', () => g2048Reset());
+  }
+}
+function render2048CellsOnly() {
+  const el = $('g2048Grid');
+  el.innerHTML = '';
+  for (let r = 0; r < 4; r++) for (let c = 0; c < 4; c++) {
+    const v = G2.grid[r][c];
+    const d = document.createElement('div');
+    d.className = 'g2048-cell' + (v ? ' v' + Math.min(v, 2048) + (v > 2048 ? ' big' : '') : '');
+    d.textContent = v || '';
+    d.addEventListener('click', () => g2048CellTap(r, c));
+    el.appendChild(d);
+  }
+}
+function g2048CellTap(r, c) {
+  if (!G2.removeMode || G2.over) return;
+  const v = G2.grid[r][c];
+  if (!v || v > 256) return;
+  changeHelper('g2048', 'remove', -1);
+  G2.prev = { grid: G2.grid.map(row => row.slice()), score: G2.score };
+  G2.grid[r][c] = 0;
+  G2.removeMode = false;
+  render2048();
+  renderG2048Helpers();
+}
+function renderG2048Helpers() {
+  renderHelperRow('g2048Helpers', 'g2048', GAME_STORES.g2048.helpers, (id) => {
+    if (helperCount('g2048', id) <= 0 || G2.over) return;
+    if (id === 'undo') {
+      if (!G2.prev) return;
+      changeHelper('g2048', 'undo', -1);
+      G2.grid = G2.prev.grid; G2.score = G2.prev.score; G2.prev = null;
+    } else if (id === 'remove') {
+      G2.removeMode = !G2.removeMode;   // the helper is spent only when a tile is actually removed
+      g2048StatusDefault();
+      renderG2048HelpersActive();
+      return;
+    } else if (id === 'shuffle') {
+      changeHelper('g2048', 'shuffle', -1);
+      G2.prev = { grid: G2.grid.map(r => r.slice()), score: G2.score };
+      const vals = [];
+      for (const row of G2.grid) for (const v of row) if (v) vals.push(v);
+      for (let i = vals.length - 1; i > 0; i--) { const j = Math.floor(Math.random() * (i + 1)); [vals[i], vals[j]] = [vals[j], vals[i]]; }
+      let k = 0;
+      G2.grid = G2.grid.map(row => row.map(v => v ? vals[k++] : 0));
+    }
+    render2048();
+    renderG2048Helpers();
+  });
+  MG_REFRESH.g2048 = renderG2048Helpers;
+}
+function renderG2048HelpersActive() { /* remove-mode visual state lives in the status line */ }
+function open2048() {
+  stopAllMiniGames();
+  show('g2048Screen');
+  if (!G2.grid.length) g2048Reset();
+  else { render2048(); renderG2048Helpers(); }
+}
+$('g2048Restart').addEventListener('click', () => g2048Reset());
+(function wire2048() {
+  const el = $('g2048Grid');
+  let sx = 0, sy = 0, down = false;
+  el.addEventListener('pointerdown', (e) => { down = true; sx = e.clientX; sy = e.clientY; });
+  el.addEventListener('pointerup', (e) => {
+    if (!down) return;
+    down = false;
+    const dx = e.clientX - sx, dy = e.clientY - sy;
+    if (Math.max(Math.abs(dx), Math.abs(dy)) < 24) return;
+    g2048Move(Math.abs(dx) > Math.abs(dy) ? (dx > 0 ? 'right' : 'left') : (dy > 0 ? 'down' : 'up'));
+  });
+  el.addEventListener('touchmove', (e) => e.preventDefault(), { passive: false });
+  document.addEventListener('keydown', (e) => {
+    if ($('g2048Screen').classList.contains('hidden')) return;
+    const map = { ArrowLeft: 'left', ArrowRight: 'right', ArrowUp: 'up', ArrowDown: 'down' };
+    if (map[e.key]) { e.preventDefault(); g2048Move(map[e.key]); }
+  });
+})();
+
+/* ---------- lobby wiring: posters, home buttons, per-game 🏆/🛒 ---------- */
+function stopAllMiniGames() {
+  stopSnake(); stopBubble(); stopLudo(); stopFruit();
+}
+function mgHome() { stopAllMiniGames(); hideMgEnd(); showLobby(); }
+$('posterSnake').addEventListener('click', () => { audio(); openSnake(); });
+$('posterBubble').addEventListener('click', () => { audio(); openBubble(); });
+$('posterLudo').addEventListener('click', () => { audio(); openLudo(); });
+$('posterFruit').addEventListener('click', () => { audio(); openFruit(); });
+$('poster2048').addEventListener('click', () => { audio(); open2048(); });
+$('snakeHome').addEventListener('click', mgHome);
+$('bubbleHome').addEventListener('click', mgHome);
+$('ludoHome').addEventListener('click', mgHome);
+$('fruitHome').addEventListener('click', mgHome);
+$('g2048Home').addEventListener('click', mgHome);
+$('snakeRank').addEventListener('click', () => openRankings('snake'));
+$('bubbleRank').addEventListener('click', () => openRankings('bubble'));
+$('ludoRank').addEventListener('click', () => openRankings('ludo'));
+$('fruitRank').addEventListener('click', () => openRankings('fruit'));
+$('g2048Rank').addEventListener('click', () => openRankings('g2048'));
+$('snakeStoreBtn').addEventListener('click', () => openGameStore('snake'));
+$('bubbleStoreBtn').addEventListener('click', () => openGameStore('bubble'));
+$('ludoStoreBtn').addEventListener('click', () => openGameStore('ludo'));
+$('fruitStoreBtn').addEventListener('click', () => openGameStore('fruit'));
+$('g2048StoreBtn').addEventListener('click', () => openGameStore('g2048'));
+
+/* Test hooks: the pure logic of each game, exposed for Node tests. */
+window.__MG = {
+  bubbleFindGroup, bubbleSupported, bubbleNeighbors,
+  ludoMovesFor, ludoCaptures, ludoLoopIdx,
+  g2048Slide, g2048SlideLine, fruitComboBonus, distToSegment,
+  snakeHeadHitsBody, GAME_STORES
+};
 </script>
 </body>
 </html>
