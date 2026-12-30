@@ -520,10 +520,14 @@ function changeBooster(kind, delta) {
    Progress also lives on the game's server under the same phone-number
    identity, so it follows the player and feeds the worldwide Top 100.
    Everything here is best-effort: any failure (offline, server not
-   answering) leaves the game running fully on this device, and the
-   next successful sync merges both sides keeping the higher of
-   everything — nobody loses progress. No secrets live in this code;
-   the endpoints are same-origin /api/ paths. */
+   answering) leaves the game running fully on this device. PROGRESS
+   syncs by merging both sides keeping the higher of everything —
+   nobody loses progress. BOOSTERS never merge: a used booster stays
+   used, and the only way back is an ad refill (+1). Which side's
+   booster counts win depends on the moment — a device that already
+   has this player's profile trusts its own counts and pushes them
+   up; a brand-new device adopts the server's counts. No secrets
+   live in this code; the endpoints are same-origin /api/ paths. */
 const API_BASE = '/api/';
 let syncTimer = null, serverAuthBlocked = false;
 function mergeProgressLocal(a, b) {
@@ -539,20 +543,24 @@ function mergeProgressLocal(a, b) {
     totalScore: Object.values(best).reduce((x, y) => x + y, 0)
   };
 }
-function mergeBoostersLocal(a, b) {
+function copyBoosters(b) {
   const out = {};
   for (const k of ['bomb', 'hammer', 'lightning']) {
-    const av = a && typeof a[k] === 'number' ? a[k] : 3;
-    const bv = b && typeof b[k] === 'number' ? b[k] : 3;
-    out[k] = Math.max(av, bv);
+    out[k] = b && typeof b[k] === 'number' ? b[k] : 3;
   }
   return out;
 }
-function adoptServerProfile(sp) {
+/* Progress always merges keeping the higher of both sides. Boosters
+   follow boosterSource: 'server' adopts the server's counts wholesale
+   (brand-new device — it has none of its own); 'local' leaves this
+   device's counts untouched (they are the freshest — a booster spent
+   or refilled since the last save must not be overwritten by the
+   server's older echo). */
+function adoptServerProfile(sp, boosterSource) {
   const ph = getCurrentPhone(); if (!ph || !sp) return;
   const all = loadProfiles(); const prof = all[ph]; if (!prof) return;
   prof.progress = mergeProgressLocal(prof.progress, sp.progress);
-  if (sp.boosters) prof.boosters = mergeBoostersLocal(prof.boosters, sp.boosters);
+  if (boosterSource === 'server' && sp.boosters) prof.boosters = copyBoosters(sp.boosters);
   if (sp.name) prof.name = sp.name;
   saveProfiles(all);
 }
@@ -579,12 +587,16 @@ async function syncNow() {
     });
     if (status === 403) { serverAuthBlocked = true; return; }
     if (ok && data && data.profile) {
-      adoptServerProfile(data.profile);
+      adoptServerProfile(data.profile, 'local');   // the save echo never overwrites this device's booster counts
       if (!$('mapScreen').classList.contains('hidden')) refreshMap();
     }
   } catch (e) { /* offline — the local save stands; the next trigger retries */ }
 }
-async function serverLoginSync() {
+/* keepLocalBoosters: true when this device already had a profile for
+   this phone before this login (its booster counts are the freshest —
+   keep them and push them up); false on a brand-new device (adopt the
+   server's counts — they are the only record of spends and refills). */
+async function serverLoginSync(keepLocalBoosters) {
   const prof = currentProfile(); if (!prof || serverAuthBlocked) return;
   try {
     const { ok, status, data } = await apiPost('player-login', {
@@ -592,13 +604,13 @@ async function serverLoginSync() {
     });
     if (status === 403) { serverAuthBlocked = true; return; }
     if (ok && data && data.profile) {
-      adoptServerProfile(data.profile);
+      adoptServerProfile(data.profile, keepLocalBoosters ? 'local' : 'server');
       if (!$('mapScreen').classList.contains('hidden')) refreshMap();
       serverSave();   // push the merged result back up
     }
   } catch (e) { /* offline — play locally, sync later */ }
 }
-window.addEventListener('online', () => { serverLoginSync(); });
+window.addEventListener('online', () => { serverLoginSync(true); });
 
 function musicOn() { return localStorage.getItem(LS_MUSIC) !== '0'; }
 function setMusicPref(on) { localStorage.setItem(LS_MUSIC, on ? '1' : '0'); }
@@ -783,10 +795,11 @@ $('loginBtn').addEventListener('click', () => {
   if (isNaN(d) || d > new Date() || d.getFullYear() < 1900) { err.textContent = 'That date of birth does not look right.'; return; }
   err.textContent = '';
   audio();
+  const hadLocalProfile = !!loadProfiles()[phone];   // before upsert creates one — decides whose booster counts win at sync
   upsertProfile(name, phone, dob);
   if (musicOn()) Music.start();
   refreshMap();
-  serverLoginSync();   // fetch + merge the server profile (silent if offline)
+  serverLoginSync(hadLocalProfile);   // fetch + merge the server profile (silent if offline)
 });
 
 /* ================= settings: ONE panel — Music / Privacy / Log Out ================= */
@@ -1639,7 +1652,7 @@ $('backBtn').addEventListener('click', () => { gameActive = false; clearIdleTime
 (function init() {
   const logo = $('logoCandies');
   CANDY_ART.images.forEach(src => { const im = document.createElement('img'); im.src = src; im.alt = ''; logo.appendChild(im); });
-  if (currentProfile()) { refreshMap(); serverLoginSync(); }
+  if (currentProfile()) { refreshMap(); serverLoginSync(true); }   // this device has the profile — its booster counts win
   else { applyTheme(1); show('loginScreen'); }
 })();
 </script>
