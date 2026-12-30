@@ -127,6 +127,53 @@
     animation:spin 3.2s linear infinite;
   }
   @keyframes spin { to { transform:rotate(360deg) } }
+  /* Line Candy marker: cross stripes (clears row AND column) */
+  .tile .blastmark.cross::after {
+    content:''; position:absolute; left:50%; top:50%; width:26%; height:430%;
+    transform:translate(-50%,-50%); border-radius:99px; pointer-events:none;
+    background:repeating-linear-gradient(45deg,#fff 0 6px,#ffb340 6px 12px);
+    box-shadow:0 0 7px rgba(255,255,255,.85), inset 0 0 0 2px rgba(255,255,255,.9);
+  }
+  /* Big Bomb: dark glossy bomb treatment over the candy itself */
+  .tile .bombmark {
+    position:absolute; inset:5%; border-radius:50%; pointer-events:none;
+    background:radial-gradient(circle at 36% 30%, rgba(96,80,110,.92), rgba(24,16,34,.96) 72%);
+    box-shadow:inset 0 4px 8px rgba(255,255,255,.35), inset 0 -7px 12px rgba(0,0,0,.6), 0 0 10px rgba(20,10,30,.55);
+    animation:bombPulse 1.1s ease-in-out infinite alternate;
+  }
+  .tile .bombmark::before {
+    content:''; position:absolute; left:50%; top:-9%; width:16%; height:20%;
+    border:3px solid #6d4c41; border-bottom:none; border-radius:99px 99px 0 0; transform:translateX(-30%) rotate(14deg);
+  }
+  .tile .bombmark::after {
+    content:''; position:absolute; left:64%; top:-16%; width:15%; height:15%; border-radius:50%;
+    background:radial-gradient(circle,#fff8b0 0%,#ffb340 55%,rgba(255,140,0,0) 75%);
+    box-shadow:0 0 9px 4px rgba(255,170,40,.75);
+  }
+  @keyframes bombPulse { from { transform:scale(1); } to { transform:scale(1.06); } }
+  /* Fish: round badge with a fish, on the candy */
+  .tile .fishmark {
+    position:absolute; right:0; bottom:0; width:52%; height:52%; pointer-events:none;
+    background:#fff; border-radius:50%; border:3px solid #0288d1;
+    box-shadow:0 2px 6px rgba(0,0,0,.35); display:flex; align-items:center; justify-content:center;
+    animation:fishWiggle 1.2s ease-in-out infinite;
+  }
+  .tile .fishmark svg { width:82%; height:82%; display:block; }
+  @keyframes fishWiggle { 0%,100% { transform:rotate(-7deg); } 50% { transform:rotate(7deg); } }
+  /* Wrapped Chocolate Packet: shiny foil wrap over the candy */
+  .tile .wrapmark {
+    position:absolute; inset:2%; border-radius:20%; pointer-events:none;
+    background:linear-gradient(135deg, rgba(255,213,120,.5), rgba(255,110,180,.34) 45%, rgba(120,200,255,.42));
+    box-shadow:inset 0 0 0 3px rgba(255,255,255,.85), inset 0 0 14px rgba(255,255,255,.5);
+    animation:wrapShine 1.4s ease-in-out infinite alternate;
+  }
+  .tile .wrapmark::after { content:''; position:absolute; inset:16%; border:2.5px dashed rgba(255,255,255,.9); border-radius:14%; }
+  @keyframes wrapShine { from { filter:brightness(1); } to { filter:brightness(1.22); } }
+  /* Guide hint glow + fish swim */
+  .tile.hint { z-index:6; animation:hintPulse .55s ease-in-out infinite alternate; }
+  @keyframes hintPulse { from { transform:scale(1.02); filter:brightness(1.05); } to { transform:scale(1.2); filter:brightness(1.4) drop-shadow(0 0 10px #ffe45e); } }
+  .tile.swim { transition:left .38s ease-in, top .38s ease-in; z-index:7; }
+  #guideBtn { display:block; margin:12px auto 2px; width:auto; padding:12px 24px; }
   .float-score {
     position:absolute; z-index:9; font-weight:900; font-size:19px; color:#ffe45e;
     text-shadow:0 2px 3px rgba(0,0,0,.55); pointer-events:none; transform:translate(-50%,-50%);
@@ -267,6 +314,7 @@
         <div class="blabel">Lightning</div>
       </div>
     </div>
+    <button id="guideBtn" class="btn blue hidden">💡 Guide — Watch Ad for a Hint</button>
   </section>
 </div>
 
@@ -322,6 +370,7 @@
     <div class="end-stats" id="endStats">Score <b>0</b></div>
     <button class="btn green" id="endPrimary">Next Level</button>
     <button class="btn blue hidden" id="endAd">📺 Watch Ad — Free Bomb</button>
+    <button class="btn blue hidden" id="endMoves">📺 Watch Ad — +5 Moves &amp; Continue</button>
     <button class="btn grey" id="endMap">Level Map</button>
   </div>
 </div>
@@ -346,7 +395,10 @@
    If a sprite fails to load, the matching inline SVG in
    CANDY_ART.svg[i] is used instead (same six designs, drawn in code).
    Types: 0 Swirl Pop · 1 Star Drop · 2 Honey Heart · 3 Mint Swirl
-          4 Blue Diamond · 5 Berry Flower · 6 = Rainbow (special)
+          4 Blue Diamond · 5 Berry Flower
+   Specials are treatments ON these candies (no separate artwork):
+   Line Candy (match 4) · Big Bomb (match 5 straight) · Fish (2x2 square)
+   · Wrapped Chocolate Packet (match 5 in L/T shape)
    ================================================================ */
 const CANDY_ART = {
   images: [
@@ -618,6 +670,17 @@ function hasPossibleMove() {
       if (ok) return true;
     }
   }
+  // a swap that activates a Big Bomb or a Fish is also a valid move
+  for (let r = 0; r < ROWS; r++) for (let c = 0; c < COLS; c++) {
+    const t = grid[r][c];
+    if (!t || t.frozen || (t.special !== 'bomb' && t.special !== 'fish')) continue;
+    for (const [dr, dc] of [[0,1],[1,0],[0,-1],[-1,0]]) {
+      const r2 = r + dr, c2 = c + dc;
+      if (r2 < 0 || r2 >= ROWS || c2 < 0 || c2 >= COLS) continue;
+      const u = grid[r2][c2];
+      if (u && !u.frozen) return true;
+    }
+  }
   return false;
 }
 function swapInGrid(r1, c1, r2, c2) {
@@ -626,6 +689,14 @@ function swapInGrid(r1, c1, r2, c2) {
 
 /* ---------- rendering ---------- */
 const boardEl = $('board');
+/* Specials are treatments ON the candy of that colour (Pritesh's rule: no
+   separate special artwork) — an overlay badge/effect drawn over its sprite. */
+const FISH_SVG = '<svg viewBox="0 0 100 100"><path d="M8 50 Q35 15 62 32 L88 14 Q82 50 88 86 L62 68 Q35 85 8 50 Z" fill="#ff8c1a" stroke="#e65100" stroke-width="4" stroke-linejoin="round"/><circle cx="31" cy="44" r="6.5" fill="#fff"/><circle cx="32" cy="45" r="3.2" fill="#263238"/></svg>';
+function syncOverlay(el, cls, want, html) {
+  const ex = el.querySelector('.' + cls);
+  if (want && !ex) { const d = document.createElement('div'); d.className = cls; if (html) d.innerHTML = html; el.appendChild(d); }
+  if (!want && ex) ex.remove();
+}
 function candyInner(tile) {
   if (tile.type === RAINBOW) return '<div class="rainbowcore"></div>';
   if (!artUseSvg[tile.type]) return '<img src="' + CANDY_ART.images[tile.type] + '" alt="' + CANDY_NAMES[tile.type] + '" draggable="false">';
@@ -650,10 +721,13 @@ function syncTileEl(tile, r, c) {
   if (wantIce && !hasIce) { const d = document.createElement('div'); d.className = 'ice'; el.appendChild(d); }
   if (!wantIce && hasIce) el.querySelector('.ice').remove();
   const bm = el.querySelector('.blastmark');
-  if ((tile.special === 'row' || tile.special === 'col')) {
-    if (!bm) { const d = document.createElement('div'); d.className = 'blastmark'; el.appendChild(d); }
-    el.querySelector('.blastmark').className = 'blastmark' + (tile.special === 'col' ? ' col' : '');
+  if (tile.special === 'line') {
+    if (!bm) { const d = document.createElement('div'); d.className = 'blastmark cross'; el.appendChild(d); }
+    else bm.className = 'blastmark cross';
   } else if (bm) bm.remove();
+  syncOverlay(el, 'bombmark', tile.special === 'bomb');
+  syncOverlay(el, 'fishmark', tile.special === 'fish', FISH_SVG);
+  syncOverlay(el, 'wrapmark', tile.special === 'wrapped');
   if (selected && selected.r === r && selected.c === c) el.classList.add('selected');
   else el.classList.remove('selected');
   return el;
@@ -683,12 +757,16 @@ function floatScore(r, c, text) {
 }
 
 /* ---------- matching ---------- */
+/* A tile can take part in colour matches unless it is a Big Bomb (bombs are
+   swap/blast activated only, like the old rainbow). Line/Fish/Wrapped tiles
+   keep their colour and still match by colour. */
+function matchable(t) { return !!t && t.type !== RAINBOW && t.special !== 'bomb'; }
 function findMatches() {
   const groups = [];
   for (let r = 0; r < ROWS; r++) {
     let run = 1;
     for (let c = 1; c <= COLS; c++) {
-      const same = c < COLS && grid[r][c] && grid[r][c-1] && grid[r][c].type === grid[r][c-1].type && grid[r][c].type !== RAINBOW;
+      const same = c < COLS && matchable(grid[r][c]) && matchable(grid[r][c-1]) && grid[r][c].type === grid[r][c-1].type;
       if (same) run++;
       else { if (run >= 3) { const cells = []; for (let k = c - run; k < c; k++) cells.push({ r, c: k }); groups.push({ cells, dir: 'h', type: grid[r][c-1].type }); } run = 1; }
     }
@@ -696,59 +774,150 @@ function findMatches() {
   for (let c = 0; c < COLS; c++) {
     let run = 1;
     for (let r = 1; r <= ROWS; r++) {
-      const same = r < ROWS && grid[r][c] && grid[r-1][c] && grid[r][c].type === grid[r-1][c].type && grid[r][c].type !== RAINBOW;
+      const same = r < ROWS && matchable(grid[r][c]) && matchable(grid[r-1][c]) && grid[r][c].type === grid[r-1][c].type;
       if (same) run++;
       else { if (run >= 3) { const cells = []; for (let k = r - run; k < r; k++) cells.push({ r: k, c }); groups.push({ cells, dir: 'v', type: grid[r-1][c].type }); } run = 1; }
+    }
+  }
+  // 2x2 squares (these make a Fish)
+  for (let r = 0; r < ROWS - 1; r++) for (let c = 0; c < COLS - 1; c++) {
+    const t00 = grid[r][c], t01 = grid[r][c+1], t10 = grid[r+1][c], t11 = grid[r+1][c+1];
+    if (matchable(t00) && matchable(t01) && matchable(t10) && matchable(t11) &&
+        t01.type === t00.type && t10.type === t00.type && t11.type === t00.type) {
+      groups.push({ cells: [{ r, c }, { r, c: c + 1 }, { r: r + 1, c }, { r: r + 1, c: c + 1 }], dir: 'sq', type: t00.type });
     }
   }
   return groups;
 }
 
-/* Resolve the board after a valid move. swapCells: [{r,c}] involved in the swap (for special placement). */
+/* Pick a target for a Fish: a frozen cell if any exist, otherwise a random
+   candy. Never a cell already being cleared or turned into a special. */
+function pickFishTarget(clear, creations) {
+  const frozenCells = [], normalCells = [];
+  for (let r = 0; r < ROWS; r++) for (let c = 0; c < COLS; c++) {
+    const t = grid[r][c];
+    if (!t) continue;
+    const k = r + ',' + c;
+    if (clear.has(k) || creations.has(k)) continue;
+    (t.frozen ? frozenCells : normalCells).push({ r, c });
+  }
+  const pool = frozenCells.length ? frozenCells : normalCells;
+  return pool.length ? pool[rand(pool.length)] : null;
+}
+
+/* Chain reactions: any special caught in the clear set fires its own effect.
+   Line = row + column cross · Wrapped = 3x3 · Bomb = every candy of its
+   colour · Fish = swims to a target (frozen first) and bursts it. */
+function expandSpecials(clear, creations, preSeen) {
+  const queue = [...clear.values()];
+  const seen = preSeen || new Set();
+  while (queue.length) {
+    const x = queue.pop();
+    const key = x.r + ',' + x.c;
+    if (seen.has(key)) continue;
+    const t = grid[x.r][x.c];
+    if (!t) continue;
+    let cells = null;
+    if (t.special === 'line') {
+      cells = [];
+      for (let c = 0; c < COLS; c++) cells.push({ r: x.r, c });
+      for (let r = 0; r < ROWS; r++) if (r !== x.r) cells.push({ r, c: x.c });
+    } else if (t.special === 'wrapped') {
+      cells = [];
+      for (let rr = x.r - 1; rr <= x.r + 1; rr++) for (let cc = x.c - 1; cc <= x.c + 1; cc++)
+        if (rr >= 0 && rr < ROWS && cc >= 0 && cc < COLS) cells.push({ r: rr, c: cc });
+    } else if (t.special === 'bomb') {
+      cells = [];
+      for (let r = 0; r < ROWS; r++) for (let c = 0; c < COLS; c++) {
+        const u = grid[r][c];
+        if (u && u.type === t.type) cells.push({ r, c });
+      }
+    } else if (t.special === 'fish') {
+      const tgt = pickFishTarget(clear, creations);
+      cells = tgt ? [tgt] : [];
+    } else continue;
+    seen.add(key);
+    for (const y of cells) {
+      const k = y.r + ',' + y.c;
+      if (!clear.has(k) && !creations.has(k) && grid[y.r][y.c]) { clear.set(k, y); queue.push(y); }
+    }
+  }
+}
+
+/* Resolve the board after a valid move. swapCells: [{r,c}] involved in the swap (for special placement).
+   Creations: straight 5 (either way) -> Big Bomb · straight 4 (either way) -> Line Candy
+   · 5 in an L/T shape -> Wrapped Chocolate Packet · 2x2 square -> Fish.
+   A special keeps the colour of the candy it was made from. */
 async function resolveBoard(swapCells) {
   let chain = 0;
   while (true) {
     const groups = findMatches();
     if (!groups.length) break;
     chain++;
-    const clear = new Map();   // "r,c" -> {r,c}
-    const creations = new Map(); // "r,c" -> 'row'|'col'|'rainbow'
-    for (const g of groups) {
-      if (g.cells.length >= 4) {
-        let cell = g.cells.find(x => swapCells && swapCells.some(s => s.r === x.r && s.c === x.c)) || g.cells[Math.floor(g.cells.length / 2)];
-        const key = cell.r + ',' + cell.c;
-        if (!creations.has(key) && !grid[cell.r][cell.c].frozen) {
-          creations.set(key, g.cells.length >= 5 ? 'rainbow' : (g.dir === 'h' ? 'row' : 'col'));
-        }
+    const clear = new Map();     // "r,c" -> {r,c}
+    const creations = new Map(); // "r,c" -> 'line'|'bomb'|'fish'|'wrapped'
+    const PRIO = { line: 1, fish: 2, wrapped: 3, bomb: 4 };
+    const runs = groups.filter(g => g.dir === 'h' || g.dir === 'v');
+    const squares = groups.filter(g => g.dir === 'sq');
+    const addCreation = (cell, kind) => {
+      if (!cell) return;
+      const t = grid[cell.r][cell.c];
+      if (!t || t.frozen) return;   // a frozen candy thaws instead of becoming a special
+      const key = cell.r + ',' + cell.c;
+      const ex = creations.get(key);
+      if (!ex || PRIO[kind] > PRIO[ex]) creations.set(key, kind);
+    };
+    const addClear = g => { for (const x of g.cells) clear.set(x.r + ',' + x.c, x); };
+    const pickCell = g => (swapCells && g.cells.find(x => swapCells.some(s => s.r === x.r && s.c === x.c))) || g.cells[Math.floor(g.cells.length / 2)];
+    // L / T five-shapes -> Wrapped Chocolate Packet (at the shared corner cell)
+    const usedRuns = new Set();
+    for (const h of runs) {
+      if (h.dir !== 'h' || usedRuns.has(h)) continue;
+      for (const v of runs) {
+        if (v.dir !== 'v' || usedRuns.has(v) || v.type !== h.type) continue;
+        const shared = h.cells.filter(x => v.cells.some(y => y.r === x.r && y.c === x.c));
+        if (shared.length !== 1) continue;
+        const distinct = new Set([...h.cells, ...v.cells].map(x => x.r + ',' + x.c));
+        if (distinct.size !== 5) continue;
+        addCreation(shared[0], 'wrapped');
+        addClear(h); addClear(v);
+        usedRuns.add(h); usedRuns.add(v);
+        break;
       }
-      for (const x of g.cells) clear.set(x.r + ',' + x.c, x);
+    }
+    // straight runs: 5 or more -> Big Bomb, 4 -> Line Candy (both orientations)
+    for (const g of runs) {
+      if (usedRuns.has(g)) continue;
+      if (g.cells.length >= 5) addCreation(pickCell(g), 'bomb');
+      else if (g.cells.length === 4) addCreation(pickCell(g), 'line');
+      addClear(g);
+    }
+    // 2x2 squares -> Fish (the square's other candies pop as a normal match)
+    for (const sq of squares) {
+      const overlaps = sq.cells.some(x => clear.has(x.r + ',' + x.c) || creations.has(x.r + ',' + x.c));
+      if (!overlaps) {
+        let cell = swapCells && sq.cells.find(x => swapCells.some(s => s.r === x.r && s.c === x.c));
+        if (!cell && swapCells) {   // corner nearest the moved candy
+          let best = 1e9;
+          for (const x of sq.cells) for (const s of swapCells) {
+            const d = Math.abs(x.r - s.r) + Math.abs(x.c - s.c);
+            if (d < best) { best = d; cell = x; }
+          }
+        }
+        addCreation(cell || sq.cells[0], 'fish');
+      }
+      addClear(sq);
     }
     for (const key of creations.keys()) clear.delete(key);
-    // line blasts caught in the clear set fire their row/column (chain reaction)
-    const queue = [...clear.values()];
-    const seenBlast = new Set();
-    while (queue.length) {
-      const x = queue.pop();
-      const t = grid[x.r][x.c];
-      if (t && (t.special === 'row' || t.special === 'col') && !seenBlast.has(x.r + ',' + x.c)) {
-        seenBlast.add(x.r + ',' + x.c);
-        const cells = [];
-        if (t.special === 'row') for (let c = 0; c < COLS; c++) cells.push({ r: x.r, c });
-        else for (let r = 0; r < ROWS; r++) cells.push({ r, c: x.c });
-        for (const y of cells) {
-          const k = y.r + ',' + y.c;
-          if (!clear.has(k) && !creations.has(k) && grid[y.r][y.c]) { clear.set(k, y); queue.push(y); }
-        }
-      }
-    }
+    // specials caught in the clear set fire their own effects (chain reactions)
+    expandSpecials(clear, creations, new Set());
     await popCells([...clear.values()], chain);
-    // create specials
+    // create specials — the candy keeps its colour; the special is a treatment on it
     for (const [key, kind] of creations) {
       const [r, c] = key.split(',').map(Number);
       const t = grid[r][c];
       if (t) {
-        if (kind === 'rainbow') { t.type = RAINBOW; t.special = 'rainbow'; }
-        else t.special = kind;
+        t.special = kind;
         const el = tileEls.get(t.id);
         if (el) { el.innerHTML = candyInner(t); }
       }
@@ -818,41 +987,108 @@ async function shuffleBoard() {
 }
 
 /* ---------- moves ---------- */
+/* Fish activation: each fish swims to a target (frozen cell first, else a
+   random candy) and bursts it. fishes: [{tile, r, c}] at post-swap cells. */
+async function activateFish(fishes) {
+  const clear = new Map();
+  const seen = new Set();
+  const targets = [];
+  for (const f of fishes) {
+    clear.set(f.r + ',' + f.c, { r: f.r, c: f.c });
+    seen.add(f.r + ',' + f.c);   // the activating fish must not re-trigger itself
+  }
+  for (const f of fishes) {
+    const tgt = pickFishTarget(clear, new Map());
+    if (tgt) { targets.push({ fish: f, tgt }); clear.set(tgt.r + ',' + tgt.c, tgt); }
+  }
+  for (const { fish, tgt } of targets) {   // swim animation
+    const el = tileEls.get(fish.tile.id);
+    if (el) { el.classList.add('swim'); el.style.left = (tgt.c * 12.5) + '%'; el.style.top = (tgt.r * 12.5) + '%'; }
+  }
+  if (targets.length) { sparkleSound(); await wait(400); }
+  expandSpecials(clear, new Map(), seen);   // a special hit by the fish fires too
+  await popCells([...clear.values()], 1);
+}
+
+/* EVERY completed swap attempt costs 1 move — a valid match, a special
+   activation, and a wrong move that bounces back alike (Pritesh's rule). */
 async function trySwap(r1, c1, r2, c2) {
   if (busy || !gameActive) return;
   const a = grid[r1][c1], b = grid[r2][c2];
   if (!a || !b || a.frozen || b.frozen) return;
   busy = true; selected = null;
+  clearIdleTimer(); hideGuideBtn();   // a swap attempt resets the idle guide
   swapInGrid(r1, c1, r2, c2);
   renderBoard();
   await wait(210);
-  // rainbow activation
-  if (a.special === 'rainbow' || b.special === 'rainbow') {
-    const rainbowTile = a.special === 'rainbow' ? a : b;
-    const other = rainbowTile === a ? b : a;
-    movesLeft--;
-    const cells = [{ r: rainbowTile === a ? r2 : r1, c: rainbowTile === a ? c2 : c1 }];
-    for (let r = 0; r < ROWS; r++) for (let c = 0; c < COLS; c++) {
-      const t = grid[r][c];
-      if (t && t !== rainbowTile && t.type === other.type) cells.push({ r, c });
+  const aPos = { r: r2, c: c2 }, bPos = { r: r1, c: c1 };   // positions after the swap
+
+  // Big Bomb swap: bursts EVERY candy of the other candy's colour.
+  // Bomb + Bomb clears the whole board. The swap itself triggers it.
+  if (a.special === 'bomb' || b.special === 'bomb') {
+    movesLeft--; updateHUD();
+    const clear = new Map();
+    if (a.special === 'bomb' && b.special === 'bomb') {
+      for (let r = 0; r < ROWS; r++) for (let c = 0; c < COLS; c++)
+        if (grid[r][c]) clear.set(r + ',' + c, { r, c });
+    } else {
+      const bombPos = a.special === 'bomb' ? aPos : bPos;
+      const other = a.special === 'bomb' ? b : a;
+      clear.set(bombPos.r + ',' + bombPos.c, bombPos);
+      for (let r = 0; r < ROWS; r++) for (let c = 0; c < COLS; c++) {
+        const t = grid[r][c];
+        if (t && t.type === other.type) clear.set(r + ',' + c, { r, c });
+      }
+      expandSpecials(clear, new Map(), new Set([bombPos.r + ',' + bombPos.c]));
     }
     sparkleSound();
-    await popCells(cells, 1);
+    await popCells([...clear.values()], 1);
     applyGravity(); renderBoard(); await wait(280);
     await resolveBoard(null);
-    finishTurn(); busy = false; return;
+    finishTurn(); busy = false; armIdleTimer(); return;
   }
+
+  // Wrapped + Wrapped combo: ONE BIG BLAST — 5x5 centred on the swap point,
+  // both packets consumed, other specials inside chain as usual.
+  if (a.special === 'wrapped' && b.special === 'wrapped') {
+    movesLeft--; updateHUD();
+    const clear = new Map();
+    for (let rr = aPos.r - 2; rr <= aPos.r + 2; rr++) for (let cc = aPos.c - 2; cc <= aPos.c + 2; cc++)
+      if (rr >= 0 && rr < ROWS && cc >= 0 && cc < COLS && grid[rr][cc]) clear.set(rr + ',' + cc, { r: rr, c: cc });
+    expandSpecials(clear, new Map(), new Set([aPos.r + ',' + aPos.c, bPos.r + ',' + bPos.c]));
+    sparkleSound();
+    floatScore(aPos.r, aPos.c, 'MEGA BLAST!');
+    await popCells([...clear.values()], 1);
+    applyGravity(); renderBoard(); await wait(280);
+    await resolveBoard(null);
+    finishTurn(); busy = false; armIdleTimer(); return;
+  }
+
+  // Fish swap: no match needed — the fish swims off and bursts a target.
+  if (a.special === 'fish' || b.special === 'fish') {
+    movesLeft--; updateHUD();
+    const fishes = [];
+    if (a.special === 'fish') fishes.push({ tile: a, r: aPos.r, c: aPos.c });
+    if (b.special === 'fish') fishes.push({ tile: b, r: bPos.r, c: bPos.c });
+    await activateFish(fishes);
+    applyGravity(); renderBoard(); await wait(280);
+    await resolveBoard(null);
+    finishTurn(); busy = false; armIdleTimer(); return;
+  }
+
   if (!findMatches().length) {
-    swapInGrid(r1, c1, r2, c2);   // swap back — invalid move
+    movesLeft--; updateHUD();   // wrong move: nothing bursts, candies swap back — but the move is spent
+    swapInGrid(r1, c1, r2, c2);
     renderBoard();
     await wait(210);
-    busy = false; return;
+    finishTurn();
+    busy = false; armIdleTimer(); return;
   }
   movesLeft--;
   updateHUD();
   await resolveBoard([{ r: r1, c: c1 }, { r: r2, c: c2 }]);
   finishTurn();
-  busy = false;
+  busy = false; armIdleTimer();
 }
 
 function finishTurn() {
@@ -928,6 +1164,7 @@ async function applyBooster(kind, r, c) {
   busy = true;
   armedBooster = null;
   selected = null;
+  clearIdleTimer(); hideGuideBtn();
   changeBooster(kind, -1);
   updateBoosterBar();
   renderBoard();
@@ -948,8 +1185,77 @@ async function applyBooster(kind, r, c) {
   await wait(280);
   await resolveBoard(null);
   finishTurn();
-  busy = false;
+  busy = false; armIdleTimer();
 }
+
+/* ---------- idle guide: 20s without a move -> Guide (demo ad -> hint) ---------- */
+let idleTimeout = null;
+function hideGuideBtn() { const b = $('guideBtn'); if (b) b.classList.add('hidden'); }
+function clearIdleTimer() { if (idleTimeout) { clearTimeout(idleTimeout); idleTimeout = null; } }
+function armIdleTimer() {
+  clearIdleTimer();
+  if (!gameActive) return;
+  idleTimeout = setTimeout(() => {
+    idleTimeout = null;
+    const blocked = !gameActive || busy || adShowing ||
+      !$('endOverlay').classList.contains('hidden') ||
+      !$('settingsOverlay').classList.contains('hidden') ||
+      !$('privacyOverlay').classList.contains('hidden');
+    if (blocked) {   // menus / animations / ads pause the guide — check again shortly
+      idleTimeout = setTimeout(() => { idleTimeout = null; armIdleTimer(); }, 4000);
+      return;
+    }
+    $('guideBtn').classList.remove('hidden');
+  }, 20000);   // flat 20 seconds at every level
+}
+/* A valid swap to suggest: a match-making swap if one exists, else a
+   Big Bomb / Fish activation swap. Null when the board has no move at all. */
+function findHint() {
+  for (let r = 0; r < ROWS; r++) for (let c = 0; c < COLS; c++) {
+    for (const [dr, dc] of [[0,1],[1,0]]) {
+      const r2 = r + dr, c2 = c + dc;
+      if (r2 >= ROWS || c2 >= COLS) continue;
+      const a = grid[r][c], b = grid[r2][c2];
+      if (!a || !b || a.frozen || b.frozen) continue;
+      swapInGrid(r, c, r2, c2);
+      const ok = findMatches().length > 0;
+      swapInGrid(r, c, r2, c2);
+      if (ok) return [{ r, c }, { r: r2, c: c2 }];
+    }
+  }
+  for (let r = 0; r < ROWS; r++) for (let c = 0; c < COLS; c++) {
+    const t = grid[r][c];
+    if (!t || t.frozen || (t.special !== 'bomb' && t.special !== 'fish')) continue;
+    for (const [dr, dc] of [[0,1],[1,0],[0,-1],[-1,0]]) {
+      const r2 = r + dr, c2 = c + dc;
+      if (r2 < 0 || r2 >= ROWS || c2 < 0 || c2 >= COLS) continue;
+      const u = grid[r2][c2];
+      if (u && !u.frozen) return [{ r, c }, { r: r2, c: c2 }];
+    }
+  }
+  return null;
+}
+function highlightHint(pair) {
+  const els = [];
+  for (const p of pair) {
+    const t = grid[p.r][p.c];
+    if (!t) continue;
+    const el = tileEls.get(t.id);
+    if (el) { el.classList.add('hint'); els.push(el); }
+  }
+  setTimeout(() => els.forEach(el => el.classList.remove('hint')), 3600);
+}
+$('guideBtn').addEventListener('click', () => {
+  if (!gameActive || busy || adShowing) return;
+  audio();
+  hideGuideBtn(); clearIdleTimer();
+  showDemoAd(async () => {
+    const hint = findHint();
+    if (hint) { highlightHint(hint); floatScore(hint[0].r, hint[0].c, 'Try this swap!'); }
+    else await shuffleBoard();   // no valid move exists: shuffle into a playable board instead
+    armIdleTimer();
+  });
+});
 
 /* ---------- input: tap-to-select + swipe ---------- */
 let pStart = null;
@@ -994,6 +1300,7 @@ boardEl.addEventListener('pointerup', e => {
 function startLevel(n) {
   level = n; cfg = levelConfig(n);
   score = 0; movesLeft = cfg.moves; selected = null; busy = false;
+  clearIdleTimer(); hideGuideBtn();
   armedBooster = null; updateBoosterBar();
   tileEls.forEach(el => el.remove()); tileEls.clear();
   boardEl.querySelectorAll('.float-score').forEach(d => d.remove());
@@ -1002,9 +1309,20 @@ function startLevel(n) {
   gameActive = true;
   show('gameScreen');
   renderBoard(); updateHUD();
+  armIdleTimer();
+}
+/* Demo interstitial between levels: after every 3rd completed level up to
+   level 24, and after EVERY completed level from level 25 on. No reward —
+   it only plays before the player goes to the map or the next level. */
+let interstitialPending = false;
+function leaveEndScreen(action) {
+  $('endOverlay').classList.add('hidden');
+  if (interstitialPending) { interstitialPending = false; showDemoAd(action); }
+  else action();
 }
 function endLevel(won) {
   gameActive = false;
+  clearIdleTimer(); hideGuideBtn();
   let stars = 0;
   if (won) {
     stars = score >= cfg.star3 ? 3 : score >= cfg.star2 ? 2 : 1;
@@ -1026,10 +1344,26 @@ function endLevel(won) {
   if (outOfLifelines) $('endTitle').textContent = 'Level ' + level + ' — Out of Lifelines!';
   $('endStats').innerHTML = 'Score <b>' + score + '</b> · Target <b>' + cfg.target + '</b>' +
     (won ? '' : outOfLifelines
-      ? '<br>You are out of lifelines — no Bomb, Hammer or Lightning left!<br>Watch an ad to get a free Bomb and try again, or just retry the level.'
-      : '<br>Reach the target before your moves run out!<br>Tip: your boosters under the board can help clear the way.');
+      ? '<br>You are out of lifelines — no Bomb, Hammer or Lightning left!<br>Watch an ad to get a free Bomb and try again, or take +5 moves and continue this try.'
+      : '<br>Reach the target before your moves run out!<br>Tip: watch an ad for +5 moves and keep this score going — or use your boosters under the board.');
   $('endPrimary').textContent = won ? 'Next Level' : 'Try Again';
-  $('endPrimary').onclick = () => { $('endOverlay').classList.add('hidden'); startLevel(won ? level + 1 : level); };
+  $('endPrimary').onclick = () => leaveEndScreen(() => startLevel(won ? level + 1 : level));
+  interstitialPending = won && (level >= 25 || level % 3 === 0);
+  // +5 moves for an ad: resume THIS attempt — score kept, exactly 5 moves added
+  const mvBtn = $('endMoves');
+  if (!won) {
+    mvBtn.classList.remove('hidden');
+    mvBtn.onclick = () => {
+      $('endOverlay').classList.add('hidden');
+      showDemoAd(() => {
+        movesLeft += 5;
+        gameActive = true;
+        updateHUD();
+        floatScore(0, 3, '+5 Moves!');
+        armIdleTimer();
+      });
+    };
+  } else { mvBtn.classList.add('hidden'); mvBtn.onclick = null; }
   const adBtn = $('endAd');
   if (outOfLifelines) {
     adBtn.classList.remove('hidden');
@@ -1043,8 +1377,8 @@ function endLevel(won) {
   }
   $('endOverlay').classList.remove('hidden');
 }
-$('endMap').addEventListener('click', () => { $('endOverlay').classList.add('hidden'); refreshMap(); });
-$('backBtn').addEventListener('click', () => { gameActive = false; refreshMap(); });
+$('endMap').addEventListener('click', () => leaveEndScreen(refreshMap));
+$('backBtn').addEventListener('click', () => { gameActive = false; clearIdleTimer(); hideGuideBtn(); refreshMap(); });
 
 /* ---------- boot ---------- */
 (function init() {
