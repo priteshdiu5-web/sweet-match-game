@@ -47,6 +47,8 @@ export function storeGuard(res) {
   if (!kvConfigured()) { fail(res, 503, 'The game server is not switched on yet. Please check back soon.'); return false; }
   return true;
 }
+// Endpoints turn thrown Errors into friendly responses, like the owner's
+// other game: store problems are 503s, bad input is a 400 with a message.
 export async function gameHandler(res, fn) {
   if (!storeGuard(res)) return;
   try {
@@ -88,6 +90,17 @@ export function sameName(a, b) {
   return String(a || '').trim().toLowerCase() === String(b || '').trim().toLowerCase();
 }
 
+/* ---------------- players in the store ----------------
+   Player record (JSON at sm:player:<phone>):
+   { name, phone, dob ("YYYY-MM-DD"),
+     progress: { unlocked, stars {level:0..3}, best {level:score}, totalScore },
+     boosters: { bomb, hammer, lightning },
+     createdAt, updatedAt }
+   Leaderboard: sm:board — ZSET member = phone,
+     score = levelReached * 1e9 + min(totalScore, 999999999),
+     so one number sorts by highest level first, then total score.
+   Phone numbers and dates of birth NEVER leave the server in a
+   leaderboard response — only name, level and total score do.        */
 export const BOARD_KEY = 'sm:board';
 const playerKey = (phone) => 'sm:player:' + phone;
 
@@ -102,6 +115,7 @@ export function newPlayer(name, phone, dob, now) {
   };
 }
 
+/** Highest level reached: the unlocked level, or the best completed one. */
 export function levelOf(progress) {
   if (!progress) return 1;
   let best = 0;
@@ -128,6 +142,7 @@ function cleanLevelMap(input, maxVal) {
   }
   return out;
 }
+/** Validates and clamps a progress object sent by a client. */
 export function sanitizeProgress(input) {
   const p = input && typeof input === 'object' ? input : {};
   const stars = cleanLevelMap(p.stars, 3);
@@ -148,6 +163,11 @@ export function sanitizeBoosters(input) {
   };
   return { bomb: one(b.bomb), hammer: one(b.hammer), lightning: one(b.lightning) };
 }
+/**
+ * Merges two progress objects keeping the HIGHER of everything, so an
+ * older or emptier save can never overwrite better progress.
+ * totalScore is recomputed from the merged best scores.
+ */
 export function mergeProgress(a, b) {
   const pa = sanitizeProgress(a), pb = sanitizeProgress(b);
   const stars = { ...pa.stars };
@@ -161,14 +181,12 @@ export function mergeProgress(a, b) {
     totalScore: Object.values(best).reduce((x, y) => x + y, 0)
   };
 }
-export function mergeBoosters(a, b) {
-  const ba = sanitizeBoosters(a), bb = sanitizeBoosters(b);
-  return {
-    bomb: Math.max(ba.bomb, bb.bomb),
-    hammer: Math.max(ba.hammer, bb.hammer),
-    lightning: Math.max(ba.lightning, bb.lightning)
-  };
-}
+/* Boosters are deliberately NOT merged. Unlike progress, booster counts
+   are stored exactly as the playing device last reported them (replace,
+   never keep-the-higher): a used booster stays used, and the only way a
+   count goes up is the player earning a refill (watching an ad, +1) on
+   the device, which then saves the new count. A keep-the-higher merge
+   here made spent boosters come back to 3 on the next sync. */
 
 export async function getPlayer(phone) {
   if (!phone) return null;
@@ -181,6 +199,7 @@ export async function savePlayer(player) {
   await kvSet(playerKey(player.phone), JSON.stringify(player));
   await kv(['ZADD', BOARD_KEY, String(boardScore(player.progress)), player.phone]);
 }
+/** What a player may be shown about their own profile — never the dob. */
 export function publicProfile(player) {
   return {
     name: player.name,
