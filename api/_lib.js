@@ -98,6 +98,7 @@ export function sameName(a, b) {
      coins, diamonds,
      records: { snakeBest, bubbleBest, fruitBest, g2048Best, ludoWins },
      helpers: { snake: {...}, bubble: {...}, ludo: {...}, fruit: {...}, g2048: {...} },
+     snakeColor: "green",
      createdAt, updatedAt }
    Leaderboard: sm:board — ZSET member = phone,
      score = levelReached * 1e9 + min(totalScore, 999999999),
@@ -125,6 +126,15 @@ export function defaultHelpers() {
   for (const g of Object.keys(HELPER_KEYS)) { out[g] = {}; for (const h of HELPER_KEYS[g]) out[g][h] = 0; }
   return out;
 }
+/** The player's own Snake colour: a PREFERENCE, one of the picker's
+    palette keys. Stored latest-wins in player-save (like the other
+    preferences) so the chosen colour follows the player's login to
+    any phone. Anything not on the palette becomes the default. */
+export const SNAKE_COLORS = ['green', 'red', 'blue', 'purple', 'orange', 'pink', 'gold', 'black', 'rainbow'];
+export const DEFAULT_SNAKE_COLOR = 'green';
+export function sanitizeSnakeColor(v) {
+  return SNAKE_COLORS.includes(v) ? v : DEFAULT_SNAKE_COLOR;
+}
 export function newPlayer(name, phone, dob, now) {
   return {
     name, phone, dob,
@@ -133,6 +143,7 @@ export function newPlayer(name, phone, dob, now) {
     coins: 0, diamonds: 0,
     records: defaultRecords(),
     helpers: defaultHelpers(),
+    snakeColor: DEFAULT_SNAKE_COLOR,
     createdAt: now, updatedAt: now
   };
 }
@@ -270,6 +281,7 @@ export function publicProfile(player) {
     coins: sanitizeAmount(player.coins),
     diamonds: sanitizeAmount(player.diamonds),
     records: sanitizeRecords(player.records),
-    helpers: sanitizeHelpers(player.helpers)
+    helpers: sanitizeHelpers(player.helpers),
+    snakeColor: sanitizeSnakeColor(player.snakeColor)
   };
 }
